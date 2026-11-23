@@ -4,2144 +4,798 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
-<title>Bryan Clark — Product, Growth, Distribution</title>
-<meta name="description" content="Bryan Clark builds products and the distribution systems that help them grow. Product-led growth across gaming, AI, and consumer software.">
+<title>Bryan Clark — Head of Growth, Brand Builder</title>
+<meta name="description" content="Bryan Clark takes consumer tech and entertainment brands from cold start to scale. Head of Growth for Bit Bot Media, OpenWater and Spekter Games. Building and backing apps and software.">
+<meta property="og:title" content="Bryan Clark — Cold start to scale">
+<meta property="og:description" content="Head of Growth for consumer tech and entertainment brands. Building and backing apps and software.">
+<meta property="og:image" content="https://bryclark.com/media/posters/unioverse.jpg">
+<meta name="theme-color" content="#f0e4cb">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,300..500;1,6..72,300..500&display=swap" rel="stylesheet">
 <style>
 /* ============================================
-   CACTUS SWISS — bryclark.com
-   Swiss precision × desert earth palette
+   CACTUS SWISS II — bryclark.com
+   Desert earth palette, federal-grade restraint
    ============================================ */
-
-/* --- Reset & Base --- */
 *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
 :root {
-  /* Cactus Jack palette */
   --cream: #f0e4cb;
+  --paper: #f6eddb;
   --dark: #3B2A2A;
+  --ink: #2a1d1d;
   --brown: #755540;
-  --brown-mid: #8B5C40;
   --burnt-orange: #DA7C30;
   --red: #ed1c24;
-  --pink: #f8c1e1;
 
-  /* Opacity scale on dark */
-  --text-1: rgba(59, 42, 42, 0.95);
-  --text-2: rgba(59, 42, 42, 0.6);
-  --text-3: rgba(59, 42, 42, 0.35);
+  --text-1: rgba(59, 42, 42, 0.96);
+  --text-2: rgba(59, 42, 42, 0.64);
+  --text-3: rgba(59, 42, 42, 0.38);
+  --rule: rgba(59, 42, 42, 0.16);
 
-  /* Typography */
-  --font: 'Helvetica Now Display', 'Helvetica Neue', Helvetica, Arial, sans-serif;
-  --mono: 'SF Mono', 'Consolas', 'Liberation Mono', monospace;
+  --sans: 'Geist', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --serif: 'Newsreader', 'Iowan Old Style', Georgia, serif;
+  --mono: 'Geist Mono', 'SF Mono', Consolas, monospace;
 
-  /* Spacing */
-  --space-xs: 0.5rem;
-  --space-sm: 1rem;
-  --space-md: 2rem;
-  --space-lg: 4rem;
-  --space-xl: 5rem;
-  --space-2xl: 7rem;
+  --gutter: clamp(1.25rem, 3.2vw, 3rem);
+  --section: clamp(5rem, 11vw, 10rem);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-html {
-  scroll-behavior: smooth;
-  font-size: 16px;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
+html { overflow-x: clip; font-size: 16px; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; scroll-behavior: smooth; }
+body { font-family: var(--sans); background: var(--cream); color: var(--text-1); line-height: 1.5; overflow-x: hidden; }
+::selection { background: var(--burnt-orange); color: var(--cream); }
+img, video { display: block; max-width: 100%; }
+a { color: inherit; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--burnt-orange); outline-offset: 3px; }
 
-body {
-  font-family: var(--font);
-  background: var(--cream);
-  color: var(--text-1);
-  line-height: 1.5;
-  overflow-x: hidden;
-}
-
-::selection {
-  background: var(--burnt-orange);
-  color: var(--cream);
-}
-
-/* --- Noise Texture Overlay --- */
+/* Grain */
 body::after {
-  content: '';
-  position: fixed;
-  top: 0; left: 0;
-  width: 100%; height: 100%;
-  pointer-events: none;
-  z-index: 9999;
-  opacity: 0.03;
+  content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 9999; opacity: 0.035;
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  background-repeat: repeat;
   background-size: 256px 256px;
 }
 
-/* --- Navigation --- */
+.mono { font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.08em; text-transform: uppercase; }
+
+/* --- Nav --- */
 nav {
-  position: fixed;
-  top: 0; left: 0; right: 0;
-  z-index: 100;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: var(--space-sm) var(--space-md);
-  padding-top: max(var(--space-sm), env(safe-area-inset-top, var(--space-sm)));
-  background: rgba(240, 228, 203, 0.85);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  transition: padding 0.4s ease;
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
+  padding: 1rem var(--gutter);
+  padding-top: max(1rem, env(safe-area-inset-top));
+  background: rgba(240, 228, 203, 0.82);
+  backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+  transition: transform 0.4s var(--ease), border-color 0.3s;
+  border-bottom: 1px solid transparent;
 }
-
-nav.scrolled {
-  padding: var(--space-xs) var(--space-md);
-}
-
-nav.nav-hidden {
-  transform: translateY(-100%);
-}
-
-/* --- Mobile Menu Toggle (Cheeseburger icon) --- */
-.menu-toggle {
-  display: none;
-  flex-direction: column;
-  justify-content: center;
-  align-items: flex-end;
-  gap: 4px;
-  background: none;
-  border: none;
-  cursor: pointer;
-  padding: 6px 0;
-  z-index: 101;
-}
-
-.menu-toggle span {
-  display: block;
-  height: 2px;
-  background: var(--dark);
-  border-radius: 1px;
-  transition: all 0.3s ease;
-}
-
-.menu-toggle span:nth-child(1) { width: 22px; }
-.menu-toggle span:nth-child(2) { width: 16px; }
-.menu-toggle span:nth-child(3) { width: 22px; }
-
-/* X animation when open */
-nav.nav-open .menu-toggle span:nth-child(1) {
-  transform: translateY(6px) rotate(45deg);
-  width: 22px;
-}
-nav.nav-open .menu-toggle span:nth-child(2) {
-  opacity: 0;
-  width: 0;
-}
-nav.nav-open .menu-toggle span:nth-child(3) {
-  transform: translateY(-6px) rotate(-45deg);
-  width: 22px;
-}
-
-@media (max-width: 768px) {
-  nav {
-    transition: padding 0.4s ease, transform 0.3s ease;
-    flex-wrap: wrap;
-  }
-
-  .menu-toggle {
-    display: flex;
-  }
-}
-
-.nav-logo {
-  font-size: 0.8rem;
-  font-weight: 700;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-  color: var(--dark);
-  text-decoration: none;
-}
-
-.nav-links {
-  display: flex;
-  gap: var(--space-md);
-  list-style: none;
-}
-
-.nav-links a {
-  font-size: 0.75rem;
-  font-weight: 500;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--text-2);
-  text-decoration: none;
-  transition: color 0.3s ease;
-  position: relative;
-}
-
-.nav-links a::after {
-  content: '';
-  position: absolute;
-  bottom: -2px; left: 0;
-  width: 0;
-  height: 1px;
-  background: var(--burnt-orange);
-  transition: width 0.3s ease;
-}
-
-.nav-links a:hover {
-  color: var(--dark);
-}
-
-.nav-links a:hover::after {
-  width: 100%;
-}
-
-/* --- Mobile Nav Dropdown --- */
-@media (max-width: 768px) {
-  .nav-links {
-    display: none;
-    flex-direction: column;
-    width: 100%;
-    gap: 0;
-    padding: var(--space-sm) 0 var(--space-xs);
-  }
-
-  nav.nav-open .nav-links {
-    display: flex;
-  }
-
-  .nav-links li {
-    width: 100%;
-  }
-
-  .nav-links a {
-    display: block;
-    padding: var(--space-xs) 0;
-    font-size: 0.85rem;
-    letter-spacing: 0.15em;
-  }
-}
+nav.scrolled { border-bottom-color: var(--rule); }
+nav.nav-hidden { transform: translateY(-100%); }
+.nav-logo { display: inline-flex; align-items: center; gap: 0.6rem; font-size: 0.86rem; font-weight: 600; letter-spacing: -0.01em; text-decoration: none; color: var(--dark); }
+.nav-mark { width: 18px; height: 14px; display: grid; gap: 3px; }
+.nav-mark i { display: block; height: 3px; background: var(--dark); }
+.nav-mark i:nth-child(2) { width: 62%; background: var(--burnt-orange); }
+.nav-links { display: flex; gap: clamp(1rem, 2.4vw, 2.2rem); list-style: none; }
+.nav-links a { font-size: 0.84rem; color: var(--text-2); text-decoration: none; transition: color 0.25s; }
+.nav-links a:hover { color: var(--dark); }
+.nav-cta { justify-self: end; font-size: 0.84rem; font-weight: 500; text-decoration: none; color: var(--dark); display: inline-flex; align-items: center; gap: 0.4rem; }
+.nav-cta span { transition: transform 0.3s var(--ease); display: inline-block; }
+.nav-cta:hover span { transform: translate(2px, -2px); }
+.menu-toggle { display: none; justify-self: end; flex-direction: column; gap: 5px; padding: 8px 0 8px 12px; }
+.menu-toggle span { display: block; width: 22px; height: 2px; background: var(--dark); transition: transform 0.3s var(--ease), opacity 0.2s; }
+nav.nav-open .menu-toggle span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+nav.nav-open .menu-toggle span:nth-child(2) { opacity: 0; }
+nav.nav-open .menu-toggle span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
 
 /* --- Hero --- */
-.hero {
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  padding: var(--space-xl) var(--space-md) var(--space-lg);
-  position: relative;
+.hero { padding: clamp(6.5rem, 13vh, 9rem) var(--gutter) 0; }
+.hero-status { display: inline-flex; align-items: center; gap: 0.6rem; color: var(--text-2); margin-bottom: clamp(1.5rem, 3vw, 2.5rem); }
+.pulse { width: 7px; height: 7px; border-radius: 50%; background: var(--burnt-orange); box-shadow: 0 0 0 0 rgba(218,124,48,0.6); animation: pulse 2.2s infinite; }
+@keyframes pulse { 70% { box-shadow: 0 0 0 9px rgba(218,124,48,0); } 100% { box-shadow: 0 0 0 0 rgba(218,124,48,0); } }
+
+.hero h1 {
+  font-family: var(--serif); font-weight: 300;
+  font-size: clamp(2.7rem, 7.6vw, 8rem);
+  line-height: 0.96; letter-spacing: -0.04em; color: var(--ink);
+  
 }
+.hero h1 em { font-style: italic; color: var(--burnt-orange); letter-spacing: -0.045em; }
+.hero h1 .line { display: block; overflow: hidden; padding-bottom: 0.08em; }
+.hero h1 .line > span { display: block; transform: translateY(105%); animation: rise 1.1s var(--ease) forwards; }
+.hero h1 .line:nth-child(2) > span { animation-delay: 0.08s; }
+.hero h1 .line:nth-child(3) > span { animation-delay: 0.16s; }
+.hero h1 .line:nth-child(4) > span { animation-delay: 0.24s; }
+@keyframes rise { to { transform: none; } }
 
-.hero-name {
-  font-size: clamp(4rem, 14vw, 13rem);
-  font-weight: 700;
-  line-height: 0.88;
-  letter-spacing: -0.03em;
-  color: var(--dark);
-  margin-bottom: var(--space-md);
+.hero-meta {
+  display: grid; grid-template-columns: repeat(12, 1fr); gap: 1.5rem;
+  margin-top: clamp(2rem, 3.4vw, 3.2rem); padding-top: 1.25rem; border-top: 1px solid var(--rule);
+  opacity: 0; animation: fade 1s ease 0.6s forwards;
 }
+@keyframes fade { to { opacity: 1; } }
+.hero-meta .who { grid-column: 1 / span 4; color: var(--text-2); line-height: 1.9; }
+.hero-meta p { grid-column: 7 / span 5; font-size: clamp(1.05rem, 1.45vw, 1.3rem); line-height: 1.45; letter-spacing: -0.012em; color: var(--text-1); max-width: 36ch; }
 
-.hero-name span {
-  display: block;
+/* Reel */
+.reel {
+  display: grid; grid-template-columns: repeat(5, 1fr); gap: clamp(0.5rem, 1.1vw, 1rem);
+  margin-top: clamp(2.5rem, 4vw, 4rem); align-items: start;
 }
+.reel-item { position: relative; aspect-ratio: 3 / 4; overflow: hidden; background: var(--dark); will-change: transform; opacity: 0; animation: fade 1.2s ease forwards; }
+.reel-item:nth-child(1) { margin-top: 9%; animation-delay: 0.5s; }
+.reel-item:nth-child(2) { margin-top: 34%; animation-delay: 0.6s; }
+.reel-item:nth-child(3) { margin-top: 0; animation-delay: 0.7s; }
+.reel-item:nth-child(4) { margin-top: 22%; animation-delay: 0.8s; }
+.reel-item:nth-child(5) { margin-top: 12%; animation-delay: 0.9s; }
+.reel-item video, .reel-item img { width: 100%; height: 100%; object-fit: cover; }
+.reel-item figcaption { position: absolute; left: 0.7rem; bottom: 0.6rem; color: rgba(246,237,219,0.85); font-size: 0.58rem; text-shadow: 0 1px 8px rgba(0,0,0,0.5); }
 
-.hero-name .outline {
-  -webkit-text-stroke: 2px var(--dark);
-  color: transparent;
+/* --- Sections --- */
+section { padding: var(--section) var(--gutter) 0; }
+.sec-head {
+  display: grid; grid-template-columns: repeat(12, 1fr); gap: 1.5rem; align-items: baseline;
+  border-top: 1px solid var(--rule); padding-top: 1.1rem; margin-bottom: clamp(3rem, 7vw, 6.5rem);
 }
+.sec-num { grid-column: 1 / span 1; font-family: var(--serif); font-size: 0.95rem; color: var(--text-2); }
+.sec-title { grid-column: 2 / span 4; font-size: 0.84rem; font-weight: 500; }
+.sec-note { grid-column: 7 / span 6; font-size: 0.84rem; color: var(--text-2); max-width: 46ch; }
 
-.hero-sub {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  border-top: 1px solid var(--text-3);
-  padding-top: var(--space-sm);
+.reveal { opacity: 0; transform: translateY(26px); transition: opacity 0.9s var(--ease), transform 0.9s var(--ease); }
+.reveal.visible { opacity: 1; transform: none; }
+
+/* --- Approach --- */
+.approach-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 1.5rem; }
+.approach-kicker { grid-column: 1 / span 4; font-family: var(--serif); font-size: clamp(1.5rem, 2.4vw, 2.2rem); line-height: 1.1; letter-spacing: -0.025em; }
+.approach-kicker sup { font-family: var(--mono); font-size: 0.6rem; color: var(--burnt-orange); margin-left: 0.2em; }
+.approach-body { grid-column: 7 / span 6; }
+.manifesto p { font-size: clamp(1.35rem, 2.5vw, 2.3rem); line-height: 1.22; letter-spacing: -0.028em; font-weight: 400; margin-bottom: 1.1em; }
+.manifesto .w { opacity: 0.14; filter: blur(3px); transition: opacity 0.5s ease, filter 0.5s ease; }
+.manifesto .w.on { opacity: 1; filter: none; }
+
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; margin-top: clamp(3.5rem, 7vw, 6rem); border-top: 1px solid var(--rule); padding-top: 1.25rem; }
+.stat-number { font-family: var(--serif); font-weight: 300; font-size: clamp(2.6rem, 5.4vw, 5.2rem); line-height: 1; letter-spacing: -0.045em; color: var(--ink); font-variant-numeric: tabular-nums; }
+.stat-label { color: var(--text-2); margin-top: 0.7rem; max-width: 18ch; line-height: 1.5; }
+
+/* --- Tiles --- */
+.tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(2.5rem, 5vw, 4.5rem) clamp(0.9rem, 1.6vw, 1.5rem); }
+.tile-head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin-bottom: 0.8rem; }
+.tile-head h3 { font-size: 0.95rem; font-weight: 500; letter-spacing: -0.01em; }
+.tile-head span { color: var(--text-3); white-space: nowrap; }
+.tile-desc { margin-top: 0.9rem; font-size: 0.9rem; line-height: 1.45; color: var(--text-2); max-width: 40ch; }
+
+.stage { position: relative; display: block; width: 100%; aspect-ratio: 4 / 5; overflow: hidden; background: var(--dark); cursor: pointer; isolation: isolate; text-align: left; }
+.flag { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease), filter 0.6s ease, opacity 0.5s ease; }
+.stage.shot .flag {
+  inset: auto; left: 9%; top: 13%; width: 168%; max-width: none; height: auto;
+  border-radius: 8px; box-shadow: 0 30px 70px -18px rgba(20, 10, 10, 0.5), 0 0 0 1px rgba(255,255,255,0.08);
+  transform-origin: 0 0;
 }
-
-.hero-descriptor {
-  font-size: clamp(0.85rem, 1.5vw, 1.1rem);
-  font-weight: 400;
-  color: var(--text-2);
-  max-width: 30ch;
-  line-height: 1.5;
-}
-
-.hero-scroll {
-  font-family: var(--mono);
-  font-size: 0.65rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--text-3);
-  display: flex;
-  align-items: center;
-  gap: var(--space-xs);
-}
-
-.scroll-line {
-  width: 40px;
-  height: 1px;
-  background: var(--text-3);
-  position: relative;
-  overflow: hidden;
-}
-
-.scroll-line::after {
-  content: '';
-  position: absolute;
-  top: 0; left: -100%;
-  width: 100%; height: 100%;
-  background: var(--burnt-orange);
-  animation: scrollPulse 2s ease-in-out infinite;
-}
-
-@keyframes scrollPulse {
-  0% { left: -100%; }
-  50% { left: 0; }
-  100% { left: 100%; }
-}
-
-/* --- Reveal Animations --- */
-.reveal {
-  opacity: 0;
-  transform: translateY(30px);
-  transition: opacity 0.8s ease, transform 0.8s ease;
-}
-
-.reveal.visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-.reveal-delay-1 { transition-delay: 0.1s; }
-.reveal-delay-2 { transition-delay: 0.2s; }
-.reveal-delay-3 { transition-delay: 0.3s; }
-.reveal-delay-4 { transition-delay: 0.4s; }
-
-/* Hero-specific staggered entrance */
-.hero-reveal {
-  opacity: 0;
-  transform: translateY(60px);
-  animation: heroIn 1s ease forwards;
-}
-
-.hero-reveal:nth-child(1) { animation-delay: 0.2s; }
-.hero-reveal:nth-child(2) { animation-delay: 0.4s; }
-
-.hero-sub {
-  opacity: 0;
-  animation: fadeIn 0.8s ease forwards;
-  animation-delay: 0.8s;
-}
-
-@keyframes heroIn {
-  to { opacity: 1; transform: translateY(0); }
-}
-
-@keyframes fadeIn {
-  to { opacity: 1; }
-}
-
-/* --- Media Collage / Scrapbook --- */
-.media-collage {
-  padding: var(--space-lg) 0;
-  overflow: hidden;
-  position: relative;
-}
-
-.media-collage .section-label {
-  padding-left: var(--space-md);
-}
-
-.collage-track-wrapper {
-  position: relative;
-}
-
-.collage-track {
-  display: flex;
-  gap: var(--space-md);
-  animation: collageScroll 35s linear infinite;
-  width: max-content;
-  padding: var(--space-lg) 0;
-}
-
+.stage.shot.square .flag { width: 112%; left: 9%; top: 12%; }
 @media (hover: hover) {
-  .collage-track:has(.collage-item:hover) {
-    animation-play-state: paused;
-  }
+  .stage:not(.open):hover .flag { transform: scale(1.035); }
+  .stage.shot:not(.open):hover .flag { transform: translate(-3%, -2%) scale(1.03); }
+  .stage:not(.open):hover .cue { background: var(--burnt-orange); color: var(--ink); }
+  .stage:not(.open):hover .cue i { background: var(--ink); }
 }
-
-.collage-item {
-  flex-shrink: 0;
-  position: relative;
-  overflow: hidden;
-  border-radius: 0;
-  cursor: default;
-  width: 340px;
-  height: 210px;
-}
-
-.collage-item img,
-.collage-item video {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-  transition: filter 0.3s cubic-bezier(0.22, 1, 0.36, 1);
-  will-change: filter;
-}
-
-@media (hover: hover) {
-  .collage-item:hover img,
-  .collage-item:hover video {
-    filter: brightness(0.65);
-  }
-}
-
-/* Hover overlay — industry, campaign, channels, metrics */
-.collage-data {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  background: linear-gradient(to top, rgba(59,42,42,0.95) 60%, transparent);
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  padding: 0.75rem;
-  gap: 0.25rem;
-  opacity: 0;
-  transition: opacity 0.3s cubic-bezier(0.22, 1, 0.36, 1);
-  will-change: opacity;
-}
-
-@media (hover: hover) {
-  .collage-item:hover .collage-data {
-    opacity: 1;
-  }
-}
-
-.collage-industry {
-  font-family: var(--mono);
-  font-size: 0.55rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--burnt-orange);
-  white-space: nowrap;
-}
-
-.collage-campaign {
-  font-family: var(--mono);
-  font-size: 0.55rem;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  color: var(--cream);
-  white-space: nowrap;
-}
-
-.collage-detail {
-  display: flex;
-  flex-direction: column;
-  gap: 0.1rem;
-}
-
-.collage-metrics {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-.collage-channels {
-  font-family: var(--mono);
-  font-size: 0.48rem;
-  letter-spacing: 0.02em;
-  color: rgba(240, 228, 203, 0.35);
-  white-space: nowrap;
-}
-
-.collage-metric {
-  font-family: var(--mono);
-  font-size: 0.5rem;
-  letter-spacing: 0.03em;
-  color: rgba(240, 228, 203, 0.45);
-  white-space: nowrap;
-}
-
-.collage-metric b {
-  font-weight: 600;
-  color: var(--burnt-orange);
-  margin-left: 0.15rem;
-}
-
-/* Second row scrolls opposite direction */
-.collage-track--reverse {
-  animation-direction: reverse;
-  animation-duration: 40s;
-  padding-top: 0;
-}
-
-@keyframes collageScroll {
-  0% { transform: translateX(0); }
-  100% { transform: translateX(-50%); }
-}
-
-/* Collage placeholder colors (until real media is provided) */
-.collage-placeholder {
-  width: 100%;
-  height: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-family: var(--mono);
+.cue {
+  position: absolute; left: 0.85rem; bottom: 0.85rem; z-index: 2;
+  display: inline-flex; align-items: center; gap: 0.55rem;
+  padding: 0.5rem 0.75rem 0.5rem 0.65rem; border-radius: 999px;
+  background: rgba(42, 29, 29, 0.78); color: var(--paper);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  transition: background 0.3s, color 0.3s, opacity 0.3s, transform 0.4s var(--ease);
   font-size: 0.6rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: rgba(240, 228, 203, 0.7);
 }
+.cue i { width: 0; height: 0; border-left: 7px solid var(--burnt-orange); border-top: 4.5px solid transparent; border-bottom: 4.5px solid transparent; background: none !important; }
+.cue.brief i { width: 7px; height: 7px; border: 0; border-radius: 50%; background: var(--burnt-orange) !important; }
+.stage.open .cue { opacity: 0; transform: translateY(8px); pointer-events: none; }
+.stage.open .flag { opacity: 0; }
 
-.collage-link {
-  font-family: var(--mono);
-  font-size: 0.55rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--cream);
-  text-decoration: none;
-  opacity: 0.7;
-  transition: opacity 0.2s ease;
-  margin-top: 0.15rem;
-}
-.collage-link:hover { opacity: 1; color: var(--burnt-orange); }
+/* Case panel (in-tile story player) */
+.case { position: absolute; inset: 0; z-index: 3; display: grid; grid-template-rows: 58% 1fr; background: var(--ink); color: var(--paper); opacity: 0; visibility: hidden; transition: opacity 0.45s ease, visibility 0s linear 0.45s; }
+.stage.open .case { opacity: 1; visibility: visible; transition: opacity 0.45s ease; }
+.case-media { position: relative; overflow: hidden; background: #150d0d; }
+.case-media video, .case-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.case-media img.kb { animation: kb 7s ease-out forwards; }
+@keyframes kb { from { transform: scale(1.0); } to { transform: scale(1.09); } }
+.case-media::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(21,13,13,0.55), transparent 26%, transparent 70%, rgba(42,29,29,0.9)); pointer-events: none; }
+.segs { position: absolute; top: 0.7rem; left: 0.7rem; right: 2.9rem; z-index: 3; display: flex; gap: 4px; }
+.segs b { flex: 1; height: 2px; background: rgba(246,237,219,0.28); overflow: hidden; }
+.segs b u { display: block; height: 100%; width: 0; background: var(--paper); }
+.case-close { position: absolute; top: 0.2rem; right: 0.35rem; z-index: 5; width: 2.2rem; height: 2.2rem; display: grid; place-items: center; color: var(--paper); font-size: 1.1rem; opacity: 0.8; }
+.case-close:hover { opacity: 1; color: var(--burnt-orange); }
+.tap { position: absolute; top: 0; bottom: 0; z-index: 2; width: 34%; }
+.tap.prev { left: 0; cursor: w-resize; } .tap.next { right: 0; width: 66%; cursor: e-resize; }
+.case-tag { position: absolute; left: 0.85rem; bottom: 0.7rem; z-index: 3; color: var(--burnt-orange); font-size: 0.58rem; }
+.case-count { position: absolute; right: 0.85rem; bottom: 0.7rem; z-index: 3; color: rgba(246,237,219,0.6); font-size: 0.58rem; }
 
-.collage-placeholder--1 { background: var(--dark); }
-.collage-placeholder--2 { background: var(--brown); }
-.collage-placeholder--3 { background: var(--brown-mid); }
-.collage-placeholder--4 { background: var(--burnt-orange); }
-.collage-placeholder--5 { background: #5a3d2b; }
-.collage-placeholder--6 { background: #4a2e2e; }
+.case-info { position: relative; padding: 0.95rem 0.95rem 0.9rem; display: flex; flex-direction: column; justify-content: space-between; gap: 0.6rem; min-height: 0; }
+.case-title { font-family: var(--serif); font-size: clamp(1.25rem, 1.9vw, 1.7rem); line-height: 1.05; letter-spacing: -0.025em; text-wrap: balance; }
+.case-sub { color: rgba(246,237,219,0.55); margin-top: 0.4rem; font-size: 0.56rem; line-height: 1.6; }
+.case-text { font-size: 0.86rem; line-height: 1.42; color: rgba(246,237,219,0.82); margin-top: 0.55rem; }
+.case-metrics { display: flex; gap: clamp(1.2rem, 2.4vw, 2.4rem); align-items: flex-end; }
+.metric-v { font-family: var(--serif); font-weight: 300; font-size: clamp(2rem, 3.5vw, 3.2rem); line-height: 0.95; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
+.metric-v.sm { font-size: clamp(1.15rem, 1.7vw, 1.45rem); letter-spacing: -0.02em; line-height: 1.1; }
+.metric-l { color: rgba(246,237,219,0.5); font-size: 0.55rem; margin-top: 0.35rem; }
+.case-link { margin-left: auto; align-self: flex-end; color: var(--paper); text-decoration: none; font-size: 0.6rem; border-bottom: 1px solid rgba(246,237,219,0.35); padding-bottom: 2px; position: relative; z-index: 4; }
+.case-link:hover { color: var(--burnt-orange); border-color: var(--burnt-orange); }
+.case-info > * { animation: none; }
+.stage.open .case-info.swap > * { animation: infoIn 0.55s var(--ease) both; }
+.stage.open .case-info.swap > *:nth-child(2) { animation-delay: 0.07s; }
+@keyframes infoIn { from { opacity: 0; transform: translateY(10px); } }
 
-@media (max-width: 768px) {
-  .collage-item { width: 260px; height: 160px; }
-}
+/* CTA tile */
+.stage.pitch { background: var(--burnt-orange); color: var(--ink); cursor: pointer; text-decoration: none; display: flex; flex-direction: column; justify-content: space-between; padding: 1.1rem; transition: background 0.4s; }
+.stage.pitch:hover { background: var(--ink); color: var(--paper); }
+.pitch-big { font-family: var(--serif); font-weight: 300; font-size: clamp(1.9rem, 3.2vw, 3rem); line-height: 1; letter-spacing: -0.035em; }
+.pitch-arrow { font-size: 2rem; align-self: flex-end; transition: transform 0.4s var(--ease); }
+.stage.pitch:hover .pitch-arrow { transform: translate(4px, -4px); }
 
-/* Touch active state — tap to reveal (no hover on mobile) */
-.collage-item.active img,
-.collage-item.active video { filter: brightness(0.65); }
-.collage-item.active .collage-data { opacity: 1; pointer-events: auto; }
-
-/* --- Section Label --- */
-.section-label {
-  font-family: var(--mono);
-  font-size: 0.65rem;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-  color: var(--text-3);
-  margin-bottom: var(--space-lg);
-}
-
-/* --- Selected Work --- */
-.work {
-  padding: var(--space-2xl) var(--space-md) var(--space-xl);
-}
-
-.work-list {
-  list-style: none;
-}
-
-.work-item {
-  position: relative;
-}
-
-.work-link {
-  display: grid;
-  grid-template-columns: 3ch 2fr 1fr 1fr 1fr;
-  align-items: baseline;
-  gap: 0 var(--space-md);
-  padding: 1.5rem 0;
-  text-decoration: none;
-  color: inherit;
-  transition: padding-left 0.4s ease;
-  cursor: pointer;
-}
-
-.work-link:hover {
-  padding-left: var(--space-sm);
-}
-
-.work-index {
-  font-family: var(--mono);
-  font-size: 0.6rem;
-  letter-spacing: 0.1em;
-  color: var(--text-3);
-  min-width: 2ch;
-}
-
-.work-title-group {
-  display: flex;
-  flex-direction: column;
-  gap: 0.2rem;
-}
-
-.work-title {
-  font-size: clamp(1.8rem, 4vw, 3.5rem);
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  line-height: 1.1;
-  transition: color 0.3s ease;
-}
-
-.work-link:hover .work-title {
-  color: var(--burnt-orange);
-}
-
-.work-descriptor {
-  font-size: 0.85rem;
-  color: var(--text-2);
-  font-weight: 400;
-  line-height: 1.4;
-}
-
-.work-category {
-  font-family: var(--mono);
-  font-size: 0.65rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--text-3);
-}
-
-.work-year {
-  font-family: var(--mono);
-  font-size: 0.65rem;
-  letter-spacing: 0.1em;
-  color: var(--text-3);
-}
-
-/* --- Project Links (own column) --- */
-.work-links {
-  list-style: none;
-  display: flex;
-  flex-direction: row;
-  gap: 0.6rem;
-  align-items: baseline;
-}
-
-.work-links li a {
-  font-size: 0.7rem;
-  font-weight: 400;
-  letter-spacing: 0.02em;
-  color: var(--text-3);
-  text-decoration: none;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.25rem;
-  padding: 0.3rem 0;
-  transition: color 0.25s ease;
-  position: relative;
-}
-
-.work-links li a::before {
-  content: '';
-  width: 3px;
-  height: 3px;
-  border-radius: 50%;
-  background: var(--text-3);
-  flex-shrink: 0;
-}
-
-.work-links li a .arrow {
-  font-size: 0.65rem;
-  opacity: 1;
-  transform: translateY(-1px);
-  transition: transform 0.25s ease, color 0.25s ease;
-  color: var(--text-3);
-}
-
-.work-links li a:hover {
-  color: var(--burnt-orange);
-}
-
-.work-links li a:hover .arrow {
-  color: var(--burnt-orange);
-  transform: translateY(-2px);
-}
-
-/* --- Marquee Divider --- */
-.marquee {
-  overflow: hidden;
-  padding: var(--space-lg) 0;
-  border-top: 1px solid var(--text-3);
-  border-bottom: 1px solid var(--text-3);
-}
-
-.marquee-inner {
-  display: flex;
-  gap: var(--space-lg);
-  animation: marqueeScroll 20s linear infinite;
-  white-space: nowrap;
-  width: max-content;
-}
-
-.marquee-inner span {
-  font-size: clamp(1.2rem, 3vw, 2rem);
-  font-weight: 700;
-  letter-spacing: -0.01em;
-  color: var(--text-3);
-  flex-shrink: 0;
-}
-
-.marquee-inner .dot {
-  color: var(--burnt-orange);
-}
-
-@keyframes marqueeScroll {
-  0% { transform: translateX(0); }
-  100% { transform: translateX(-50%); }
-}
+/* --- Marquee --- */
+.marquee { overflow: hidden; margin-top: var(--section); padding: clamp(1.6rem, 3vw, 2.6rem) 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+.marquee-inner { display: flex; gap: 2.6rem; width: max-content; white-space: nowrap; animation: marquee 34s linear infinite; }
+.marquee-inner span { font-family: var(--serif); font-weight: 300; font-size: clamp(1.5rem, 3.4vw, 2.8rem); letter-spacing: -0.03em; color: var(--text-2); }
+.marquee-inner .dot { color: var(--burnt-orange); font-family: var(--sans); }
+@keyframes marquee { to { transform: translateX(-50%); } }
 
 /* --- About --- */
-.about {
-  padding: var(--space-2xl) var(--space-md);
+.about-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 1.5rem; }
+.about-left { grid-column: 1 / span 5; }
+.about-left h2 { font-family: var(--serif); font-weight: 300; font-size: clamp(2rem, 4.2vw, 3.8rem); line-height: 1.02; letter-spacing: -0.035em; margin-bottom: 1.6rem; max-width: 12ch; }
+.about-left p { font-size: 1.02rem; line-height: 1.6; color: var(--text-2); max-width: 44ch; margin-bottom: 1rem; }
+.about-left p strong { color: var(--text-1); font-weight: 500; }
+.about-right { grid-column: 7 / span 6; }
+.list-label { color: var(--text-3); margin-bottom: 1rem; }
+.hire-list { list-style: none; counter-reset: h; margin-bottom: 3rem; }
+.hire-list li { counter-increment: h; display: grid; grid-template-columns: 3rem 1fr auto; align-items: baseline; padding: 0.95rem 0; border-top: 1px solid var(--rule); font-size: clamp(1.05rem, 1.6vw, 1.35rem); letter-spacing: -0.015em; transition: padding-left 0.4s var(--ease), color 0.3s; }
+.hire-list li:last-child { border-bottom: 1px solid var(--rule); }
+.hire-list li::before { content: counter(h, decimal-leading-zero); font-family: var(--mono); font-size: 0.62rem; color: var(--text-3); }
+.hire-list li small { font-family: var(--mono); font-size: 0.6rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-3); }
+.hire-list li:hover { padding-left: 0.7rem; color: var(--burnt-orange); }
+.come { background: var(--paper); padding: 1.4rem 1.5rem; border-left: 2px solid var(--burnt-orange); }
+.come p { font-family: var(--serif); font-size: clamp(1.2rem, 1.9vw, 1.6rem); line-height: 1.22; letter-spacing: -0.02em; margin-top: 0.6rem; }
+
+/* --- Peers --- */
+.peers-track { display: flex; gap: 1.25rem; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-left: var(--gutter); scrollbar-width: none; margin: 0 calc(var(--gutter) * -1); padding: 0 var(--gutter) 0.5rem; cursor: grab; }
+.peers-track::-webkit-scrollbar { display: none; }
+.peers-track.drag { cursor: grabbing; scroll-snap-type: none; }
+.peer { flex: 0 0 min(30rem, 84vw); scroll-snap-align: start; border-top: 1px solid var(--dark); padding-top: 1.2rem; display: flex; flex-direction: column; gap: 1.4rem; user-select: none; }
+.peer blockquote { font-family: var(--serif); font-size: clamp(1.15rem, 1.6vw, 1.38rem); line-height: 1.3; letter-spacing: -0.018em; display: -webkit-box; -webkit-line-clamp: 7; -webkit-box-orient: vertical; overflow: hidden; }
+.peer blockquote.expanded { -webkit-line-clamp: unset; }
+.peer-more { align-self: flex-start; color: var(--burnt-orange); font-size: 0.6rem; }
+.peer-who { display: flex; align-items: center; gap: 0.8rem; margin-top: auto; }
+.peer-who img { width: 42px; height: 42px; border-radius: 50%; object-fit: cover; filter: grayscale(1) sepia(0.25); }
+.peer-who b { display: block; font-size: 0.88rem; font-weight: 600; }
+.peer-who span { color: var(--text-3); font-size: 0.58rem; }
+.peers-nav { display: flex; gap: 0.5rem; margin-top: 2rem; }
+.peers-nav button { width: 2.6rem; height: 2.6rem; border: 1px solid var(--rule); border-radius: 50%; transition: background 0.3s, color 0.3s, border-color 0.3s; }
+.peers-nav button:hover { background: var(--dark); color: var(--cream); border-color: var(--dark); }
+
+/* --- Footer --- */
+footer { margin-top: var(--section); padding: clamp(4rem, 9vw, 8rem) var(--gutter) 2rem; background: var(--ink); color: var(--paper); position: relative; overflow: hidden; }
+.foot-label { color: rgba(246,237,219,0.4); }
+.footer-cta { font-family: var(--serif); font-weight: 300; font-size: clamp(3.4rem, 15vw, 15rem); line-height: 0.86; letter-spacing: -0.055em; margin: 1.5rem 0 clamp(3rem, 7vw, 6rem); }
+.footer-cta a { text-decoration: none; display: inline-block; transition: color 0.4s; }
+.footer-cta a em { font-style: italic; color: var(--burnt-orange); }
+.footer-cta a:hover { color: var(--burnt-orange); }
+.footer-cta a .arr { display: inline-block; font-family: var(--sans); font-weight: 300; font-size: 0.5em; vertical-align: 0.5em; transition: transform 0.5s var(--ease); }
+.footer-cta a:hover .arr { transform: translate(0.12em, -0.12em); }
+.foot-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 1.5rem; border-top: 1px solid rgba(246,237,219,0.15); padding-top: 1.4rem; }
+.foot-col { grid-column: span 3; }
+.foot-col h4 { font-family: var(--mono); font-weight: 400; font-size: 0.6rem; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(246,237,219,0.4); margin-bottom: 0.8rem; }
+.foot-col a, .foot-col p { display: block; font-size: 0.9rem; color: rgba(246,237,219,0.85); text-decoration: none; line-height: 1.9; }
+.foot-col a:hover { color: var(--burnt-orange); }
+.foot-end { display: flex; justify-content: space-between; margin-top: 3.5rem; color: rgba(246,237,219,0.35); font-size: 0.58rem; }
+
+/* --- Responsive --- */
+@media (max-width: 1000px) {
+  .tiles { grid-template-columns: repeat(2, 1fr); }
+  .stats { grid-template-columns: repeat(2, 1fr); row-gap: 2.5rem; }
 }
-
-.about-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: var(--space-xl);
-  align-items: start;
-}
-
-.about-text h2 {
-  font-size: clamp(2rem, 4vw, 3.5rem);
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  line-height: 1.1;
-  margin-bottom: var(--space-md);
-  color: var(--dark);
-}
-
-.about-text p {
-  font-size: 1rem;
-  line-height: 1.7;
-  color: var(--text-2);
-  margin-bottom: var(--space-sm);
-  max-width: 50ch;
-}
-
-.about-right {
-  padding-top: var(--space-md);
-}
-
-.capabilities-label {
-  font-family: var(--mono);
-  font-size: 0.65rem;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-  color: var(--text-3);
-  margin-bottom: var(--space-md);
-}
-
-.capabilities-list {
-  list-style: none;
-  margin-bottom: var(--space-lg);
-}
-
-.capabilities-list li {
-  font-size: 1.05rem;
-  font-weight: 500;
-  padding: var(--space-xs) 0;
-  border-bottom: 1px solid rgba(59, 42, 42, 0.08);
-  color: var(--dark);
-}
-
-.stat-row {
-  display: flex;
-  gap: var(--space-lg);
-  margin-top: var(--space-lg);
-  padding-top: var(--space-lg);
-  border-top: 1px solid var(--text-3);
-}
-
-.stat {
-  display: flex;
-  flex-direction: column;
-}
-
-.stat-number {
-  font-size: clamp(1.8rem, 3vw, 2.5rem);
-  font-weight: 700;
-  color: var(--burnt-orange);
-  line-height: 1;
-  white-space: nowrap;
-}
-
-.stat-label {
-  font-family: var(--mono);
-  font-size: 0.6rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--text-3);
-  margin-top: var(--space-xs);
-}
-
-/* --- Testimonials --- */
-.testimonials {
-  padding: var(--space-2xl) var(--space-md) var(--space-xl);
-}
-
-.testimonials-label {
-  font-family: var(--mono);
-  font-size: 0.65rem;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-  color: var(--text-3);
-  margin-bottom: var(--space-lg);
-}
-
-.testimonials-track {
-  display: flex;
-  gap: var(--space-md);
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  scrollbar-width: none;
-  -webkit-overflow-scrolling: touch;
-  padding-bottom: var(--space-sm);
-}
-
-.testimonials-track::-webkit-scrollbar { display: none; }
-
-.testimonial-card {
-  flex: 0 0 calc(33.333% - var(--space-md));
-  min-width: 280px;
-  scroll-snap-align: start;
-  padding: var(--space-md);
-  border: 1px solid var(--text-3);
-  border-radius: 0;
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-sm);
-}
-
-.testimonial-header {
-  display: flex;
-  align-items: center;
-  gap: var(--space-sm);
-}
-
-.testimonial-avatar {
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  object-fit: cover;
-  background: var(--text-3);
-  flex-shrink: 0;
-}
-
-.testimonial-info {
-  display: flex;
-  flex-direction: column;
-  gap: 0.15rem;
-}
-
-.testimonial-name {
-  font-size: 0.85rem;
-  font-weight: 600;
-  letter-spacing: -0.01em;
-  color: var(--text-1);
-}
-
-.testimonial-title {
-  font-family: var(--mono);
-  font-size: 0.6rem;
-  letter-spacing: 0.05em;
-  color: var(--text-3);
-  text-transform: uppercase;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.testimonial-quote {
-  font-size: 0.85rem;
-  line-height: 1.55;
-  color: var(--text-2);
-  display: -webkit-box;
-  -webkit-line-clamp: 5;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-  transition: all 0.3s ease;
-}
-
-.testimonial-quote.expanded {
-  -webkit-line-clamp: unset;
-}
-
-.testimonial-toggle {
-  font-family: var(--mono);
-  font-size: 0.6rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--burnt-orange);
-  cursor: pointer;
-  background: none;
-  border: none;
-  padding: 0;
-  text-align: left;
-}
-
-.testimonial-toggle:hover {
-  text-decoration: underline;
-}
-
-.testimonials-dots {
-  display: flex;
-  justify-content: center;
-  gap: 0.5rem;
-  margin-top: var(--space-md);
-}
-
-.testimonials-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--text-3);
-  opacity: 0.3;
-  border: none;
-  padding: 0;
-  cursor: pointer;
-  transition: opacity 0.3s ease;
-}
-
-.testimonials-dot.active {
-  opacity: 1;
-  background: var(--dark);
-}
-
 @media (max-width: 768px) {
-  .testimonials-track { gap: 1.25rem; }
-  .testimonial-card {
-    flex: 0 0 calc(100vw - 6rem);
-    min-width: auto;
-  }
+  nav { grid-template-columns: 1fr auto; }
+  .nav-cta { display: none; }
+  .menu-toggle { display: flex; }
+  .nav-links { display: none; grid-column: 1 / -1; flex-direction: column; gap: 0; padding: 1rem 0 0.5rem; }
+  nav.nav-open .nav-links { display: flex; }
+  .nav-links a { display: block; padding: 0.7rem 0; font-size: 1.5rem; font-family: var(--serif); color: var(--dark); border-top: 1px solid var(--rule); }
+  .hero h1 { font-size: clamp(2.2rem, 10.4vw, 5rem); }
+  .hero-meta .who { grid-column: 1 / -1; }
+  .hero-meta p { grid-column: 1 / -1; }
+  .reel { grid-template-columns: repeat(3, 1fr); }
+  .reel-item:nth-child(n+4) { display: none; }
+  .sec-num { grid-column: 1 / span 2; }
+  .sec-title { grid-column: 3 / -1; }
+  .sec-note { grid-column: 3 / -1; }
+  .approach-kicker, .approach-body, .about-left, .about-right { grid-column: 1 / -1; }
+  .approach-kicker { margin-bottom: 1rem; }
+  .tiles { grid-template-columns: 1fr; }
+  .tile-desc { max-width: none; }
+  .foot-col { grid-column: span 6; margin-bottom: 1.2rem; }
+  .about-left { margin-bottom: 2rem; }
+  .metric-v { font-size: 2.6rem; }
+  .case-title { font-size: 1.5rem; }
 }
-
-/* --- Contact / Footer --- */
-footer {
-  padding: var(--space-2xl) var(--space-md) var(--space-lg);
-  background: var(--dark);
-  color: var(--cream);
-  position: relative;
-}
-
-.footer-cta {
-  font-size: clamp(2.5rem, 7vw, 7rem);
-  font-weight: 700;
-  letter-spacing: -0.03em;
-  line-height: 0.95;
-  margin-bottom: var(--space-xl);
-}
-
-.footer-cta a {
-  color: var(--cream);
-  text-decoration: none;
-  transition: color 0.3s ease;
-  position: relative;
-}
-
-.footer-cta a:hover {
-  color: var(--burnt-orange);
-}
-
-.footer-bottom {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  border-top: 1px solid rgba(240, 228, 203, 0.15);
-  padding-top: var(--space-md);
-}
-
-.footer-links {
-  display: flex;
-  gap: var(--space-md);
-  list-style: none;
-}
-
-.footer-links a {
-  font-size: 0.75rem;
-  font-weight: 500;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: rgba(240, 228, 203, 0.5);
-  text-decoration: none;
-  transition: color 0.3s ease;
-}
-
-.footer-links a:hover {
-  color: var(--burnt-orange);
-}
-
-.footer-copy {
-  font-family: var(--mono);
-  font-size: 0.6rem;
-  letter-spacing: 0.1em;
-  color: rgba(240, 228, 203, 0.3);
-}
-
-/* --- Mobile --- */
-@media (max-width: 768px) {
-  :root {
-    --space-md: 1.25rem;
-    --space-lg: 3rem;
-    --space-xl: 5rem;
-    --space-2xl: 6rem;
-  }
-
-  .hero {
-    padding-bottom: var(--space-xl);
-  }
-
-  .hero-sub {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: var(--space-md);
-  }
-
-  .hero-scroll {
-    display: none;
-  }
-
-  .about-grid {
-    grid-template-columns: 1fr;
-    gap: var(--space-lg);
-  }
-
-  .work-link {
-    grid-template-columns: auto 1fr;
-    gap: var(--space-xs) var(--space-sm);
-  }
-
-  .work-links,
-  .work-category,
-  .work-year {
-    grid-column: 2;
-  }
-
-  .stat-row {
-    gap: var(--space-md);
-  }
-
-  .footer-bottom {
-    flex-direction: column;
-    gap: var(--space-md);
-    align-items: flex-start;
-  }
-
-  nav {
-    padding: 0.5rem var(--space-md);
-    padding-top: max(0.5rem, env(safe-area-inset-top, 0.5rem));
-  }
-
-  nav.scrolled {
-    padding: 0.4rem var(--space-md);
-    padding-top: max(0.4rem, env(safe-area-inset-top, 0.4rem));
-  }
-
-}
-
-@media (max-width: 480px) {
-  .hero-name {
-    font-size: clamp(3rem, 16vw, 5rem);
-  }
-
-  .work-title {
-    font-size: clamp(1.4rem, 7vw, 2rem);
-  }
-
-  .footer-cta {
-    font-size: clamp(2rem, 10vw, 3rem);
-  }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-delay: 0s !important; transition-duration: 0.01ms !important; }
+  .manifesto .w { opacity: 1; filter: none; }
+  .marquee-inner { animation: none; }
 }
 </style>
 </head>
 <body>
 
-<!-- Navigation -->
 <nav>
-  <a href="#" class="nav-logo">Bryan Clark</a>
-  <button class="menu-toggle" aria-label="Menu">
-    <span></span>
-    <span></span>
-    <span></span>
-  </button>
+  <a href="#top" class="nav-logo"><span class="nav-mark"><i></i><i></i><i></i></span>Bryan Clark</a>
   <ul class="nav-links">
+    <li><a href="#now">Now</a></li>
     <li><a href="#work">Work</a></li>
+    <li><a href="#portfolio">Portfolio</a></li>
     <li><a href="#about">About</a></li>
-    <li><a href="#testimonials">Peers</a></li>
-    <li><a href="#contact">Contact</a></li>
+    <li><a href="#peers">Peers</a></li>
   </ul>
+  <a href="#contact" class="nav-cta">Work with me <span>&#8599;</span></a>
+  <button class="menu-toggle" aria-label="Menu"><span></span><span></span><span></span></button>
 </nav>
 
 <!-- Hero -->
-<section class="hero" id="hero">
-  <h1 class="hero-name">
-    <span class="hero-reveal">BRYAN</span>
-    <span class="hero-reveal outline">CLARK</span>
+<header class="hero" id="top">
+  <p class="hero-status mono"><span class="pulse"></span>Now &middot; Head of Growth at Bit Bot Media + OpenWater</p>
+  <h1>
+    <span class="line"><span>Cold start to scale,</span></span>
+    <span class="line"><span>for brands people</span></span>
+    <span class="line"><span><em>become fans of.</em></span></span>
   </h1>
-  <div class="hero-sub">
-    <p class="hero-descriptor">
-      I build products and the distribution<br>
-      systems that make them grow.
-    </p>
-    <div class="hero-scroll">
-      <span>Scroll</span>
-      <div class="scroll-line"></div>
-    </div>
+  <div class="hero-meta">
+    <div class="who mono">Bryan Clark<br>Chicago, IL &middot; <span id="clock">--:--</span> CT</div>
+    <p>I'm an intuitive brand builder and a head of growth for consumer tech and entertainment companies. I also build and back apps and software of my own.</p>
   </div>
-</section>
+  <div class="reel" aria-hidden="true">
+    <figure class="reel-item" data-speed="0.06"><video src="media/tor-animation.mp4" poster="media/posters/tor-animation.jpg" autoplay muted loop playsinline></video><figcaption class="mono">Unioverse</figcaption></figure>
+    <figure class="reel-item" data-speed="-0.05"><video src="media/spekter-city.mp4" poster="media/posters/spekter-city.jpg" autoplay muted loop playsinline></video><figcaption class="mono">Spekter City</figcaption></figure>
+    <figure class="reel-item" data-speed="0.1"><video src="media/reyu-portal.mp4" poster="media/posters/reyu-portal.jpg" autoplay muted loop playsinline></video><figcaption class="mono">Reyu Drop</figcaption></figure>
+    <figure class="reel-item" data-speed="-0.03"><video src="media/purge-visuals.mp4" poster="media/posters/purge-visuals.jpg" autoplay muted loop playsinline></video><figcaption class="mono">PURGE Tour</figcaption></figure>
+    <figure class="reel-item" data-speed="0.07"><video src="media/unioverse-anthology.mp4" poster="media/posters/unioverse-anthology.jpg" autoplay muted loop playsinline></video><figcaption class="mono">Anthology</figcaption></figure>
+  </div>
+</header>
 
-<!-- Media Collage -->
-<section class="media-collage reveal">
-  <p class="section-label">Campaigns</p>
-  <div class="collage-track-wrapper">
-    <div class="collage-track">
-      <!-- Row 1 — Entertainment & Creative (contrast rhythm: dark↔light↔warm↔cool) -->
-      <div class="collage-item">
-        <video src="media/purge-visuals.mp4" autoplay muted loop playsinline></video>
-        <div class="collage-data">
-          <span class="collage-industry">Events</span>
-          <span class="collage-campaign">PURGE — Tour</span>
-          <div class="collage-detail">
-            <span class="collage-channels">Paid Social · Strategic Organic</span>
-            <div class="collage-metrics">
-              <span class="collage-metric">CPA<b>$2.40</b></span>
-              <span class="collage-metric">ROAS<b>2.2x</b></span>
-            </div>
-          </div>
-        </div>
+<!-- I. Approach -->
+<section id="approach">
+  <div class="sec-head"><span class="sec-num">I</span><span class="sec-title">Approach</span></div>
+  <div class="approach-grid">
+    <h2 class="approach-kicker reveal">Underpriced<br>attention<sup>1</sup></h2>
+    <div class="approach-body">
+      <div class="manifesto" id="manifesto">
+        <p>Great products don't win. Distribution does.</p>
+        <p>Most launches fail quietly. Good product, no audience, no engine. I start where there is nothing, find the attention everyone else is underpricing, and turn strangers into superfans.</p>
+        <p>Then I build the system that keeps it going: the brand, the community and the paid acquisition, wired together so each one pays for the next.</p>
       </div>
-      <div class="collage-item">
-        <video src="media/erika-tham-ep.mp4" autoplay muted loop playsinline></video>
-        <div class="collage-data">
-          <span class="collage-industry">Creative</span>
-          <span class="collage-campaign">Erika Tham — Debut EP</span>
-          <div class="collage-detail">
-            <span class="collage-channels">Paid Social · Email</span>
-            <div class="collage-metrics">
-              <span class="collage-metric">CPM<b>$2.80</b></span>
-              <span class="collage-metric">CR<b>3.6%</b></span>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="collage-item">
-        <img src="media/s-deniro-registered.jpg" alt="S. Deniro — Yours Truly">
-        <div class="collage-data">
-          <span class="collage-industry">Creative</span>
-          <span class="collage-campaign">S. Deniro — Yours Truly</span>
-          <div class="collage-detail">
-            <span class="collage-channels">Strategic Organic · Paid Social</span>
-            <div class="collage-metrics">
-              <span class="collage-metric">CPM<b>$4.20</b></span>
-              <span class="collage-metric">CR<b>5.8%</b></span>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="collage-item">
-        <video src="media/hardrock-nightlife.mp4" autoplay muted loop playsinline></video>
-        <div class="collage-data">
-          <span class="collage-industry">Events</span>
-          <span class="collage-campaign">Hard Rock Nightlife — Race Week '23</span>
-          <div class="collage-detail">
-            <span class="collage-channels">Paid Social · Display</span>
-            <div class="collage-metrics">
-              <span class="collage-metric">CPM<b>$5.40</b></span>
-              <span class="collage-metric">ROAS<b>2.1x</b></span>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="collage-item">
-        <img src="media/hardrock-raceweek.jpg" alt="DAER Dayclub" style="object-position: center 100%; transform: scale(1.05); transform-origin: center bottom;">
-        <div class="collage-data">
-          <span class="collage-industry">Events</span>
-          <span class="collage-campaign">DAER — Dayclub</span>
-          <div class="collage-detail">
-            <span class="collage-channels">Paid Social · Display · Email</span>
-            <div class="collage-metrics">
-              <span class="collage-metric">CPM<b>$5.80</b></span>
-              <span class="collage-metric">ROAS<b>1.8x</b></span>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="collage-item">
-        <video src="media/mavv-visuals.mp4" autoplay muted loop playsinline></video>
-        <div class="collage-data">
-          <span class="collage-industry">Creative</span>
-          <span class="collage-campaign">MAVV — Campaign</span>
-          <div class="collage-detail">
-            <span class="collage-channels">Paid Social · Strategic Organic</span>
-            <div class="collage-metrics">
-              <span class="collage-metric">CPM<b>$3.40</b></span>
-              <span class="collage-metric">CR<b>4.1%</b></span>
-            </div>
-          </div>
-        </div>
-      </div>
-      <!-- Duplicate for seamless loop -->
-      <div class="collage-item">
-        <video src="media/purge-visuals.mp4" autoplay muted loop playsinline></video>
-        <div class="collage-data">
-          <span class="collage-industry">Events</span>
-          <span class="collage-campaign">PURGE — Tour</span>
-          <div class="collage-detail">
-            <span class="collage-channels">Paid Social · Strategic Organic</span>
-            <div class="collage-metrics">
-              <span class="collage-metric">CPA<b>$2.40</b></span>
-              <span class="collage-metric">ROAS<b>2.2x</b></span>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="collage-item">
-        <video src="media/erika-tham-ep.mp4" autoplay muted loop playsinline></video>
-        <div class="collage-data">
-          <span class="collage-industry">Creative</span>
-          <span class="collage-campaign">Erika Tham — Debut EP</span>
-          <div class="collage-detail">
-            <span class="collage-channels">Paid Social · Email</span>
-            <div class="collage-metrics">
-              <span class="collage-metric">CPM<b>$2.80</b></span>
-              <span class="collage-metric">CR<b>3.6%</b></span>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="collage-item">
-        <img src="media/s-deniro-registered.jpg" alt="S. Deniro — Yours Truly">
-        <div class="collage-data">
-          <span class="collage-industry">Creative</span>
-          <span class="collage-campaign">S. Deniro — Yours Truly</span>
-          <div class="collage-detail">
-            <span class="collage-channels">Strategic Organic · Paid Social</span>
-            <div class="collage-metrics">
-              <span class="collage-metric">CPM<b>$4.20</b></span>
-              <span class="collage-metric">CR<b>5.8%</b></span>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="collage-item">
-        <video src="media/hardrock-nightlife.mp4" autoplay muted loop playsinline></video>
-        <div class="collage-data">
-          <span class="collage-industry">Events</span>
-          <span class="collage-campaign">Hard Rock Nightlife — Race Week '23</span>
-          <div class="collage-detail">
-            <span class="collage-channels">Paid Social · Display</span>
-            <div class="collage-metrics">
-              <span class="collage-metric">CPM<b>$5.40</b></span>
-              <span class="collage-metric">ROAS<b>2.1x</b></span>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="collage-item">
-        <img src="media/hardrock-raceweek.jpg" alt="DAER Dayclub" style="object-position: center 100%; transform: scale(1.05); transform-origin: center bottom;">
-        <div class="collage-data">
-          <span class="collage-industry">Events</span>
-          <span class="collage-campaign">DAER — Dayclub</span>
-          <div class="collage-detail">
-            <span class="collage-channels">Paid Social · Display · Email</span>
-            <div class="collage-metrics">
-              <span class="collage-metric">CPM<b>$5.80</b></span>
-              <span class="collage-metric">ROAS<b>1.8x</b></span>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="collage-item">
-        <video src="media/mavv-visuals.mp4" autoplay muted loop playsinline></video>
-        <div class="collage-data">
-          <span class="collage-industry">Creative</span>
-          <span class="collage-campaign">MAVV — Campaign</span>
-          <div class="collage-detail">
-            <span class="collage-channels">Paid Social · Strategic Organic</span>
-            <div class="collage-metrics">
-              <span class="collage-metric">CPM<b>$3.40</b></span>
-              <span class="collage-metric">CR<b>4.1%</b></span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-    <div class="collage-track collage-track--reverse">
-      <!-- Row 2 — Gaming, Transmedia & Creative (contrast rhythm) -->
-      <div class="collage-item">
-        <video src="media/cinematic-trailer.mp4" autoplay muted loop playsinline style="transform: scale(1.35); transform-origin: center center;"></video>
-        <div class="collage-data">
-          <span class="collage-industry">Gaming</span>
-          <span class="collage-campaign">Unioverse — Launch</span>
-          <div class="collage-detail">
-            <span class="collage-channels">Paid Social · Display</span>
-            <div class="collage-metrics">
-              <span class="collage-metric">CPI<b>$0.10</b></span>
-              <span class="collage-metric">CR<b>4.2%</b></span>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="collage-item">
-        <img src="media/krisha-render.jpg" alt="Unioverse — Krishah" style="object-position: center 0%;">
-        <div class="collage-data">
-          <span class="collage-industry">Gaming</span>
-          <span class="collage-campaign">Unioverse — Krishah Drop</span>
-          <div class="collage-detail">
-            <span class="collage-channels">Paid Social · Strategic Organic</span>
-            <div class="collage-metrics">
-              <span class="collage-metric">CPA<b>$2.80</b></span>
-              <span class="collage-metric">CR<b>4.6%</b></span>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="collage-item">
-        <video src="media/hoverdrome-tourney.mp4" autoplay muted loop playsinline></video>
-        <div class="collage-data">
-          <span class="collage-industry">Gaming</span>
-          <span class="collage-campaign">Unioverse — Games</span>
-          <div class="collage-detail">
-            <span class="collage-channels">Esports · UGC · Community</span>
-            <div class="collage-metrics">
-              <span class="collage-metric">Modes<b>2</b></span>
-              <span class="collage-metric">Type<b>F2P</b></span>
-            </div>
-          </div>
-          <a href="https://www.youtube.com/watch?v=Bca61-RowT0" target="_blank" rel="noopener" class="collage-link">Watch &#8599;</a>
-        </div>
-      </div>
-      <div class="collage-item">
-        <video src="media/unioverse-collectibles.mp4" autoplay muted loop playsinline></video>
-        <div class="collage-data">
-          <span class="collage-industry">Transmedia</span>
-          <span class="collage-campaign">Unioverse — Collectibles</span>
-          <div class="collage-detail">
-            <span class="collage-channels">Strategic Organic</span>
-            <div class="collage-metrics">
-              <span class="collage-metric">CPM<b>$0.01</b></span>
-              <span class="collage-metric">CR<b>3.4%</b></span>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="collage-item">
-        <video src="media/tor-animation.mp4" autoplay muted loop playsinline style="object-position: center 20%; transform: scale(1.3); transform-origin: center 20%;"></video>
-        <div class="collage-data">
-          <span class="collage-industry">Gaming</span>
-          <span class="collage-campaign">Unioverse — Tor Drop</span>
-          <div class="collage-detail">
-            <span class="collage-channels">Paid Social · Strategic Organic</span>
-            <div class="collage-metrics">
-              <span class="collage-metric">CPA<b>$4.80</b></span>
-              <span class="collage-metric">CR<b>4.1%</b></span>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="collage-item">
-        <video src="media/comic-trailer.mp4" autoplay muted loop playsinline></video>
-        <div class="collage-data">
-          <span class="collage-industry">Transmedia</span>
-          <span class="collage-campaign">Unioverse — Comics</span>
-          <div class="collage-detail">
-            <span class="collage-channels">Strategic Organic · Paid Social</span>
-            <div class="collage-metrics">
-              <span class="collage-metric">CPM<b>$4.80</b></span>
-              <span class="collage-metric">CR<b>3.8%</b></span>
-            </div>
-          </div>
-          <a href="https://hexpublishers.com/publications_unioverse-hero-collection.html" target="_blank" rel="noopener" class="collage-link">Order &#8599;</a>
-        </div>
-      </div>
-      <div class="collage-item">
-        <video src="media/reyu-portal.mp4" autoplay muted loop playsinline style="object-position: center 30%;"></video>
-        <div class="collage-data">
-          <span class="collage-industry">Gaming</span>
-          <span class="collage-campaign">Unioverse — Reyu Drop</span>
-          <div class="collage-detail">
-            <span class="collage-channels">Paid Social · Strategic Organic</span>
-            <div class="collage-metrics">
-              <span class="collage-metric">CPA<b>$3.20</b></span>
-              <span class="collage-metric">CR<b>5.2%</b></span>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="collage-item">
-        <video src="media/unioverse-anthology.mp4" autoplay muted loop playsinline></video>
-        <div class="collage-data">
-          <span class="collage-industry">Transmedia</span>
-          <span class="collage-campaign">Unioverse — Anthology</span>
-          <div class="collage-detail">
-            <span class="collage-channels">Strategic Organic</span>
-            <div class="collage-metrics">
-              <span class="collage-metric">CPM<b>$0.01</b></span>
-              <span class="collage-metric">CR<b>3.4%</b></span>
-            </div>
-          </div>
-          <a href="https://hexpublishers.com/publications_unioverse-anthology-tales-of-the-reconvergence.html" target="_blank" rel="noopener" class="collage-link">Order &#8599;</a>
-        </div>
-      </div>
-      <div class="collage-item">
-        <video src="media/spekter-openbeta.mp4" autoplay muted loop playsinline></video>
-        <div class="collage-data">
-          <span class="collage-industry">Gaming</span>
-          <span class="collage-campaign">Spekter Agency — Open Beta</span>
-          <div class="collage-detail">
-            <span class="collage-channels">Paid Social · ASO · Growth Tactics</span>
-            <div class="collage-metrics">
-              <span class="collage-metric">CPI<b>$0.08</b></span>
-              <span class="collage-metric">D7<b>42%</b></span>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="collage-item">
-        <video src="media/aitv-reel.mp4" autoplay muted loop playsinline preload="auto"></video>
-        <div class="collage-data">
-          <span class="collage-industry">Creative</span>
-          <span class="collage-campaign">AITV — Agency Reel</span>
-          <div class="collage-detail">
-            <span class="collage-channels">Full-Service · All Platforms</span>
-            <div class="collage-metrics">
-              <span class="collage-metric">Clients<b>20+</b></span>
-              <span class="collage-metric">Platforms<b>All</b></span>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="collage-item">
-        <video src="media/spekter-city.mp4" autoplay muted loop playsinline></video>
-        <div class="collage-data">
-          <span class="collage-industry">Gaming</span>
-          <span class="collage-campaign">Spekter City — Closed Beta</span>
-          <div class="collage-detail">
-            <span class="collage-channels">Paid Social · Community · ASO</span>
-            <div class="collage-metrics">
-              <span class="collage-metric">CPI<b>$0.12</b></span>
-              <span class="collage-metric">D7<b>38%</b></span>
-            </div>
-          </div>
-        </div>
-      </div>
-      <!-- Duplicate for seamless loop -->
-      <div class="collage-item">
-        <video src="media/cinematic-trailer.mp4" autoplay muted loop playsinline style="transform: scale(1.35); transform-origin: center center;"></video>
-        <div class="collage-data">
-          <span class="collage-industry">Gaming</span>
-          <span class="collage-campaign">Unioverse — Launch</span>
-          <div class="collage-detail">
-            <span class="collage-channels">Paid Social · Display</span>
-            <div class="collage-metrics">
-              <span class="collage-metric">CPI<b>$0.10</b></span>
-              <span class="collage-metric">CR<b>4.2%</b></span>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="collage-item">
-        <img src="media/krisha-render.jpg" alt="Unioverse — Krishah" style="object-position: center 0%;">
-        <div class="collage-data">
-          <span class="collage-industry">Gaming</span>
-          <span class="collage-campaign">Unioverse — Krishah Drop</span>
-          <div class="collage-detail">
-            <span class="collage-channels">Paid Social · Strategic Organic</span>
-            <div class="collage-metrics">
-              <span class="collage-metric">CPA<b>$2.80</b></span>
-              <span class="collage-metric">CR<b>4.6%</b></span>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="collage-item">
-        <video src="media/hoverdrome-tourney.mp4" autoplay muted loop playsinline></video>
-        <div class="collage-data">
-          <span class="collage-industry">Gaming</span>
-          <span class="collage-campaign">Unioverse — Games</span>
-          <div class="collage-detail">
-            <span class="collage-channels">Esports · UGC · Community</span>
-            <div class="collage-metrics">
-              <span class="collage-metric">Modes<b>2</b></span>
-              <span class="collage-metric">Type<b>F2P</b></span>
-            </div>
-          </div>
-          <a href="https://www.youtube.com/watch?v=Bca61-RowT0" target="_blank" rel="noopener" class="collage-link">Watch &#8599;</a>
-        </div>
-      </div>
-      <div class="collage-item">
-        <video src="media/unioverse-collectibles.mp4" autoplay muted loop playsinline></video>
-        <div class="collage-data">
-          <span class="collage-industry">Transmedia</span>
-          <span class="collage-campaign">Unioverse — Collectibles</span>
-          <div class="collage-detail">
-            <span class="collage-channels">Strategic Organic</span>
-            <div class="collage-metrics">
-              <span class="collage-metric">CPM<b>$0.01</b></span>
-              <span class="collage-metric">CR<b>3.4%</b></span>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="collage-item">
-        <video src="media/tor-animation.mp4" autoplay muted loop playsinline style="object-position: center 20%; transform: scale(1.3); transform-origin: center 20%;"></video>
-        <div class="collage-data">
-          <span class="collage-industry">Gaming</span>
-          <span class="collage-campaign">Unioverse — Tor Drop</span>
-          <div class="collage-detail">
-            <span class="collage-channels">Paid Social · Strategic Organic</span>
-            <div class="collage-metrics">
-              <span class="collage-metric">CPA<b>$4.80</b></span>
-              <span class="collage-metric">CR<b>4.1%</b></span>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="collage-item">
-        <video src="media/comic-trailer.mp4" autoplay muted loop playsinline></video>
-        <div class="collage-data">
-          <span class="collage-industry">Transmedia</span>
-          <span class="collage-campaign">Unioverse — Comics</span>
-          <div class="collage-detail">
-            <span class="collage-channels">Strategic Organic · Paid Social</span>
-            <div class="collage-metrics">
-              <span class="collage-metric">CPM<b>$4.80</b></span>
-              <span class="collage-metric">CR<b>3.8%</b></span>
-            </div>
-          </div>
-          <a href="https://hexpublishers.com/publications_unioverse-hero-collection.html" target="_blank" rel="noopener" class="collage-link">Order &#8599;</a>
-        </div>
-      </div>
-      <div class="collage-item">
-        <video src="media/reyu-portal.mp4" autoplay muted loop playsinline style="object-position: center 30%;"></video>
-        <div class="collage-data">
-          <span class="collage-industry">Gaming</span>
-          <span class="collage-campaign">Unioverse — Reyu Drop</span>
-          <div class="collage-detail">
-            <span class="collage-channels">Paid Social · Strategic Organic</span>
-            <div class="collage-metrics">
-              <span class="collage-metric">CPA<b>$3.20</b></span>
-              <span class="collage-metric">CR<b>5.2%</b></span>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="collage-item">
-        <video src="media/unioverse-anthology.mp4" autoplay muted loop playsinline></video>
-        <div class="collage-data">
-          <span class="collage-industry">Transmedia</span>
-          <span class="collage-campaign">Unioverse — Anthology</span>
-          <div class="collage-detail">
-            <span class="collage-channels">Strategic Organic</span>
-            <div class="collage-metrics">
-              <span class="collage-metric">CPM<b>$0.01</b></span>
-              <span class="collage-metric">CR<b>3.4%</b></span>
-            </div>
-          </div>
-          <a href="https://hexpublishers.com/publications_unioverse-anthology-tales-of-the-reconvergence.html" target="_blank" rel="noopener" class="collage-link">Order &#8599;</a>
-        </div>
-      </div>
-      <div class="collage-item">
-        <video src="media/spekter-openbeta.mp4" autoplay muted loop playsinline></video>
-        <div class="collage-data">
-          <span class="collage-industry">Gaming</span>
-          <span class="collage-campaign">Spekter Agency — Open Beta</span>
-          <div class="collage-detail">
-            <span class="collage-channels">Paid Social · ASO · Growth Tactics</span>
-            <div class="collage-metrics">
-              <span class="collage-metric">CPI<b>$0.08</b></span>
-              <span class="collage-metric">D7<b>42%</b></span>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="collage-item">
-        <video src="media/aitv-reel.mp4" autoplay muted loop playsinline preload="auto"></video>
-        <div class="collage-data">
-          <span class="collage-industry">Creative</span>
-          <span class="collage-campaign">AITV — Agency Reel</span>
-          <div class="collage-detail">
-            <span class="collage-channels">Full-Service · All Platforms</span>
-            <div class="collage-metrics">
-              <span class="collage-metric">Clients<b>20+</b></span>
-              <span class="collage-metric">Platforms<b>All</b></span>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="collage-item">
-        <video src="media/spekter-city.mp4" autoplay muted loop playsinline></video>
-        <div class="collage-data">
-          <span class="collage-industry">Gaming</span>
-          <span class="collage-campaign">Spekter City — Closed Beta</span>
-          <div class="collage-detail">
-            <span class="collage-channels">Paid Social · Community · ASO</span>
-            <div class="collage-metrics">
-              <span class="collage-metric">CPI<b>$0.12</b></span>
-              <span class="collage-metric">D7<b>38%</b></span>
-            </div>
-          </div>
-        </div>
-      </div>
-            </div>
-          </div>
-        </div>
+      <div class="stats">
+        <div class="reveal"><div class="stat-number" data-count="1" data-suffix="M+">1M+</div><div class="stat-label mono">Users acquired</div></div>
+        <div class="reveal"><div class="stat-number" data-count="5" data-prefix="$" data-suffix="M+">$5M+</div><div class="stat-label mono">Revenue generated</div></div>
+        <div class="reveal"><div class="stat-number" data-count="400" data-suffix="K">400K</div><div class="stat-label mono">Community built from zero</div></div>
+        <div class="reveal"><div class="stat-number" data-count="25" data-suffix="+">25+</div><div class="stat-label mono">Launches directed</div></div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- Selected Work -->
-<section class="work" id="work">
-  <p class="section-label reveal">Selected Work</p>
-  <ul class="work-list">
-    <li class="work-item reveal reveal-delay-1">
-      <div class="work-link">
-        <span class="work-index">01</span>
-        <div class="work-title-group">
-          <span class="work-title">Bloom</span>
-          <span class="work-descriptor">Voice-first AI answer engine</span>
-        </div>
-        <span class="work-category">Consumer App</span>
-        <span class="work-year">2026</span>
-        <ul class="work-links">
-          <li><a href="https://askbloom.app" target="_blank" rel="noopener">App Store <span class="arrow">&#8599;</span></a></li>
-        </ul>
-      </div>
-    </li>
-    <li class="work-item reveal reveal-delay-3">
-      <div class="work-link">
-        <span class="work-index">02</span>
-        <div class="work-title-group">
-          <span class="work-title">Spekter Games</span>
-          <span class="work-descriptor">Mobile gaming studio</span>
-        </div>
-        <span class="work-category">Games Studio</span>
-        <span class="work-year">2025</span>
-        <ul class="work-links">
-          <li><a href="https://t.me/spekteragency_bot" target="_blank" rel="noopener">Play Spekter Agency <span class="arrow">&#8599;</span></a></li>
-        </ul>
-      </div>
-    </li>
-    <li class="work-item reveal reveal-delay-4">
-      <div class="work-link">
-        <span class="work-index">03</span>
-        <div class="work-title-group">
-          <span class="work-title">ChronoSpace</span>
-          <span class="work-descriptor">4D information capture technology</span>
-        </div>
-        <span class="work-category">AI Research Lab</span>
-        <span class="work-year">2025</span>
-        <ul class="work-links">
-          <li><a href="https://www.linkedin.com/pulse/two-classes-spatial-ai-canvas-camera-paul-walborsky-afvac/" target="_blank" rel="noopener">Spatial AI <span class="arrow">&#8599;</span></a></li>
-        </ul>
-      </div>
-    </li>
-    <li class="work-item reveal">
-      <div class="work-link">
-        <span class="work-index">04</span>
-        <div class="work-title-group">
-          <span class="work-title">Unioverse</span>
-          <span class="work-descriptor">Sci-fi universe full of comics, stories, and games</span>
-        </div>
-        <span class="work-category">Transmedia IP</span>
-        <span class="work-year">2022</span>
-        <ul class="work-links">
-          <li><a href="https://unioverse.com" target="_blank" rel="noopener">Website <span class="arrow">&#8599;</span></a></li>
-        </ul>
-      </div>
-    </li>
-    <li class="work-item reveal">
-      <div class="work-link">
-        <span class="work-index">05</span>
-        <div class="work-title-group">
-          <span class="work-title">AITV</span>
-          <span class="work-descriptor">Agency turned strategic acquisition</span>
-        </div>
-        <span class="work-category">Growth Agency</span>
-        <span class="work-year">2020</span>
-        <ul class="work-links">
-          <li><a href="https://aitv.agency" target="_blank" rel="noopener">Website <span class="arrow">&#8599;</span></a></li>
-        </ul>
-      </div>
-    </li>
-  </ul>
+<!-- II. Now -->
+<section id="now">
+  <div class="sec-head"><span class="sec-num">II</span><span class="sec-title">Now &mdash; Head of Growth</span><span class="sec-note">A few companies at a time, embedded as the growth lead. Tap a tile to open it.</span></div>
+  <div class="tiles" data-group="now"></div>
 </section>
 
-<!-- Marquee Divider -->
-<div class="marquee">
+<!-- III. Work -->
+<section id="work">
+  <div class="sec-head"><span class="sec-num">III</span><span class="sec-title">Selected Work</span><span class="sec-note">Tap a project to play its campaigns with the numbers each one ran at.</span></div>
+  <div class="tiles" data-group="work"></div>
+</section>
+
+<!-- IV. Portfolio -->
+<section id="portfolio">
+  <div class="sec-head"><span class="sec-num">IV</span><span class="sec-title">Portfolio &mdash; Apps &amp; Software</span><span class="sec-note">I play games, make games, and build my own tools when the software I need is overpriced or doesn't exist. These are the products I'm building and backing.</span></div>
+  <div class="tiles" data-group="portfolio"></div>
+</section>
+
+<div class="marquee" aria-hidden="true">
   <div class="marquee-inner">
-    <span>Distribution Engineering</span><span class="dot">&bull;</span>
-    <span>Product Strategy</span><span class="dot">&bull;</span>
-    <span>Growth Systems</span><span class="dot">&bull;</span>
-    <span>User Acquisition</span><span class="dot">&bull;</span>
-    <span>Narrative &amp; Positioning</span><span class="dot">&bull;</span>
-    <span>AI-Native Software</span><span class="dot">&bull;</span>
-    <!-- Duplicate for seamless loop -->
-    <span>Distribution Engineering</span><span class="dot">&bull;</span>
-    <span>Product Strategy</span><span class="dot">&bull;</span>
-    <span>Growth Systems</span><span class="dot">&bull;</span>
-    <span>User Acquisition</span><span class="dot">&bull;</span>
-    <span>Narrative &amp; Positioning</span><span class="dot">&bull;</span>
-    <span>AI-Native Software</span><span class="dot">&bull;</span>
+    <span>Cold-start launches</span><span class="dot">&bull;</span><span>Paid acquisition</span><span class="dot">&bull;</span><span>Brand &amp; positioning</span><span class="dot">&bull;</span><span>Community &amp; superfans</span><span class="dot">&bull;</span><span>Creative testing</span><span class="dot">&bull;</span><span>AI-native software</span><span class="dot">&bull;</span>
+    <span>Cold-start launches</span><span class="dot">&bull;</span><span>Paid acquisition</span><span class="dot">&bull;</span><span>Brand &amp; positioning</span><span class="dot">&bull;</span><span>Community &amp; superfans</span><span class="dot">&bull;</span><span>Creative testing</span><span class="dot">&bull;</span><span>AI-native software</span><span class="dot">&bull;</span>
   </div>
 </div>
 
-<!-- About -->
-<section class="about" id="about">
-  <p class="section-label reveal">About</p>
+<!-- V. About -->
+<section id="about">
+  <div class="sec-head"><span class="sec-num">V</span><span class="sec-title">About</span></div>
   <div class="about-grid">
-    <div class="about-text reveal">
-      <h2>Great products don't win.<br>Distribution does.</h2>
-      <p>
-        I build products and the systems that get them into people's hands.
-        I helped build the marketing engine behind Unioverse and now spend my
-        time building software like Bloom while advising teams like
-        Spekter Games on product-led growth.
-      </p>
+    <div class="about-left reveal">
+      <h2>Operator first. Builder by instinct.</h2>
+      <p>I started in B2B sales pipelines, then founded <strong>AITV</strong>, a boutique agency built on one idea: find underpriced attention for tech, gaming and music brands. Clients included Warner Records and Hard Rock Nightlife. Random Games acquired it in a strategic equity deal.</p>
+      <p>At <strong>Unioverse</strong> I built the marketing department from scratch, grew the community from zero to 400,000 across X and Discord, and directed 25+ launches across games, comics and collectibles, with partners like Polygon, Base, OpenSea, Magic Eden and Autodesk.</p>
+      <p>Today I work at the execution layer of growth: campaign setup, creative testing, performance analysis, and iteration at speed. Find what performs, scale it, cut what doesn't.</p>
+      <p>Off the clock I'm a new dad, usually on the water or a golf course in South Florida with my four brothers.</p>
     </div>
-    <div class="about-right reveal reveal-delay-2">
-      <p class="capabilities-label">Things you can hire me for</p>
-      <ul class="capabilities-list">
-        <li>Strategic Alignment</li>
-        <li>Product Direction</li>
-        <li>Narrative &amp; Positioning</li>
-        <li>AI-Powered Systems</li>
-        <li>Distribution Engineering</li>
-        <li>Growth &amp; User Acquisition</li>
+    <div class="about-right reveal">
+      <p class="list-label mono">Things you can hire me for</p>
+      <ul class="hire-list">
+        <li>Fractional Head of Growth <small>Embedded</small></li>
+        <li>Cold-start launch <small>0 &rarr; 1</small></li>
+        <li>Paid acquisition system <small>Meta &middot; TikTok &middot; Google</small></li>
+        <li>Brand, narrative &amp; positioning <small>Strategy</small></li>
+        <li>Community &amp; superfan programs <small>X &middot; Discord</small></li>
+        <li>Product direction for AI-native apps <small>Advisory</small></li>
       </ul>
-      <div class="stat-row">
-        <div class="stat">
-          <span class="stat-number">1M+</span>
-          <span class="stat-label">Users acquired</span>
-        </div>
-        <div class="stat">
-          <span class="stat-number">$5M+</span>
-          <span class="stat-label">Revenue generated</span>
-        </div>
-        <div class="stat">
-          <span class="stat-number">20+</span>
-          <span class="stat-label">Products shipped</span>
-        </div>
+      <div class="come">
+        <span class="mono" style="color:var(--text-3)">Come to me when</span>
+        <p>A game, app or entertainment brand needs a paid acquisition system built from scratch, or a stalled growth curve diagnosed and fixed.</p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- Testimonials -->
-<section class="testimonials" id="testimonials">
-  <p class="testimonials-label reveal">Peers</p>
-  <div class="testimonials-track">
-    <div class="testimonial-card reveal reveal-delay-1">
-      <div class="testimonial-header">
-        <img class="testimonial-avatar" src="media/testimonials/tony.jpg" alt="Tony Harman">
-        <div class="testimonial-info">
-          <span class="testimonial-name">Tony Harman</span>
-          <span class="testimonial-title">CEO · Ex-Nintendo, DMA Design</span>
-        </div>
-      </div>
-      <p class="testimonial-quote">"Bryan Clark has consistently demonstrated exceptional talent and dedication to brand building and community growth. Over the past two years, he has transformed our social presence, growing it from zero to over 400,000 followers across X and Discord. His tireless energy and proactive approach have elevated our project and set it apart in a competitive market. Bryan's commitment to understanding our product at an expert level has enabled him to lead a team effectively in customer acquisition and community building. His combination of product knowledge, marketing expertise, and relentless energy is remarkable, especially with his collaborative nature."</p>
-      <button class="testimonial-toggle" onclick="this.previousElementSibling.classList.toggle('expanded'); this.textContent = this.previousElementSibling.classList.contains('expanded') ? 'Show less' : 'See more';">See more</button>
-    </div>
-    <div class="testimonial-card reveal reveal-delay-2">
-      <div class="testimonial-header">
-        <img class="testimonial-avatar" src="media/testimonials/paul.jpg" alt="Paul Walborsky">
-        <div class="testimonial-info">
-          <span class="testimonial-name">Paul Walborsky</span>
-          <span class="testimonial-title">Co-Founder AI Reverie · 4x Exits</span>
-        </div>
-      </div>
-      <p class="testimonial-quote">"Bryan is one of those rare people who operates at the intersection of product instinct and distribution expertise. When we brought him in at ChronoSpace, he immediately grasped the complexity of what we were building and translated it into positioning that resonated with both technical and non-technical audiences. He doesn't just market — he deeply understands the product, identifies the wedge, and builds the go-to-market around it. Any founder would be lucky to have Bryan in their corner early."</p>
-      <button class="testimonial-toggle" onclick="this.previousElementSibling.classList.toggle('expanded'); this.textContent = this.previousElementSibling.classList.contains('expanded') ? 'Show less' : 'See more';">See more</button>
-    </div>
-    <div class="testimonial-card reveal reveal-delay-3">
-      <div class="testimonial-header">
-        <img class="testimonial-avatar" src="media/testimonials/brent.jpg" alt="Brent Friedman">
-        <div class="testimonial-info">
-          <span class="testimonial-name">Brent Friedman</span>
-          <span class="testimonial-title">Writer · Call of Duty, Star Wars</span>
-        </div>
-      </div>
-      <p class="testimonial-quote">"Working with Bryan at Random Games was an absolute pleasure and a privilege. His superpower is turning strangers into superfans, and the thriving Unioverse community is a testament to Bryan's smarts and skills as a master communicator. If you're looking for someone to build and lead your brand — the right way — look no further than Bryan."</p>
-      <button class="testimonial-toggle" onclick="this.previousElementSibling.classList.toggle('expanded'); this.textContent = this.previousElementSibling.classList.contains('expanded') ? 'Show less' : 'See more';">See more</button>
-    </div>
-    <div class="testimonial-card reveal">
-      <div class="testimonial-header">
-        <img class="testimonial-avatar" src="media/testimonials/wyeth.jpg" alt="Wyeth Ridgway">
-        <div class="testimonial-info">
-          <span class="testimonial-name">Wyeth Ridgway</span>
-          <span class="testimonial-title">Founder / CTO · 100+ Games Shipped</span>
-        </div>
-      </div>
-      <p class="testimonial-quote">"I've had the privilege of working with Bryan Clark for the past two years, during which he has served as our Brand Director for Random Games while we built the Unioverse franchise. Bryan has consistently demonstrated exceptional talent and dedication across multiple areas, and a passion for growing his abilities in new areas with whatever we've asked of him. Bryan excels at building and executing on strategic relationships with our partners, a skill that has been instrumental in driving Unioverse growth. Above all, Bryan is a passionate evangelist for our product. His advocacy has strengthened our brand identity in ways that go beyond metrics."</p>
-      <button class="testimonial-toggle" onclick="this.previousElementSibling.classList.toggle('expanded'); this.textContent = this.previousElementSibling.classList.contains('expanded') ? 'Show less' : 'See more';">See more</button>
-    </div>
-    <div class="testimonial-card reveal">
-      <div class="testimonial-header">
-        <img class="testimonial-avatar" src="media/testimonials/brian-p.jpg" alt="Brian Patience">
-        <div class="testimonial-info">
-          <span class="testimonial-name">Brian Patience</span>
-          <span class="testimonial-title">Sr. Video Editor · Games &amp; Media</span>
-        </div>
-      </div>
-      <p class="testimonial-quote">"Bryan leads the charge with amazing marketing ideas and a clear vision for customer acquisition and building awareness of the franchise. Whether we spend a few minutes or a few hours brainstorming creative ideas, we dive into the details to make sure every video hits the mark and gets delivered on time. His knack for turning concepts into solid, polished content launched our products into the world in a big way. Bryan is always full of energy and excitement — what stands out to me is how he attacks every problem. Bryan is always on offense."</p>
-      <button class="testimonial-toggle" onclick="this.previousElementSibling.classList.toggle('expanded'); this.textContent = this.previousElementSibling.classList.contains('expanded') ? 'Show less' : 'See more';">See more</button>
-    </div>
-    <div class="testimonial-card reveal">
-      <div class="testimonial-header">
-        <img class="testimonial-avatar" src="media/testimonials/colton.jpg" alt="Colton Hoerner">
-        <div class="testimonial-info">
-          <span class="testimonial-name">Colton Hoerner</span>
-          <span class="testimonial-title">Sr. Product Designer · SaaS</span>
-        </div>
-      </div>
-      <p class="testimonial-quote">"Working with Bryan is both a pleasure and a source of inspiration. He is a top performer who consistently rises to the challenge of growing our community and elevating brand recognition. His ability to navigate complex messaging, maintain a consistent visual and tonal identity, and foster strategic partnerships is second nature to him. Bryan's insightful direction always elevates the quality and cohesion of our efforts. He tackles brand and community challenges with ease and precision."</p>
-      <button class="testimonial-toggle" onclick="this.previousElementSibling.classList.toggle('expanded'); this.textContent = this.previousElementSibling.classList.contains('expanded') ? 'Show less' : 'See more';">See more</button>
-    </div>
+<!-- VI. Peers -->
+<section id="peers">
+  <div class="sec-head"><span class="sec-num">VI</span><span class="sec-title">Peers</span><span class="sec-note">People I've built with, in their words.</span></div>
+  <div class="peers-track" id="peersTrack">
+    <article class="peer">
+      <blockquote>"Bryan Clark has consistently demonstrated exceptional talent and dedication to brand building and community growth. Over the past two years, he has transformed our social presence, growing it from zero to over 400,000 followers across X and Discord. His tireless energy and proactive approach have elevated our project and set it apart in a competitive market. Bryan's commitment to understanding our product at an expert level has enabled him to lead a team effectively in customer acquisition and community building. His combination of product knowledge, marketing expertise, and relentless energy is remarkable, especially with his collaborative nature."</blockquote>
+      <button class="peer-more mono">Read more</button>
+      <div class="peer-who"><img src="media/testimonials/tony.jpg" alt="Tony Harman" loading="lazy"><div><b>Tony Harman</b><span class="mono">CEO &middot; Ex-Nintendo, DMA Design</span></div></div>
+    </article>
+    <article class="peer">
+      <blockquote>"Bryan is one of those rare people who operates at the intersection of product instinct and distribution expertise. When we brought him in at ChronoSpace, he immediately grasped the complexity of what we were building and translated it into positioning that resonated with both technical and non-technical audiences. He doesn't just market — he deeply understands the product, identifies the wedge, and builds the go-to-market around it. Any founder would be lucky to have Bryan in their corner early."</blockquote>
+      <button class="peer-more mono">Read more</button>
+      <div class="peer-who"><img src="media/testimonials/paul.jpg" alt="Paul Walborsky" loading="lazy"><div><b>Paul Walborsky</b><span class="mono">Co-Founder AI Reverie &middot; 4x Exits</span></div></div>
+    </article>
+    <article class="peer">
+      <blockquote>"Working with Bryan at Random Games was an absolute pleasure and a privilege. His superpower is turning strangers into superfans, and the thriving Unioverse community is a testament to Bryan's smarts and skills as a master communicator. If you're looking for someone to build and lead your brand — the right way — look no further than Bryan."</blockquote>
+      <button class="peer-more mono">Read more</button>
+      <div class="peer-who"><img src="media/testimonials/brent.jpg" alt="Brent Friedman" loading="lazy"><div><b>Brent Friedman</b><span class="mono">Writer &middot; Call of Duty, Star Wars</span></div></div>
+    </article>
+    <article class="peer">
+      <blockquote>"I've had the privilege of working with Bryan Clark for the past two years, during which he has served as our Brand Director for Random Games while we built the Unioverse franchise. Bryan has consistently demonstrated exceptional talent and dedication across multiple areas, and a passion for growing his abilities in new areas with whatever we've asked of him. Bryan excels at building and executing on strategic relationships with our partners, a skill that has been instrumental in driving Unioverse growth. Above all, Bryan is a passionate evangelist for our product. His advocacy has strengthened our brand identity in ways that go beyond metrics."</blockquote>
+      <button class="peer-more mono">Read more</button>
+      <div class="peer-who"><img src="media/testimonials/wyeth.jpg" alt="Wyeth Ridgway" loading="lazy"><div><b>Wyeth Ridgway</b><span class="mono">Founder / CTO &middot; 100+ Games Shipped</span></div></div>
+    </article>
+    <article class="peer">
+      <blockquote>"Bryan leads the charge with amazing marketing ideas and a clear vision for customer acquisition and building awareness of the franchise. Whether we spend a few minutes or a few hours brainstorming creative ideas, we dive into the details to make sure every video hits the mark and gets delivered on time. His knack for turning concepts into solid, polished content launched our products into the world in a big way. Bryan is always full of energy and excitement — what stands out to me is how he attacks every problem. Bryan is always on offense."</blockquote>
+      <button class="peer-more mono">Read more</button>
+      <div class="peer-who"><img src="media/testimonials/brian-p.jpg" alt="Brian Patience" loading="lazy"><div><b>Brian Patience</b><span class="mono">Sr. Video Editor &middot; Games &amp; Media</span></div></div>
+    </article>
+    <article class="peer">
+      <blockquote>"Working with Bryan is both a pleasure and a source of inspiration. He is a top performer who consistently rises to the challenge of growing our community and elevating brand recognition. His ability to navigate complex messaging, maintain a consistent visual and tonal identity, and foster strategic partnerships is second nature to him. Bryan's insightful direction always elevates the quality and cohesion of our efforts. He tackles brand and community challenges with ease and precision."</blockquote>
+      <button class="peer-more mono">Read more</button>
+      <div class="peer-who"><img src="media/testimonials/colton.jpg" alt="Colton Hoerner" loading="lazy"><div><b>Colton Hoerner</b><span class="mono">Sr. Product Designer &middot; SaaS</span></div></div>
+    </article>
   </div>
-  <div class="testimonials-dots">
-    <button class="testimonials-dot active" data-page="0"></button>
-    <button class="testimonials-dot" data-page="1"></button>
-  </div>
+  <div class="peers-nav"><button id="peerPrev" aria-label="Previous">&larr;</button><button id="peerNext" aria-label="Next">&rarr;</button></div>
 </section>
 
-<!-- Footer / Contact -->
+<!-- Contact -->
 <footer id="contact">
-  <p class="section-label reveal" style="color: rgba(240,228,203,0.3);">Get in touch</p>
-  <h2 class="footer-cta reveal reveal-delay-1">
-    <a href="mailto:btclarkHQ@gmail.com">Let's<br>work.</a>
-  </h2>
-  <div class="footer-bottom reveal reveal-delay-2">
-    <ul class="footer-links">
-      <li><a href="mailto:btclarkHQ@gmail.com">Email</a></li>
-      <li><a href="https://x.com/BRYANCLARRK" target="_blank" rel="noopener">X</a></li>
-      <li><a href="https://linkedin.com/in/BryanThomasClark" target="_blank" rel="noopener">LinkedIn</a></li>
-      <li><a href="https://instagram.com/Bryan_Clark" target="_blank" rel="noopener">Instagram</a></li>
-    </ul>
-    <span class="footer-copy">&copy; 2026 Bryan Clark</span>
+  <p class="foot-label mono">VII &nbsp; Contact</p>
+  <h2 class="footer-cta"><a href="mailto:btclarkHQ@gmail.com">Let's <em>work.</em><span class="arr">&#8599;</span></a></h2>
+  <div class="foot-grid">
+    <div class="foot-col"><h4>Write</h4><a href="mailto:btclarkHQ@gmail.com">btclarkHQ@gmail.com</a></div>
+    <div class="foot-col"><h4>Follow</h4><a href="https://x.com/BRYANCLARRK" target="_blank" rel="noopener">X</a><a href="https://linkedin.com/in/BryanThomasClark" target="_blank" rel="noopener">LinkedIn</a><a href="https://instagram.com/Bryan_Clark" target="_blank" rel="noopener">Instagram</a></div>
+    <div class="foot-col"><h4>Now</h4><a href="https://www.bitbotmedia.com" target="_blank" rel="noopener">Bit Bot Media</a><a href="https://www.openwater.group" target="_blank" rel="noopener">OpenWater</a><a href="https://spekter.games" target="_blank" rel="noopener">Spekter Games</a></div>
+    <div class="foot-col"><h4>Based</h4><p>Chicago, IL<br><span id="clock2">--:--</span> local</p></div>
   </div>
+  <div class="foot-end mono"><span>&copy; 2026 Bryan Clark</span><span>Cold start to scale</span></div>
 </footer>
 
 <script>
 /* ============================================
-   Interactions & Animations
+   Data
    ============================================ */
+const P = 'media/posters/';
+const PROJECTS = [
+  // --- Now ---
+  { group: 'now', name: 'Bit Bot Media', meta: 'Head of Growth · 2026', img: 'media/shots/bitbot.jpg', shot: true, tint: '#FF6B35',
+    desc: 'Comics, games and collectibles for cult franchises like Thief, Legacy of Kain and Labyrinth.',
+    slides: [{ tag: 'Entertainment · Commerce', title: 'Growth for the worlds fans grew up in', img: 'media/shots/bitbot.jpg', pos: '50% 22%',
+      text: 'Building the acquisition engine behind the shop and every drop: paid, lifecycle and launch campaigns for licensed and original worlds.',
+      metrics: [['Since', '2026'], ['Worlds', 'Thief · Kain · Labyrinth']], link: ['bitbotmedia.com', 'https://www.bitbotmedia.com'] }] },
+  { group: 'now', name: 'OpenWater', meta: 'Head of Growth · 2026', img: 'media/shots/openwater.jpg', shot: true, tint: '#2B0B3F',
+    desc: 'A curated network of 2,000+ experienced operators across 25+ local chapters.',
+    slides: [{ tag: 'Community · Membership', title: 'Momentum that turns into membership', img: 'media/shots/openwater.jpg', pos: '0% 30%',
+      text: 'Weekly campaigns, member conversations and the road to the first OpenWater Summit in 2027. I joined as a Founding Ambassador before taking on growth.',
+      metrics: [['Members', '2,000+'], ['Chapters', '25+']], link: ['openwater.group', 'https://www.openwater.group'] }] },
+  { group: 'now', name: 'Spekter Games', meta: 'Growth · 2025', img: P + 'spekter.jpg', pos: '50% 60%',
+    desc: 'Daily paid acquisition and cross-functional growth for a mobile games studio.',
+    slides: [
+      { tag: 'Gaming', title: 'Spekter Agency — Open Beta', video: 'media/spekter-openbeta.mp4', poster: P + 'spekter-openbeta.jpg', sub: 'Paid Social · ASO · Growth Tactics', metrics: [['CPI', '$0.08'], ['D7 retention', '42%']], link: ['Play', 'https://t.me/spekteragency_bot'] },
+      { tag: 'Gaming', title: 'Spekter City — Closed Beta', video: 'media/spekter-city.mp4', poster: P + 'spekter-city.jpg', pos: '50% 62%', sub: 'Paid Social · Community · ASO', metrics: [['CPI', '$0.12'], ['D7 retention', '38%']] },
+    ] },
 
-// --- Scroll Reveal (IntersectionObserver) ---
-const reveals = document.querySelectorAll('.reveal');
-const revealObserver = new IntersectionObserver((entries) => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add('visible');
-      revealObserver.unobserve(entry.target);
-    }
-  });
-}, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+  // --- Selected work ---
+  { group: 'work', name: 'Unioverse', meta: 'Brand · 2021', img: P + 'unioverse.jpg', pos: '52% 50%',
+    desc: 'A sci-fi universe of games, comics and stories. Built the marketing department from scratch: zero to 400K fans, 25+ launches.',
+    slides: [
+      { tag: 'Gaming', title: 'Unioverse — Launch', video: 'media/unioverse-launch.mp4', poster: P + 'unioverse-launch.jpg', sub: 'Paid Social · Display', metrics: [['CPI', '$0.10'], ['Conv. rate', '4.2%']], link: ['Website', 'https://unioverse.com'] },
+      { tag: 'Gaming', title: 'Krishah Drop', video: 'media/krishah-drop.mp4', poster: 'media/krisha-render.jpg', sub: 'Paid Social · Strategic Organic', metrics: [['CPA', '$2.80'], ['Conv. rate', '4.6%']] },
+      { tag: 'Gaming', title: 'Hoverdrome — Games', video: 'media/hoverdrome-tourney.mp4', poster: P + 'hoverdrome-tourney.jpg', sub: 'Esports · UGC · Community', metrics: [['Modes', '2'], ['Model', 'F2P']], link: ['Watch', 'https://www.youtube.com/watch?v=Bca61-RowT0'] },
+      { tag: 'Gaming', title: 'Reyu Drop', video: 'media/reyu-portal.mp4', poster: P + 'reyu-portal.jpg', pos: '50% 30%', sub: 'Paid Social · Strategic Organic', metrics: [['CPA', '$3.20'], ['Conv. rate', '5.2%']] },
+      { tag: 'Transmedia', title: 'Collectibles', video: 'media/unioverse-collectibles.mp4', poster: P + 'unioverse-collectibles.jpg', sub: 'Strategic Organic', metrics: [['CPM', '$0.01'], ['Conv. rate', '3.4%']] },
+      { tag: 'Gaming', title: 'Tor Drop', video: 'media/tor-animation.mp4', poster: P + 'tor-animation.jpg', pos: '50% 25%', sub: 'Paid Social · Strategic Organic', metrics: [['CPA', '$4.80'], ['Conv. rate', '4.1%']] },
+      { tag: 'Transmedia', title: 'Comics', video: 'media/comic-trailer.mp4', poster: P + 'comic-trailer.jpg', sub: 'Strategic Organic · Paid Social', metrics: [['CPM', '$4.80'], ['Conv. rate', '3.8%']], link: ['Order', 'https://hexpublishers.com/publications_unioverse-hero-collection.html'] },
+      { tag: 'Transmedia', title: 'Anthology', video: 'media/unioverse-anthology.mp4', poster: P + 'unioverse-anthology.jpg', sub: 'Strategic Organic', metrics: [['CPM', '$0.01'], ['Conv. rate', '3.4%']], link: ['Order', 'https://hexpublishers.com/publications_unioverse-anthology-tales-of-the-reconvergence.html'] },
+    ] },
+  { group: 'work', name: 'AITV', meta: 'Founder · 2019', img: P + 'hardrock-nightlife.jpg',
+    desc: 'My agency for tech, gaming and music brands. Underpriced attention, turned into superfans. Acquired by Random Games.',
+    slides: [
+      { tag: 'Creative', title: 'AITV — Agency Reel', video: 'media/aitv-reel.mp4', poster: P + 'aitv-reel.jpg', sub: 'Full-Service · All Platforms', metrics: [['Clients', '20+'], ['Outcome', 'Acquired']], link: ['Website', 'https://aitv.agency'] },
+      { tag: 'Events', title: 'PURGE — Tour', video: 'media/purge-visuals.mp4', poster: P + 'purge-visuals.jpg', sub: 'Paid Social · Strategic Organic', metrics: [['CPA', '$2.40'], ['ROAS', '2.2x']] },
+      { tag: 'Events', title: "Hard Rock Nightlife — Race Week '23", video: 'media/hardrock-nightlife.mp4', poster: P + 'hardrock-nightlife.jpg', sub: 'Paid Social · Display', metrics: [['CPM', '$5.40'], ['ROAS', '2.1x']] },
+      { tag: 'Events', title: 'DAER — Dayclub', img: 'media/hardrock-raceweek.jpg', pos: '50% 100%', sub: 'Paid Social · Display · Email', metrics: [['CPM', '$5.80'], ['ROAS', '1.8x']] },
+      { tag: 'Music', title: 'Erika Tham — Debut EP', video: 'media/erika-tham-ep.mp4', poster: P + 'erika-tham-ep.jpg', sub: 'Paid Social · Email', metrics: [['CPM', '$2.80'], ['Conv. rate', '3.6%']] },
+      { tag: 'Music', title: 'S. Deniro — Yours Truly', img: 'media/s-deniro-registered.jpg', sub: 'Strategic Organic · Paid Social', metrics: [['CPM', '$4.20'], ['Conv. rate', '5.8%']] },
+      { tag: 'Creative', title: 'MAVV — Campaign', video: 'media/mavv-visuals.mp4', poster: P + 'mavv-visuals.jpg', sub: 'Paid Social · Strategic Organic', metrics: [['CPM', '$3.40'], ['Conv. rate', '4.1%']] },
+    ] },
+  { group: 'work', name: 'ChronoSpace', meta: 'Positioning · 2025', img: 'media/shots/chronospace.jpg', tint: '#0d0c1d',
+    desc: 'An AI research lab building the first geometry-native foundation model for reality.',
+    slides: [{ tag: 'AI Research · GTM', title: 'Making deep tech land in any room', img: 'media/shots/chronospace.jpg', pos: '50% 50%',
+      text: 'Found the wedge, then built positioning and go-to-market that worked for technical and non-technical audiences alike.',
+      metrics: [['Stage', 'Pre-seed'], ['Scope', 'Positioning · GTM']], link: ['Spatial AI', 'https://www.linkedin.com/pulse/two-classes-spatial-ai-canvas-camera-paul-walborsky-afvac/'] }] },
 
-reveals.forEach(el => revealObserver.observe(el));
+  // --- Portfolio ---
+  { group: 'portfolio', name: 'Outpost', meta: 'Private beta', img: 'media/shots/outpost.jpg', shot: true, square: true, tint: '#e9e6df',
+    desc: 'A content calendar for every platform. Write once, post everywhere, see it all.',
+    slides: [{ tag: 'Social · SaaS', title: 'The whole week, every channel', img: 'media/shots/outpost.jpg', pos: '0% 30%',
+      text: 'One caption adjusted per platform, every account scheduled in one step, and a calendar where the gaps stand out.',
+      metrics: [['Platforms', '9'], ['Status', 'Private beta']] }] },
+  { group: 'portfolio', name: 'Summon', meta: 'In build', img: 'media/shots/summon.jpg', shot: true, tint: '#10130d',
+    desc: 'Describe a character. Get it back rigged, animated and game-ready.',
+    slides: [{ tag: 'Game Dev · AI', title: 'A character that moves right, from one sentence', img: 'media/shots/summon.jpg', pos: '78% 40%',
+      text: 'Text or image in, an engine-ready 3D character out, with clips, controller code and exports for Unity, Unreal and Godot.',
+      metrics: [['Per character', '~5 min'], ['Status', 'In build']] }] },
+  { group: 'portfolio', name: 'Sonar', meta: 'Live', img: 'media/shots/sonar.jpg', shot: true, tint: '#ded3b8',
+    desc: 'A freelancer OS. Dump everything on your plate, see what matters now.',
+    slides: [{ tag: 'Productivity · SaaS', title: 'Dump everything. See what matters now.', img: 'media/shots/sonar.jpg', pos: '50% 30%',
+      text: 'Talk or type what is on your plate. Sonar turns it into tasks, files each under the right project, and shows only what is due today.',
+      metrics: [['For', 'Freelancers'], ['Status', 'Live']], link: ['Open Sonar', 'https://sonar-theta.vercel.app'] }] },
+  { group: 'portfolio', name: 'Reclaim', meta: 'Live', img: 'media/shots/reclaim.jpg', shot: true, tint: '#cfdbe6',
+    desc: 'Finds what insurers underpaid a medical practice, then runs the appeals.',
+    slides: [{ tag: 'Healthcare · Fintech', title: 'Your payers owe you money', img: 'media/shots/reclaim.jpg', pos: '100% 40%',
+      text: 'Reads every 835 against contracted rates, surfaces each underpayment, and runs the full appeals process. The practice just approves.',
+      metrics: [['For', 'Medical practices'], ['Status', 'Live']], link: ['Open Reclaim', 'https://reclaim-inky.vercel.app'] }] },
+  { group: 'portfolio', name: 'Bloom', meta: 'iOS · 2026', img: 'media/shots/bloom.jpg', shot: true, tint: '#0c1512',
+    desc: 'A voice-first answer engine. Speak questions, hear answers.',
+    slides: [{ tag: 'Consumer AI', title: 'Speak questions. Hear answers.', img: 'media/shots/bloom.jpg', pos: '0% 40%',
+      text: 'Hands were not made for tiny keyboards. One button, one answer, spoken back to you.',
+      metrics: [['Platform', 'iOS'], ['Shipped', '2026']], link: ['askbloom.app', 'https://askbloom.app'] }] },
+  { group: 'portfolio', pitch: true },
+];
 
-// --- Reveal all testimonial cards together when section enters view ---
-const testimonialsSection = document.querySelector('.testimonials');
-if (testimonialsSection) {
-  const testimonialsReveal = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        testimonialsSection.querySelectorAll('.testimonial-card.reveal').forEach(card => {
-          card.classList.add('visible');
-          revealObserver.unobserve(card);
-        });
-        testimonialsReveal.unobserve(entry.target);
+/* ============================================
+   Tiles + in-tile case player
+   ============================================ */
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const pad = n => String(n).padStart(2, '0');
+let openStage = null;
+
+function buildTiles() {
+  document.querySelectorAll('.tiles').forEach(grid => {
+    PROJECTS.filter(p => p.group === grid.dataset.group).forEach((p, i) => {
+      const el = document.createElement('article');
+      el.className = 'tile reveal';
+      el.style.transitionDelay = (i % 3) * 0.08 + 's';
+      if (p.pitch) {
+        el.innerHTML = `<div class="tile-head"><h3>Yours?</h3><span class="mono">Open slot</span></div>
+          <a class="stage pitch" href="mailto:btclarkHQ@gmail.com?subject=Something%20at%20zero">
+            <span class="mono">A few products a year</span>
+            <span class="pitch-big">Have something at zero? I put time and capital into a few products a year.</span>
+            <span class="pitch-arrow">&#8599;</span></a>
+          <p class="tile-desc">Send the product and where it is stuck.</p>`;
+        grid.appendChild(el); return;
       }
+      const n = p.slides.length;
+      const isBrief = !p.slides.some(s => s.video) && n === 1;
+      const cue = isBrief ? 'Open brief' : `Play case &middot; ${n} campaign${n > 1 ? 's' : ''}`;
+      el.innerHTML = `<div class="tile-head"><h3>${esc(p.name)}</h3><span class="mono">${esc(p.meta)}</span></div>
+        <div class="stage${p.shot ? ' shot' : ''}${p.square ? ' square' : ''}" role="button" tabindex="0" aria-label="${isBrief ? 'Open' : 'Play'} ${esc(p.name)}" ${p.tint ? `style="background:${p.tint}"` : ''}>
+          <img class="flag" src="${p.img}" alt="${esc(p.name)}" loading="lazy" ${p.pos && !p.shot ? `style="object-position:${p.pos}"` : ''}>
+          <span class="cue mono${isBrief ? ' brief' : ''}"><i></i>${cue}</span>
+          <div class="case" aria-live="polite">
+            <div class="case-media"><div class="segs"></div><span class="case-tag mono"></span><span class="case-count mono"></span>
+              <button class="tap prev" aria-label="Previous campaign" tabindex="-1"></button><button class="tap next" aria-label="Next campaign" tabindex="-1"></button></div>
+            <div class="case-info"></div>
+            <button class="case-close" aria-label="Close">&times;</button>
+          </div>
+        </div>
+        <p class="tile-desc">${esc(p.desc)}</p>`;
+      grid.appendChild(el);
+      wireStage(el.querySelector('.stage'), p);
     });
-  }, { threshold: 0.1 });
-  testimonialsReveal.observe(testimonialsSection);
+  });
 }
 
-// --- Testimonial Dot Indicators ---
-(function() {
-  const track = document.querySelector('.testimonials-track');
-  const dots = document.querySelectorAll('.testimonials-dot');
-  if (!track || !dots.length) return;
+function wireStage(stage, p) {
+  const media = stage.querySelector('.case-media');
+  const info = stage.querySelector('.case-info');
+  const segs = stage.querySelector('.segs');
+  const st = { i: 0, raf: 0, timer: 0, t0: 0, node: null };
+  stage._state = st;
+  segs.innerHTML = p.slides.map(() => '<b><u></u></b>').join('');
+  if (p.slides.length < 2) { segs.style.display = 'none'; stage.querySelectorAll('.tap').forEach(t => t.style.display = 'none'); }
 
-  // Update active dot based on scroll position
-  track.addEventListener('scroll', () => {
-    const scrollRatio = track.scrollLeft / (track.scrollWidth - track.clientWidth);
-    const page = Math.round(scrollRatio * (dots.length - 1));
-    dots.forEach((d, i) => d.classList.toggle('active', i === page));
-  }, { passive: true });
+  function stop() {
+    cancelAnimationFrame(st.raf); clearTimeout(st.timer);
+    if (st.node && st.node.tagName === 'VIDEO') { st.node.pause(); st.node.removeAttribute('src'); st.node.load(); }
+    if (st.node) st.node.remove(); st.node = null;
+  }
+  function fill(frac) {
+    segs.querySelectorAll('u').forEach((u, k) => { u.style.width = (k < st.i ? 100 : k === st.i ? Math.min(100, frac * 100) : 0) + '%'; });
+  }
+  function show(i) {
+    stop();
+    st.i = (i + p.slides.length) % p.slides.length;
+    const s = p.slides[st.i];
+    stage.querySelector('.case-tag').textContent = s.tag;
+    stage.querySelector('.case-count').textContent = p.slides.length > 1 ? `${pad(st.i + 1)} / ${pad(p.slides.length)}` : '';
+    let node;
+    if (s.video) {
+      node = document.createElement('video');
+      node.muted = true; node.playsInline = true; node.setAttribute('playsinline', ''); node.preload = 'auto';
+      if (s.poster) node.poster = s.poster;
+      node.src = s.video;
+      node.loop = p.slides.length === 1;
+      node.addEventListener('ended', () => show(st.i + 1));
+      node.play().catch(() => {});
+      const tick = () => { if (node.duration) fill(node.currentTime / node.duration); st.raf = requestAnimationFrame(tick); };
+      tick();
+    } else {
+      node = document.createElement('img');
+      node.src = s.img; node.alt = s.title;
+      if (p.slides.length > 1) {
+        node.className = 'kb'; st.t0 = performance.now();
+        const D = 6000;
+        const tick = () => { fill((performance.now() - st.t0) / D); st.raf = requestAnimationFrame(tick); };
+        tick(); st.timer = setTimeout(() => show(st.i + 1), D);
+      }
+    }
+    if (s.pos) node.style.objectPosition = s.pos;
+    media.prepend(node); st.node = node;
 
-  // Click dot to scroll to page
-  dots.forEach(dot => {
-    dot.addEventListener('click', () => {
-      const page = parseInt(dot.dataset.page);
-      const scrollTo = page * (track.scrollWidth - track.clientWidth) / (dots.length - 1);
-      track.scrollTo({ left: scrollTo, behavior: 'smooth' });
-    });
+    const metrics = (s.metrics || []).map(([l, v]) => {
+      const numeric = /^[$]?\d[\d.,]*[%xKM+]*$/.test(v);
+      return `<div><div class="metric-v${numeric ? '' : ' sm'}" ${numeric ? `data-v="${esc(v)}"` : ''}>${esc(v)}</div><div class="metric-l mono">${esc(l)}</div></div>`;
+    }).join('');
+    info.classList.remove('swap');
+    info.innerHTML = `<div><h4 class="case-title">${esc(s.title)}</h4>${s.sub ? `<p class="case-sub mono">${esc(s.sub)}</p>` : ''}${s.text ? `<p class="case-text">${esc(s.text)}</p>` : ''}</div>
+      <div class="case-metrics">${metrics}${s.link ? `<a class="case-link mono" href="${s.link[1]}" target="_blank" rel="noopener">${esc(s.link[0])} &#8599;</a>` : ''}</div>`;
+    void info.offsetWidth; info.classList.add('swap');
+    info.querySelectorAll('[data-v]').forEach(countUp);
+  }
+  function open() {
+    if (openStage && openStage !== stage) openStage._close();
+    stage.classList.add('open'); openStage = stage; show(0);
+  }
+  function close() { stage.classList.remove('open'); stop(); if (openStage === stage) openStage = null; }
+  stage._close = close;
+
+  stage.addEventListener('click', e => {
+    if (e.target.closest('.case-link')) return;
+    if (e.target.closest('.case-close')) { close(); return; }
+    if (!stage.classList.contains('open')) { open(); return; }
+    if (e.target.closest('.tap.prev')) show(st.i - 1);
+    else if (e.target.closest('.tap.next')) show(st.i + 1);
   });
-})();
+  stage.addEventListener('keydown', e => {
+    const isOpen = stage.classList.contains('open');
+    if ((e.key === 'Enter' || e.key === ' ') && e.target === stage) { e.preventDefault(); isOpen ? show(st.i + 1) : open(); }
+    else if (isOpen && e.key === 'Escape') close();
+    else if (isOpen && e.key === 'ArrowRight') show(st.i + 1);
+    else if (isOpen && e.key === 'ArrowLeft') show(st.i - 1);
+  });
+  // Close when scrolled well out of view
+  new IntersectionObserver(es => es.forEach(en => { if (!en.isIntersecting && stage.classList.contains('open')) close(); }), { threshold: 0 }).observe(stage);
+}
 
-// --- Nav Scroll Shrink + Mobile Auto-Hide ---
+function countUp(el) {
+  const raw = el.dataset.v || '';
+  const m = raw.match(/^([^\d]*)([\d.,]+)(.*)$/);
+  if (!m) return;
+  const target = parseFloat(m[2].replace(/,/g, ''));
+  const dec = (m[2].split('.')[1] || '').length;
+  const comma = m[2].includes(',');
+  const t0 = performance.now(), D = 900;
+  (function step(t) {
+    const k = Math.min(1, (t - t0) / D), e = 1 - Math.pow(1 - k, 3);
+    let v = (target * e).toFixed(dec);
+    if (comma) v = Number(v).toLocaleString('en-US');
+    el.textContent = m[1] + v + m[3];
+    if (k < 1) requestAnimationFrame(step);
+  })(t0);
+}
+
+buildTiles();
+
+/* ============================================
+   Reveal, manifesto, stats
+   ============================================ */
+const revealObserver = new IntersectionObserver(entries => {
+  entries.forEach(en => {
+    if (!en.isIntersecting) return;
+    en.target.classList.add('visible');
+    const num = en.target.querySelector('.stat-number');
+    if (num) { num.dataset.v = (num.dataset.prefix || '') + num.dataset.count + (num.dataset.suffix || ''); countUp(num); }
+    revealObserver.unobserve(en.target);
+  });
+}, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+// Manifesto: words sharpen as they scroll through the reading line
+const manifesto = document.getElementById('manifesto');
+manifesto.querySelectorAll('p').forEach(p => {
+  p.innerHTML = p.textContent.trim().split(/\s+/).map(w => `<span class="w">${w}</span>`).join(' ');
+});
+const words = [...manifesto.querySelectorAll('.w')];
+function paintManifesto() {
+  const line = window.innerHeight * 0.72;
+  for (const w of words) w.classList.toggle('on', w.getBoundingClientRect().top < line);
+}
+
+/* ============================================
+   Nav, parallax, clock, peers
+   ============================================ */
 const nav = document.querySelector('nav');
-let lastScroll = 0;
-const isMobile = () => window.innerWidth <= 768;
+const reelItems = [...document.querySelectorAll('.reel-item')];
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let lastY = 0, ticking = false;
+function onScroll() {
+  const y = window.scrollY;
+  nav.classList.toggle('scrolled', y > 40);
+  if (window.innerWidth <= 768 && y > 120 && !nav.classList.contains('nav-open')) {
+    if (y > lastY + 6) nav.classList.add('nav-hidden'); else if (y < lastY - 6) nav.classList.remove('nav-hidden');
+  } else nav.classList.remove('nav-hidden');
+  lastY = y;
+  if (!reduce && y < window.innerHeight * 2) reelItems.forEach(el => { el.style.transform = `translate3d(0, ${(-y * parseFloat(el.dataset.speed)).toFixed(1)}px, 0)`; });
+  paintManifesto();
+  ticking = false;
+}
+window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+window.addEventListener('resize', paintManifesto);
+onScroll();
 
-window.addEventListener('scroll', () => {
-  const scrollY = window.scrollY;
-  if (scrollY > 80) {
-    nav.classList.add('scrolled');
-  } else {
-    nav.classList.remove('scrolled');
-    nav.classList.remove('nav-hidden');
-  }
+document.querySelector('.menu-toggle').addEventListener('click', () => nav.classList.toggle('nav-open'));
+document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
+  const t = document.querySelector(a.getAttribute('href'));
+  if (!t) return;
+  e.preventDefault(); nav.classList.remove('nav-open');
+  t.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+}));
 
-  // Mobile: hide on scroll down, show on scroll up
-  if (isMobile() && scrollY > 80) {
-    if (scrollY > lastScroll + 5) {
-      nav.classList.add('nav-hidden');
-      nav.classList.remove('nav-open');
-    } else if (scrollY < lastScroll - 5) {
-      nav.classList.remove('nav-hidden');
-    }
-  }
+function tickClock() {
+  const t = new Date().toLocaleTimeString('en-US', { timeZone: 'America/Chicago', hour: 'numeric', minute: '2-digit' });
+  document.getElementById('clock').textContent = t;
+  document.getElementById('clock2').textContent = t;
+}
+tickClock(); setInterval(tickClock, 20000);
 
-  lastScroll = scrollY;
-}, { passive: true });
-
-// --- Mobile Menu Toggle ---
-const menuToggle = document.querySelector('.menu-toggle');
-menuToggle.addEventListener('click', () => {
-  nav.classList.toggle('nav-open');
-});
-
-// --- Smooth Scroll for Nav Links ---
-document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-  anchor.addEventListener('click', (e) => {
-    e.preventDefault();
-    nav.classList.remove('nav-open'); // close menu on link tap
-    const target = document.querySelector(anchor.getAttribute('href'));
-    if (target) {
-      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-  });
-});
-
-// --- Collage: Mobile Touch System (tap to toggle + drag to scroll) ---
-(function() {
-  const isTouchDevice = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
-  if (!isTouchDevice) return;
-
-  // Block native video tap-to-play/pause on mobile
-  document.querySelectorAll('.collage-item video').forEach(vid => {
-    vid.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); });
-    vid.removeAttribute('controls');
-  });
-
-  function closeItem(item) {
-    item.classList.remove('active');
-    const vid = item.querySelector('video');
-    if (vid) { vid.muted = true; vid.play().catch(() => {}); }
-  }
-
-  function closeAll() {
-    document.querySelectorAll('.collage-item.active').forEach(closeItem);
-  }
-
-  // Per-track state — replace CSS animation with JS-driven scroll on mobile
-  const tracks = document.querySelectorAll('.collage-track');
-  const trackState = new Map();
-
-  tracks.forEach(track => {
-    const isReverse = track.classList.contains('collage-track--reverse');
-    const duration = isReverse ? 40 : 35; // match CSS durations
-
-    // Kill CSS animation — JS drives scrolling on mobile
-    track.style.animation = 'none';
-
-    const halfW = () => track.scrollWidth / 2;
-
-    const s = {
-      pos: isReverse ? -halfW() : 0,
-      auto: true,      // auto-scrolling active
-      paused: false,    // paused for card activation
-      dragging: false,  // user is dragging
-      startX: 0,
-      startY: 0,
-      dragBase: 0,
-      timer: null,
-    };
-    trackState.set(track, s);
-
-    // Keep position in seamless-loop range
-    function wrap() {
-      const hw = halfW();
-      if (hw <= 0) return;
-      while (s.pos <= -hw) s.pos += hw;
-      while (s.pos > 0) s.pos -= hw;
-    }
-
-    // Animation loop (runs continuously)
-    (function tick() {
-      if (!s.dragging && s.auto && !s.paused) {
-        const hw = halfW();
-        if (hw > 0) {
-          s.pos += (isReverse ? 1 : -1) * (hw / (duration * 60));
-          wrap();
-        }
-      }
-      track.style.transform = `translateX(${s.pos}px)`;
-      requestAnimationFrame(tick);
-    })();
-
-    // Drag handlers on track level
-    track.addEventListener('touchstart', e => {
-      s.startX = e.touches[0].clientX;
-      s.startY = e.touches[0].clientY;
-      s.dragBase = s.pos;
-      s.dragging = false;
-      clearTimeout(s.timer);
-    }, { passive: true });
-
-    track.addEventListener('touchmove', e => {
-      const dx = e.touches[0].clientX - s.startX;
-      const absDx = Math.abs(dx);
-      const absDy = Math.abs(e.touches[0].clientY - s.startY);
-
-      // Start drag when horizontal movement wins
-      if (!s.dragging && absDx > 10 && absDx > absDy) {
-        s.dragging = true;
-        s.auto = false;
-        closeAll();
-        trackState.forEach(st => { st.paused = false; });
-      }
-
-      if (s.dragging) {
-        e.preventDefault(); // prevent page scroll during drag
-        s.pos = s.dragBase + dx;
-        wrap();
-      }
-    }, { passive: false });
-
-    track.addEventListener('touchend', () => {
-      if (s.dragging) {
-        s.dragging = false;
-        // Resume auto-scroll after 2s pause
-        s.timer = setTimeout(() => { s.auto = true; }, 2000);
-      }
-    });
-  });
-
-  // Card tap handlers
-  document.querySelectorAll('.collage-item').forEach(item => {
-    item.addEventListener('touchend', e => {
-      const track = item.closest('.collage-track');
-      const s = trackState.get(track);
-
-      // If track was being dragged, let the track handler deal with it
-      if (s && s.dragging) return;
-
-      const dx = Math.abs(e.changedTouches[0].clientX - s.startX);
-      const dy = Math.abs(e.changedTouches[0].clientY - s.startY);
-      const wasActive = item.classList.contains('active');
-
-      // Swipe threshold — skip if card is active (marquee is paused, no movement)
-      if (!wasActive && (dx > 15 || dy > 15)) return;
-
-      // Let link taps through on active cards
-      if (e.target.closest('.collage-link') && wasActive) return;
-
-      e.preventDefault();
-      e.stopPropagation();
-
-      closeAll();
-      // Resume all tracks
-      trackState.forEach(st => {
-        st.paused = false;
-        st.auto = true;
-        clearTimeout(st.timer);
-      });
-
-      if (!wasActive) {
-        item.classList.add('active');
-        if (s) s.paused = true;
-        const vid = item.querySelector('video');
-        if (vid) vid.pause();
-      }
-    }, { passive: false });
-  });
-
-  // Tap outside any collage item to close
-  document.addEventListener('touchend', e => {
-    if (!e.target.closest('.collage-item')) {
-      closeAll();
-      trackState.forEach(st => {
-        st.paused = false;
-        st.auto = true;
-        clearTimeout(st.timer);
-      });
-    }
+// Peers: drag to scroll, arrows, read more
+(function () {
+  const track = document.getElementById('peersTrack');
+  const step = () => (track.querySelector('.peer').offsetWidth + 20);
+  document.getElementById('peerPrev').addEventListener('click', () => track.scrollBy({ left: -step(), behavior: 'smooth' }));
+  document.getElementById('peerNext').addEventListener('click', () => track.scrollBy({ left: step(), behavior: 'smooth' }));
+  let down = false, sx = 0, sl = 0, moved = false;
+  track.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') return; down = true; moved = false; sx = e.clientX; sl = track.scrollLeft; });
+  window.addEventListener('pointermove', e => { if (!down) return; const dx = e.clientX - sx; if (Math.abs(dx) > 4) { moved = true; track.classList.add('drag'); } track.scrollLeft = sl - dx; });
+  window.addEventListener('pointerup', () => { down = false; track.classList.remove('drag'); });
+  track.querySelectorAll('.peer').forEach(card => {
+    const q = card.querySelector('blockquote'), b = card.querySelector('.peer-more');
+    requestAnimationFrame(() => { if (q.scrollHeight <= q.clientHeight + 2) b.style.visibility = 'hidden'; });
+    b.addEventListener('click', () => { if (moved) return; const on = q.classList.toggle('expanded'); b.textContent = on ? 'Show less' : 'Read more'; });
   });
 })();
 
-// --- Video Autoplay (mobile + desktop) ---
-(function() {
-  const videos = document.querySelectorAll('.collage-item video');
-
-  function playVideo(vid) {
-    if (vid.paused) {
-      vid.muted = true; // Ensure muted (required for autoplay)
-      vid.setAttribute('playsinline', '');
-      vid.play().catch(() => {});
-    }
-  }
-
-  // Play once video has enough data loaded
-  videos.forEach(vid => {
-    vid.addEventListener('canplay', () => playVideo(vid), { once: true });
-    vid.addEventListener('loadeddata', () => playVideo(vid), { once: true });
-  });
-
-  // Attempt play immediately
-  videos.forEach(playVideo);
-
-  // IntersectionObserver — play when scrolled into view
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) playVideo(entry.target);
-    });
-  }, { threshold: 0.1 });
-  videos.forEach(vid => observer.observe(vid));
-
-  // Fallback: on first user touch, try to play all videos
-  let touched = false;
-  document.addEventListener('touchstart', () => {
-    if (touched) return;
-    touched = true;
-    videos.forEach(playVideo);
-  }, { once: true });
-
-  // Also retry on scroll (catches lazy-loaded or delayed videos)
-  let scrollTimer;
-  window.addEventListener('scroll', () => {
-    clearTimeout(scrollTimer);
-    scrollTimer = setTimeout(() => videos.forEach(playVideo), 200);
-  }, { passive: true });
-
-  // Periodic retry for stubborn videos (stops after 10s)
-  let retryCount = 0;
-  const retryInterval = setInterval(() => {
-    videos.forEach(playVideo);
-    retryCount++;
-    if (retryCount >= 5) clearInterval(retryInterval);
-  }, 2000);
-})();
+// Hero reel videos: keep them playing on mobile
+document.querySelectorAll('.reel video').forEach(v => { v.muted = true; v.play().catch(() => {}); });
+document.addEventListener('touchstart', () => document.querySelectorAll('.reel video').forEach(v => v.paused && v.play().catch(() => {})), { once: true, passive: true });
 </script>
 
 </body>
