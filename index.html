@@ -173,6 +173,8 @@ section { padding: var(--section) var(--gutter) 0; }
   transform-origin: 0 0;
 }
 .stage.shot.square .flag { width: 112%; left: 9%; top: 12%; }
+.flag-type, .case-type { display: flex; align-items: flex-end; padding: 1.1rem; font-family: var(--serif); font-weight: 300; font-size: clamp(2.4rem, 4.4vw, 4.2rem); line-height: 1; letter-spacing: -0.04em; color: var(--paper); }
+.case-type { position: absolute; inset: 0; }
 @media (hover: hover) {
   .stage:not(.open):hover .flag { transform: scale(1.035); }
   .stage.shot:not(.open):hover .flag { transform: translate(-3%, -2%) scale(1.03); }
@@ -541,32 +543,47 @@ const PROJECTS = [
       text: 'Found the wedge, then built positioning and go-to-market that worked for technical and non-technical audiences alike.',
       metrics: [['Stage', 'Pre-seed'], ['Scope', 'Positioning · GTM']], link: ['Spatial AI', 'https://www.linkedin.com/pulse/two-classes-spatial-ai-canvas-camera-paul-walborsky-afvac/'] }] },
 
-  // --- Portfolio ---
+  // --- Portfolio (his priority order, Dec 2026) ---
   { group: 'portfolio', name: 'Outpost', meta: 'Private beta', img: 'media/shots/outpost.jpg', shot: true, square: true, tint: '#e9e6df',
     desc: 'A content calendar for every platform. Write once, post everywhere, see it all.',
     slides: [{ tag: 'Social · SaaS', title: 'The whole week, every channel', img: 'media/shots/outpost.jpg', pos: '0% 30%',
       text: 'One caption adjusted per platform, every account scheduled in one step, and a calendar where the gaps stand out.',
       metrics: [['Platforms', '9'], ['Status', 'Private beta']] }] },
-  { group: 'portfolio', name: 'Summon', meta: 'In build', img: 'media/shots/summon.jpg', shot: true, tint: '#10130d',
-    desc: 'Describe a character. Get it back rigged, animated and game-ready.',
-    slides: [{ tag: 'Game Dev · AI', title: 'A character that moves right, from one sentence', img: 'media/shots/summon.jpg', pos: '78% 40%',
-      text: 'Text or image in, an engine-ready 3D character out, with clips, controller code and exports for Unity, Unreal and Godot.',
-      metrics: [['Per character', '~5 min'], ['Status', 'In build']] }] },
-  { group: 'portfolio', name: 'Sonar', meta: 'Live', img: 'media/shots/sonar.jpg', shot: true, tint: '#ded3b8',
-    desc: 'A freelancer OS. Dump everything on your plate, see what matters now.',
-    slides: [{ tag: 'Productivity · SaaS', title: 'Dump everything. See what matters now.', img: 'media/shots/sonar.jpg', pos: '50% 30%',
-      text: 'Talk or type what is on your plate. Sonar turns it into tasks, files each under the right project, and shows only what is due today.',
-      metrics: [['For', 'Freelancers'], ['Status', 'Live']], link: ['Open Sonar', 'https://sonar-theta.vercel.app'] }] },
-  { group: 'portfolio', name: 'Reclaim', meta: 'Live', img: 'media/shots/reclaim.jpg', shot: true, tint: '#cfdbe6',
-    desc: 'Finds what insurers underpaid a medical practice, then runs the appeals.',
-    slides: [{ tag: 'Healthcare · Fintech', title: 'Your payers owe you money', img: 'media/shots/reclaim.jpg', pos: '100% 40%',
-      text: 'Reads every 835 against contracted rates, surfaces each underpayment, and runs the full appeals process. The practice just approves.',
-      metrics: [['For', 'Medical practices'], ['Status', 'Live']], link: ['Open Reclaim', 'https://reclaim-inky.vercel.app'] }] },
+  { group: 'portfolio', name: 'Daystart', meta: 'iOS · In build', img: 'media/shots/daystart.jpg', pos: '30% 50%', tint: '#c2346b',
+    desc: 'Sun first, then your feed. Your apps stay locked each morning until you step outside and snap the sun.',
+    slides: [{ tag: 'Consumer · iOS', title: 'Sun first. Then your feed.', img: 'media/shots/daystart.jpg', pos: '30% 50%',
+      text: 'Pick the apps that wait. Step outside, snap the sun, and they open. Every sunrise becomes a dated postcard.',
+      metrics: [['Platform', 'iOS'], ['Status', 'In build']], link: ['See Daystart', 'https://btc-chi.github.io/daystart/'] }] },
   { group: 'portfolio', name: 'Bloom', meta: 'iOS · 2026', img: 'media/shots/bloom.jpg', shot: true, tint: '#0c1512',
     desc: 'A voice-first answer engine. Speak questions, hear answers.',
     slides: [{ tag: 'Consumer AI', title: 'Speak questions. Hear answers.', img: 'media/shots/bloom.jpg', pos: '0% 40%',
       text: 'Hands were not made for tiny keyboards. One button, one answer, spoken back to you.',
       metrics: [['Platform', 'iOS'], ['Shipped', '2026']], link: ['askbloom.app', 'https://askbloom.app'] }] },
+  { group: 'portfolio', name: 'Summon', meta: 'In build', img: 'media/shots/summon.jpg', shot: true, tint: '#10130d',
+    desc: 'Describe a character. Get it back rigged, animated and game-ready.',
+    slides: [{ tag: 'Game Dev · AI', title: 'A character that moves right, from one sentence', img: 'media/shots/summon.jpg', pos: '78% 40%',
+      text: 'Text or image in, an engine-ready 3D character out, with clips, controller code and exports for Unity, Unreal and Godot.',
+      metrics: [['Per character', '~5 min'], ['Status', 'In build']] }] },
+  { group: 'portfolio', name: 'Reclaim', meta: 'Live', img: 'media/shots/reclaim.jpg', shot: true, tint: '#cfdbe6',
+    desc: 'Finds what insurers underpaid a medical practice, then runs the appeals.',
+    slides: [{ tag: 'Healthcare · Fintech', title: 'Your payers owe you money', img: 'media/shots/reclaim.jpg', pos: '100% 40%',
+      text: 'Reads every 835 against contracted rates, surfaces each underpayment, and runs the full appeals process. The practice just approves.',
+      metrics: [['For', 'Medical practices'], ['Status', 'Live']], link: ['Open Reclaim', 'https://reclaim-inky.vercel.app'] }] },
+  { group: 'portfolio', name: 'Remain', meta: 'iOS · In build', img: 'media/shots/remain.jpg', pos: '50% 60%', tint: '#2a1d1d',
+    desc: 'A daily place to pray, read, write and remember. Twenty minutes, the same six steps, every morning.',
+    slides: [{ tag: 'Faith · iOS', title: 'Pray. Read. Write. Remember.', img: 'media/shots/remain.jpg', pos: '50% 60%',
+      text: 'Three rings for the day: Pray, Read and Write. A reading plan, a prayer journal and verses to carry, in one native iPhone app.',
+      metrics: [['Platform', 'iOS'], ['Status', 'In build']] }] },
+  { group: 'portfolio', name: 'Deficit', meta: 'In build', tint: '#755540',
+    desc: 'AI calorie tracking. Talk, type or brain-dump a meal and it logs it for you.',
+    slides: [{ tag: 'Health · AI', title: 'Log a meal the way you would say it', sub: 'Voice · Brain dump · Saved meals',
+      text: 'Say what you ate, list the ingredients or dump the whole day at once. Deficit turns it into a log, and saved meals make repeats one tap.',
+      metrics: [['Tracking', 'Free'], ['Status', 'In build']] }] },
+  { group: 'portfolio', name: 'Sonar', meta: 'Live', img: 'media/shots/sonar.jpg', shot: true, tint: '#ded3b8',
+    desc: 'Your home dashboard for work. Claude keeps your projects and tasks current, and you approve what is ready.',
+    slides: [{ tag: 'Productivity · SaaS', title: 'One dashboard. Claude keeps it current.', img: 'media/shots/sonar.jpg', pos: '50% 30%',
+      text: 'Organize tasks into projects. Claude moves work along, changes status and asks for your approval. A clear dashboard means you are done.',
+      metrics: [['For', 'Solopreneurs'], ['Status', 'Live']], link: ['Open Sonar', 'https://sonar-theta.vercel.app'] }] },
   { group: 'portfolio', pitch: true },
 ];
 
@@ -597,7 +614,7 @@ function buildTiles() {
       const cue = isBrief ? 'Open brief' : `Play case &middot; ${n} campaign${n > 1 ? 's' : ''}`;
       el.innerHTML = `<div class="tile-head"><h3>${esc(p.name)}</h3><span class="mono">${esc(p.meta)}</span></div>
         <div class="stage${p.shot ? ' shot' : ''}${p.square ? ' square' : ''}" role="button" tabindex="0" aria-label="${isBrief ? 'Open' : 'Play'} ${esc(p.name)}" ${p.tint ? `style="background:${p.tint}"` : ''}>
-          <img class="flag" src="${p.img}" alt="${esc(p.name)}" loading="lazy" ${p.pos && !p.shot ? `style="object-position:${p.pos}"` : ''}>
+          ${p.img ? `<img class="flag" src="${p.img}" alt="${esc(p.name)}" loading="lazy" ${p.pos && !p.shot ? `style="object-position:${p.pos}"` : ''}>` : `<span class="flag flag-type">${esc(p.name)}</span>`}
           <span class="cue mono${isBrief ? ' brief' : ''}"><i></i>${cue}</span>
           <div class="case" aria-live="polite">
             <div class="case-media"><div class="segs"></div><span class="case-tag mono"></span><span class="case-count mono"></span>
@@ -648,8 +665,8 @@ function wireStage(stage, p) {
       const tick = () => { if (node.duration) fill(node.currentTime / node.duration); st.raf = requestAnimationFrame(tick); };
       tick();
     } else {
-      node = document.createElement('img');
-      node.src = s.img; node.alt = s.title;
+      if (s.img) { node = document.createElement('img'); node.src = s.img; node.alt = s.title; }
+      else { node = document.createElement('div'); node.className = 'case-type'; node.textContent = p.name; if (p.tint) node.style.background = p.tint; }
       if (p.slides.length > 1) {
         node.className = 'kb'; st.t0 = performance.now();
         const D = 6000;
