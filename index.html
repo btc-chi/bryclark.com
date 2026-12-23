@@ -67,6 +67,8 @@ input[type=range]::-moz-range-thumb { width: 34px; height: 34px; border: 0; bord
 /* 6 apps */
 #apps { justify-content: flex-end; }
 #apps .fact { min-height: 3em; }
+#screen { position: absolute; transform: translate(-50%, -50%); aspect-ratio: 1.6; border-radius: 6px; opacity: 0; transition: opacity .12s; box-shadow: 0 18px 50px rgba(42, 29, 29, .22); }
+#screen.sharp { opacity: 1; transition: opacity .4s; }
 
 /* 7 faces */
 #faces blockquote { font-family: Newsreader, Georgia, serif; font-size: clamp(30px, 4.6vw, 72px); line-height: 1.04; letter-spacing: -.025em; max-width: 13em; text-wrap: balance; }
@@ -138,6 +140,7 @@ input[type=range]::-moz-range-thumb { width: 34px; height: 34px; border: 0; bord
   </section>
 
   <section class="scene" id="apps" aria-label="Apps">
+    <img id="screen" alt="">
     <h2>Now I build my own.</h2>
     <p class="fact" id="appF" aria-live="polite"></p>
     <ul class="pick" id="appL"></ul>
@@ -208,9 +211,10 @@ input[type=range]::-moz-range-thumb { width: 34px; height: 34px; border: 0; bord
         c[j] = ((1 - du) * px + q[0] * du) * U; c[j + 1] = ((1 - dv) * py + q[1] * dv) * U; c[j + 3] = f * U;
       }, ...o.spec };
   }
+  const cardW = () => Math.min(S.W * (phone() ? .88 : .5), S.H * (phone() ? .8 : .84)), cardY = () => .2;
   function ring(m) { // five app screens standing in a circle
-    const T = Math.min(S.W * (phone() ? .8 : .44), S.H * .8), w = 1100 * T / (1100 + .98 * T), h = w * .625, R = w * .98;
-    const n = 300000, y0 = -S.H * (phone() ? .2 : .19) * w / T;
+    const T = cardW(), w = 1100 * T / (1100 + .98 * T), h = w * .625, R = w * .98;
+    const n = 300000, y0 = -S.H * cardY() * w / T;
     return { n, size: Math.sqrt(5 * w * h / n) * 2, media: m, drift: .3, dur: 1.9, swirl: 90, spin: true,
       fill(i, p, c, j) {
         const k = i % 5, q = uv(i / 5 | 0), a = k * Math.PI * 2 / 5, x = (q[0] - .5) * w;
@@ -242,7 +246,7 @@ input[type=range]::-moz-range-thumb { width: 34px; height: 34px; border: 0; bord
   const APPS = [
     { b: 'Outpost', t: 'Schedules your posts from one calendar.', u: 'https://outpostcal.com', l: 'outpostcal.com', i: M + 'shots/outpost.jpg' },
     { b: 'Summon', t: 'Turns a sentence into a game character that moves.', u: 'https://summon-rouge.vercel.app', l: 'Open Summon', i: M + 'shots/summon.jpg' },
-    { b: 'Sonar', t: 'Turns a brain dump into what to do today.', u: 'https://sonar-theta.vercel.app', l: 'Open Sonar', i: M + 'shots/sonar.jpg' },
+    { b: 'Sonar', t: 'One person running a whole team of AI agents.', u: 'https://sonar-theta.vercel.app', l: 'Open Sonar', i: M + 'shots/sonar.jpg' },
     { b: 'Reclaim', t: 'Finds the money insurers underpaid doctors.', u: 'https://reclaim-inky.vercel.app', l: 'Open Reclaim', i: M + 'shots/reclaim.jpg' },
     { b: 'Bloom', t: 'Ask out loud, hear the answer.', u: 'https://askbloom.app', l: 'askbloom.app', i: M + 'shots/bloom.jpg' }
   ];
@@ -277,7 +281,7 @@ input[type=range]::-moz-range-thumb { width: 34px; height: 34px; border: 0; bord
   })));
 
   /* ---------- scenes ---------- */
-  let cur = -1, live = null, token = 0, crowdN = 1, hits = 0, hitAt = 0, aitvI = 0, faceI = 0, appI = 0, yawTo = 0, running = false;
+  let ringUp = false, cur = -1, live = null, token = 0, crowdN = 1, hits = 0, hitAt = 0, aitvI = 0, faceI = 0, appI = 0, yawTo = 0, running = false;
   const SAY = { 1: 'Tap to get another.', 10: 'Ten is your friends.', 100: 'A hundred is a group chat.', 1000: 'A thousand is a room.', 10000: 'Ten thousand is a scene.', 100000: 'A hundred thousand is a movement. Once more.' };
   const say = () => { $('oneSay').textContent = SAY[crowdN]; };
   async function show(m, spec) { // swap films without a stale one landing late
@@ -318,6 +322,14 @@ input[type=range]::-moz-range-thumb { width: 34px; height: 34px; border: 0; bord
     a.m = a.m || S.media(a.i, a.v); show(a.m, () => film(a.m, { y: a.y, tall: .66 }));
   }
   const near = (i) => { const want = i * Math.PI * 2 / 5, turn = Math.PI * 2; return want + Math.round((yawTo - want) / turn) * turn; };
+  /* Dots do the spinning. Once a card stops at the front, the real screenshot takes over so you can read it. */
+  function sharpen() {
+    const step = Math.PI * 2 / 5, k = Math.round(S.yaw / step), i = (k % 5 + 5) % 5, el = $('screen');
+    const on = cur === 5 && ringUp && S.settled() && i === appI && Math.abs(S.yaw - k * step) < .012;
+    if (on && el.dataset.i !== String(i)) { el.src = APPS[i].i; el.alt = APPS[i].b + ' home page'; el.dataset.i = i; }
+    if (on) { el.style.width = cardW() + 6 + 'px'; el.style.left = S.W / 2 + 'px'; el.style.top = S.H * (.5 - cardY()) + 'px'; }
+    el.classList.toggle('sharp', on && el.complete);
+  }
   function app(i, spin) {
     appI = (i % 5 + 5) % 5; const a = APPS[appI]; press($('appL'), appI);
     $('appF').innerHTML = '<b>' + a.b + '.</b> ' + a.t + '<br><a href="' + a.u + '" target="_blank" rel="noopener">' + a.l + '</a>';
@@ -331,7 +343,7 @@ input[type=range]::-moz-range-thumb { width: 34px; height: 34px; border: 0; bord
     { id: 'spk', bg: '#17100f', fg: '#f6eddb', in() { spkM = spkM || S.media(P + 'spekter.jpg'); budget(); return show(spkM, () => film(spkM, { y: phone() ? .5 : .56 })); }, out() { S.limit = 0; } },
     { id: 'ko', bg: '#1b0a2e', fg: '#fff6e6', in() { koM = koM || S.media(P + 'knockoff-joe.jpg', M + 'knockoff-joe.mp4'); return show(koM, () => film(koM, { y: .6 })); }, tap: punch },
     { id: 'aitv', bg: '#0c0a0c', fg: '#f6eddb', in() { aitv(aitvI); } , tap() { aitv((aitvI + 1) % AITV.length); } },
-    { id: 'apps', bg: '#f0e4cb', fg: '#2a1d1d', async in() { app(appI, true); S.yaw = yawTo; const m = await atlas(); if (cur === 5) return show(m, () => ring(m)); }, tap() { app(appI + 1, true); } },
+    { id: 'apps', bg: '#f0e4cb', fg: '#2a1d1d', async in() { ringUp = false; app(appI, true); S.yaw = yawTo; const m = await atlas(); if (cur !== 5) return; await show(m, () => ring(m)); ringUp = true; }, tap() { app(appI + 1, true); } },
     { id: 'faces', bg: '#DA7C30', fg: '#2a1414', async in() { quiet(); $('faceQ').textContent = FACES[faceI].q; $('faceW').textContent = FACES[faceI].w + '. Tap for the next.'; await faces(); if (cur === 6) faceShow(faceI); }, tap() { faceShow((faceI + 1) % FACES.length); } },
     { id: 'you', bg: '#f0e4cb', fg: '#2a1d1d', in() { quiet(); S.to(Object.assign(crowd(1), { dur: 1.8, swirl: 160 })); } }
   ];
@@ -399,7 +411,7 @@ input[type=range]::-moz-range-thumb { width: 34px; height: 34px; border: 0; bord
     if (now - movedAt > 900) forceTo = 0;
     S.force += (forceTo - S.force) * .1;
     if (!(hold && cur === 5)) S.yaw += (yawTo - S.yaw) * (S.still ? 1 : .11);
-    S.frame(now);
+    S.frame(now); sharpen();
     const goal = S.count; shownN = S.still || Math.abs(goal - shownN) < 2 ? goal : shownN + (goal - shownN) * .14;
     const label = fmt(Math.round(shownN)) + (Math.round(shownN) === 1 ? ' dot' : ' dots');
     if (label !== seen) $('count').textContent = seen = label;
