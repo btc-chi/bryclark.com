@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <title>Bryan Clark. It starts with one person.</title>
-<meta name="description" content="Bryan Clark finds brands their first fan, then the next 399,999. Head of growth for consumer tech and entertainment.">
+<meta name="description" content="Bryan Clark grows crowds for brands, starting from one person. Head of growth for consumer tech and entertainment.">
 <meta property="og:title" content="It starts with one person.">
-<meta property="og:description" content="Bryan Clark, head of growth. From the first fan to the next 399,999.">
+<meta property="og:description" content="You're the first dot. See how big a crowd you can grow.">
 <meta property="og:image" content="https://www.bryclark.com/media/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#f0e4cb">
@@ -75,23 +75,43 @@ input[type=range]::-moz-range-thumb { width: 34px; height: 34px; border: 0; bord
 @media (min-width: 800px) { #faces { justify-content: center; } #faces blockquote, #faces .fact { max-width: 47%; } }
 
 /* 8 you */
-#you { justify-content: space-between; align-items: center; text-align: center; }
-#you h2 { font-size: clamp(36px, 5.6vw, 88px); padding-top: 1vh; }
+#lines { position: fixed; inset: 0 0 var(--bar) 0; width: 100%; height: calc(100% - var(--bar)); pointer-events: none; }
+#pay .sum { margin-top: clamp(12px, 1.6vw, 24px); font-size: clamp(19px, 2vw, 30px); line-height: 1.25; font-weight: 500; text-wrap: balance; font-variant-numeric: tabular-nums; }
+#pay .pick { margin-top: clamp(6px, 1.2vw, 18px); }
+.dials { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 26px; margin-top: clamp(6px, 1vw, 16px); max-width: 560px; }
+.dials label { display: block; font-size: 15px; font-variant-numeric: tabular-nums; }
+.dials input { width: 100%; display: block; }
+#pay .fact { margin-top: clamp(4px, .8vw, 12px); }
+.end { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 26px; margin-top: clamp(10px, 1.6vw, 24px); }
+.end .cta, .end .links { margin-top: 0 !important; }
+@media (min-width: 800px) { #pay { justify-content: center; } #pay > * { max-width: 47%; } #pay h2 { font-size: clamp(38px, 5.4vw, 84px); } }
+@media (max-width: 799px) { #pay .fact { font-size: 14px; line-height: 1.4; } #pay h2 { font-size: 34px; } #pay .pick { column-gap: 14px; } #pay .pick button { font-size: 14px; } .dials input { height: 36px; } .end .cta { padding: 13px 24px; font-size: 16px; } .end .links { column-gap: 16px; font-size: 14px; } }
+#you { justify-content: flex-end; }
+#you .fact { font-size: clamp(16px, 1.45vw, 21px); }
+#you .cta { margin-top: clamp(18px, 2.2vw, 32px); }
+#you b { font-variant-numeric: tabular-nums; }
+@media (min-width: 800px) { #you { justify-content: center; } #you h2, #you .fact { max-width: 46%; } }
+#tag { position: fixed; z-index: 2; transform: translate(-50%, -50%); font-size: 14px; font-weight: 600; color: #2a1414; pointer-events: none; opacity: 0; transition: opacity .2s; }
+#tag.on { opacity: 1; transition: opacity .5s .9s; }
 .cta { display: inline-block; background: var(--fg); color: var(--bg); border-radius: 99px; padding: 16px 30px; font-weight: 500; font-size: 18px; transition: background .2s; }
 .cta:hover { background: var(--pop); color: #2a1d1d; }
-.links { margin-top: 20px; display: flex; gap: 6px 22px; flex-wrap: wrap; justify-content: center; }
+.links { margin-top: 20px; display: flex; gap: 6px 22px; flex-wrap: wrap; }
 .links a { padding: 8px 0; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
 
 /* bar */
 .bar { position: fixed; inset: auto 0 0 0; height: var(--bar); display: flex; align-items: center; gap: 20px; padding: 0 clamp(14px, 3.4vw, 52px); font-size: 15px; font-weight: 500; z-index: 3; }
-.bar .count { font-variant-numeric: tabular-nums; margin-right: auto; white-space: nowrap; }
+.bar .count { position: relative; font-variant-numeric: tabular-nums; margin-right: auto; white-space: nowrap; }
 .bar .count i { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: var(--pop); margin-right: 9px; }
+#plus { position: absolute; right: 0; bottom: 100%; font-weight: 600; opacity: 0; }
+#plus.go { animation: plus .9s var(--ease); }
+@keyframes plus { 0% { opacity: 0; transform: translateY(10px); } 25%, 60% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translateY(-12px); } }
 .bar button { width: 44px; height: 44px; font-size: 20px; border-radius: 50%; }
 .bar button:disabled { opacity: .25; cursor: default; }
 .bar .nav { display: flex; }
 .bar .all { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; padding: 10px 0; white-space: nowrap; }
 @media (max-width: 799px) {
-  .bar .name { display: none; }
+  .bar .name, .bar #prev { display: none; }
+  .bar { gap: 13px; padding-right: 2px; font-size: 14px; }
   .scene { padding-bottom: 14px; }
   .pick { column-gap: 17px; }
 }
@@ -101,25 +121,32 @@ input[type=range]::-moz-range-thumb { width: 34px; height: 34px; border: 0; bord
 </head>
 <body>
 <canvas id="swarm" aria-hidden="true"></canvas>
+<canvas id="lines" aria-hidden="true"></canvas>
 
 <main id="main">
   <section class="scene" id="one" aria-label="One person">
     <h1>Every brand starts with one person.</h1>
-    <p class="fact" id="oneSay" aria-live="polite">Tap to get another.</p>
+    <p class="fact" id="oneSay" aria-live="polite">That's you. Tap to bring some friends.</p>
+  </section>
+
+  <section class="scene" id="aitv" aria-label="AITV">
+    <h2 id="aitvH">Some crowds come for the music.</h2>
+    <p class="fact" id="aitvF" aria-live="polite"></p>
+    <ul class="pick" id="aitvL"></ul>
   </section>
 
   <section class="scene" id="uni" aria-label="Unioverse">
-    <h2>Zero to 400,000 followers.</h2>
-    <p class="fact"><a href="https://bitbotmedia.com/pages/unioverse" target="_blank" rel="noopener">Unioverse</a> is a sci-fi world of games and comics. I built its marketing team and its audience from nothing.</p>
+    <h2>Some come for the story.</h2>
+    <p class="fact"><a href="https://bitbotmedia.com/pages/unioverse" target="_blank" rel="noopener">Unioverse</a> is a sci-fi world of games and comics. I took it from zero to <b>400,000 followers</b>.</p>
   </section>
 
   <section class="scene" id="spk" aria-label="Spekter Agency">
-    <h2><span id="spkN">25,000</span> players.</h2>
+    <h2>Some you can buy.</h2>
     <div class="budget">
       <output id="spkCost" for="spend">$2,000</output>
       <input type="range" id="spend" min="0" max="1000" value="733" aria-label="Ad budget">
     </div>
-    <p class="fact">Slide the budget. The <a href="https://t.me/spekteragency_bot" target="_blank" rel="noopener">Spekter Agency</a> beta cost <b>8 cents an install</b>, and 42% were still playing a week later.</p>
+    <p class="fact"><b><span id="spkN">25,000</span> new users</b>, at 8 cents each. That's what an install cost in the <a href="https://t.me/spekteragency_bot" target="_blank" rel="noopener">Spekter Agency</a> beta, and 42% were still playing a week later. Slide the budget.</p>
   </section>
 
   <section class="scene" id="ko" aria-label="Knock Off">
@@ -129,19 +156,13 @@ input[type=range]::-moz-range-thumb { width: 34px; height: 34px; border: 0; bord
       <strong>1M views</strong>
     </figure>
     <span class="combo" id="combo" aria-hidden="true"></span>
-    <h2>10,000+ wishlists.</h2>
-    <p class="fact">Knock Off passed 10,000 on Steam while I ran growth, and the game isn't even out yet. <a href="https://store.steampowered.com/app/4760900/Knock_Off_The_Battle_For_Imagination/" target="_blank" rel="noopener">See it on Steam</a>, or tap the screen to throw a punch.</p>
-  </section>
-
-  <section class="scene" id="aitv" aria-label="AITV">
-    <h2 id="aitvH">I started an agency.</h2>
-    <p class="fact" id="aitvF" aria-live="polite"></p>
-    <ul class="pick" id="aitvL"></ul>
+    <h2>Some show up early.</h2>
+    <p class="fact"><b>10,000+ people</b> have wishlisted Knock Off, and it isn't even out. That happened while I ran growth. <a href="https://store.steampowered.com/app/4760900/Knock_Off_The_Battle_For_Imagination/" target="_blank" rel="noopener">See it on Steam</a>, or tap to throw a punch.</p>
   </section>
 
   <section class="scene" id="apps" aria-label="Apps">
     <img id="screen" alt="">
-    <h2>Now I build my own.</h2>
+    <h2>Some I start myself.</h2>
     <p class="fact" id="appF" aria-live="polite"></p>
     <ul class="pick" id="appL"></ul>
   </section>
@@ -152,19 +173,32 @@ input[type=range]::-moz-range-thumb { width: 34px; height: 34px; border: 0; bord
   </section>
 
   <section class="scene" id="you" aria-label="Contact">
-    <h2>You're one. Let's find the other 399,999.</h2>
-    <div>
-      <a class="cta" href="mailto:btclarkHQ@gmail.com">Email Bryan</a>
-      <p class="links"><a href="work.html">All the work</a><a href="https://linkedin.com/in/BryanThomasClark" target="_blank" rel="noopener">LinkedIn</a><a href="https://x.com/BRYANCLARRK" target="_blank" rel="noopener">X</a><a href="https://instagram.com/Bryan_Clark" target="_blank" rel="noopener">Instagram</a></p>
-      <p class="fact">Head of Growth at <a href="https://www.openwater.group" target="_blank" rel="noopener">OpenWater</a>. Based in Chicago.</p>
+    <h2 id="youH">You grew this crowd.</h2>
+    <p class="fact" id="youF"></p>
+    <div><button class="cta" id="connect" type="button">Connect the dots</button></div>
+  </section>
+
+  <section class="scene" id="pay" aria-label="Connect the dots">
+    <h2>Connect the dots.</h2>
+    <ul class="pick" id="payL" aria-label="Who is your crowd?"></ul>
+    <p class="sum" id="paySum" aria-live="polite"></p>
+    <div class="dials">
+      <label><span id="rateT"></span><input type="range" id="rate" min="1" max="25" step="1"></label>
+      <label><span id="worthT"></span><input type="range" id="worth" min="0" max="100" step="1"></label>
     </div>
+    <p class="fact">Then we show the ads who paid, and they go find more people like them. I do this for tech and entertainment brands. Right now, <a href="https://www.openwater.group" target="_blank" rel="noopener">OpenWater</a>.</p>
+    <div class="end"><a class="cta" href="mailto:btclarkHQ@gmail.com?subject=Let's%20grow%20a%20crowd">Let's grow yours</a>
+      <p class="links"><a href="work.html">All work</a><a href="https://linkedin.com/in/BryanThomasClark" target="_blank" rel="noopener">LinkedIn</a><a href="https://x.com/BRYANCLARRK" target="_blank" rel="noopener">X</a><a href="https://instagram.com/Bryan_Clark" target="_blank" rel="noopener">Instagram</a></p></div>
   </section>
 </main>
 
+<span id="tag" aria-hidden="true">you</span>
+
 <div class="bar">
   <span class="name">Bryan Clark</span>
-  <span class="count"><i></i><span id="count">1</span></span>
-  <a class="all" href="work.html">All the work</a>
+  <span class="count"><i></i>Your crowd <span id="count">1</span><span id="plus" aria-hidden="true"></span></span>
+  <a class="all" href="work.html">All work</a>
+  <a class="all" id="contact" href="#pay">Contact</a>
   <span class="nav"><button id="prev" aria-label="Back">&uarr;</button><button id="next" aria-label="Next">&darr;</button></span>
 </div>
 
@@ -189,16 +223,71 @@ input[type=range]::-moz-range-thumb { width: 34px; height: 34px; border: 0; bord
   const INK = [[218, 124, 48], [237, 28, 36], [117, 85, 64], [42, 29, 29]];
 
   /* ---------- shapes ---------- */
-  function crowd(n) { // a round crowd that grows with each step
-    const step = Math.round(Math.log10(n)), m = Math.min(S.W, S.H * .84), cy = S.H * .035;
-    const R = m * [0, .1, .17, .23, .28, .32][Math.min(step, 5)];
-    return { n, size: n === 1 ? 30 : Math.max(1, .95 * R * 1.77 / Math.sqrt(n)), drift: n === 1 ? 0 : Math.max(.6, 6 - step), dur: .8, swirl: n > 20 ? 34 : 8,
+  const room = () => $(cur === 8 ? 'pay' : 'you').querySelector('h2').offsetTop; // on phones the crowd takes whatever the words leave free
+  const seat = () => cur >= 7 ? (phone() ? [0, -S.H / 2 + room() / 2] : [S.W * .24, 0]) : [0, S.H * .035];
+  let spot = [0, 0];
+  function crowd(n) { // you in the middle, everyone else around you
+    const last = cur >= 7, m = last ? (phone() ? Math.min(S.W, S.H * .56) * 1.12 : Math.min(S.H, S.W * .5) * 1.12) : Math.min(S.W, S.H * .84);
+    const g = Math.log10(n), T = [0, .09, .14, .2, .28, .33, .36], k0 = Math.min(5, g | 0), H = n > 1 ? 32 : 0;
+    const R = Math.min(last && phone() ? room() / 2 - 8 : 1e9, H + m * (T[k0] + (T[k0 + 1] - T[k0]) * Math.min(1, g - k0))), [cx, cy] = spot = seat();
+    const size = Math.min(24, Math.max(1, .95 * Math.sqrt(Math.max(1, R * R - H * H) * 3.14159 / n)));
+    return { n, size: n === 1 ? 48 : size, drift: n === 1 ? 0 : Math.max(.5, 5 - g), dur: last ? 1.5 : .8, swirl: n > 20 ? 34 : 8,
       fill(i, p, c, j) {
-        const r = R * Math.sqrt((i + .5) / n), a = i * 2.399963, k = INK[i === 0 ? 0 : (i * 7 + (i >> 3)) % 4];
-        p[j] = r * Math.cos(a); p[j + 1] = cy + r * Math.sin(a);
+        const r = i ? Math.sqrt(H * H + (R * R - H * H) * i / n) : 0, a = i * 2.399963, k = INK[i === 0 ? 0 : (i * 7 + (i >> 3)) % 4];
+        p[j] = cx + r * Math.cos(a); p[j + 1] = cy + r * Math.sin(a); if (!i && n > 1) p[j + 3] = 48 / size;
         c[j] = k[0] * 257; c[j + 1] = k[1] * 257; c[j + 2] = k[2] * 257;
       } };
   }
+  /* Connect the dots: the people who pay step forward, then lines run from you to them */
+  const WHO = [
+    { b: 'Members', one: 'member', rate: 5, worth: 30 }, { b: 'Clients', one: 'client', rate: 1, worth: 500 },
+    { b: 'Trial users', one: 'trial user', rate: 10, worth: 15 }, { b: 'Players', one: 'player', rate: 3, worth: 10 }, { b: 'Fans', one: 'fan', rate: 3, worth: 25 }
+  ];
+  let whoI = 0, base = 10000, net = [], netAt = 0;
+  const pays = (i, rate) => i > 0 && Math.floor(i * rate) > Math.floor((i - 1) * rate);
+  function payers(n, rate) {
+    const s = crowd(n), lay = s.fill, big = Math.max(4.5, Math.min(11, s.size * 2.6)) / s.size;
+    const all = Math.floor((n - 1) * rate), skip = Math.max(1, Math.ceil(all / 260)), P4 = [0, 0, 0, 1], C4 = [0, 0, 0, 0], me = spot;
+    const pts = [{ x: me[0], y: me[1], d: 0 }];
+    for (let k = 1; k <= all; k += skip) {
+      const i = Math.ceil(k / rate - 1e-9); if (i >= n) break;
+      lay(i, P4, C4, 0); pts.push({ x: P4[0], y: P4[1], d: Math.hypot(P4[0] - me[0], P4[1] - me[1]) });
+    }
+    pts.sort((a, b) => a.d - b.d); net = [];
+    for (let i = 1; i < pts.length; i++) { // each joins the nearest one closer to you
+      let best = 0, bd = 1e9;
+      for (let j = 0; j < i; j++) { const d = Math.hypot(pts[i].x - pts[j].x, pts[i].y - pts[j].y); if (d < bd) { bd = d; best = j; } }
+      net.push([pts[best], pts[i]]);
+    }
+    netAt = 0;
+    return Object.assign(s, { drift: 0, fill(i, p, c, j) {
+      lay(i, p, c, j); if (!i) return;
+      if (pays(i, rate)) { p[j + 3] = big; p[j + 2] = -2; c[j] = 218 * 257; c[j + 1] = 100 * 257; c[j + 2] = 30 * 257; }
+      else { c[j] = 205 * 257; c[j + 1] = 186 * 257; c[j + 2] = 155 * 257; }
+    } });
+  }
+  const lines = $('lines'), lx = lines.getContext('2d'); let drawn = false;
+  function connect(now) {
+    const on = cur === 8 && S.settled() && net.length;
+    if (!on) { netAt = 0; if (drawn) { lx.clearRect(0, 0, lines.width, lines.height); drawn = false; } return; }
+    if (!netAt) netAt = now; else if (drawn === 'all') return;
+    const q = Math.min(2, devicePixelRatio || 1), w = Math.round(S.W * q), h = Math.round(S.H * q);
+    if (lines.width !== w || lines.height !== h) { lines.width = w; lines.height = h; }
+    const f = S.still ? 1 : Math.min(1, (now - netAt) / 1700), upto = f * net.length;
+    lx.setTransform(q, 0, 0, q, w / 2, h / 2); lx.clearRect(-S.W, -S.H, S.W * 2, S.H * 2);
+    lx.strokeStyle = '#2a1d1d'; lx.lineWidth = 1.3; lx.lineCap = 'round'; lx.beginPath();
+    for (let i = 0; i < upto; i++) { const [a, b] = net[i], g = Math.min(1, upto - i), r = a.d ? 0 : 26 / Math.max(27, b.d); lx.moveTo(a.x + (b.x - a.x) * r, a.y + (b.y - a.y) * r); lx.lineTo(a.x + (b.x - a.x) * Math.max(r, g), a.y + (b.y - a.y) * Math.max(r, g)); }
+    lx.stroke(); drawn = f === 1 ? 'all' : true;
+  }
+  const worth = v => { const x = Math.pow(1000, v / 100); return x < 20 ? Math.round(x) : x < 100 ? Math.round(x / 5) * 5 : Math.round(x / 50) * 50; };
+  function tally(redraw) {
+    const w = WHO[whoI], rate = +$('rate').value / 100, val = worth(+$('worth').value), n = Math.floor((base - 1) * rate);
+    $('rateT').textContent = 'If ' + $('rate').value + '% pay'; $('worthT').textContent = '$' + fmt(val) + ' a month each';
+    $('paySum').innerHTML = (mine >= 1000 ? 'Your crowd of ' : 'A crowd of ') + fmt(base) + ' becomes ' + fmt(n) + ' paying ' + (n === 1 ? w.one : w.b.toLowerCase()) + '. <b>That\'s $' + fmt(n * val) + ' a month.</b>';
+    if (redraw) { drawn = drawn && true; S.to(payers(base, rate)); }
+  }
+  function who(i) { whoI = i; const w = WHO[i]; press($('payL'), i); $('rate').value = w.rate; $('worth').value = Math.round(Math.log(w.worth) / Math.log(1000) * 100); tally(true); }
+
   function film(m, o = {}) { // fills the screen, fades out behind the words
     const W = S.W, H = S.H, w = W, h = phone() ? H * (o.tall || .74) : H;
     const s = Math.max(w / m.w, h / m.h), du = w / (m.w * s), dv = h / (m.h * s);
@@ -282,7 +371,21 @@ input[type=range]::-moz-range-thumb { width: 34px; height: 34px; border: 0; bord
 
   /* ---------- scenes ---------- */
   let ringUp = false, cur = -1, live = null, token = 0, crowdN = 1, hits = 0, hitAt = 0, aitvI = 0, faceI = 0, appI = 0, yawTo = 0, running = false;
-  const SAY = { 1: 'Tap to get another.', 10: 'Ten is your friends.', 100: 'A hundred is a group chat.', 1000: 'A thousand is a room.', 10000: 'Ten thousand is a scene.', 100000: 'A hundred thousand is a movement. Once more.' };
+  const SAY = { 1: "That's you. Tap to bring some friends.", 10: "That's your friends. Keep going.", 100: "That's a group chat.", 1000: "That's a crowd, and it's yours. The longer you stay, the bigger it gets." };
+  /* Your crowd: attention grows it. Seconds you're actually here, taps, and each new screen. */
+  let mine = 1, stay = 0, actAt = performance.now(), slideAt = 0; const been = new Set([0]);
+  function add(n, loud) {
+    mine = Math.min(FULL, mine + n);
+    if (loud) { const e = $('plus'); e.textContent = '+' + fmt(n); e.classList.remove('go'); void e.offsetWidth; e.classList.add('go'); }
+  }
+  function ending() {
+    const s = Math.max(1, Math.round(stay)), mn = Math.floor(s / 60), sc = s % 60, small = mine < 1000;
+    const time = [mn && mn + (mn === 1 ? ' minute' : ' minutes'), sc && sc + (sc === 1 ? ' second' : ' seconds')].filter(Boolean).join(' and ');
+    const h = small ? "You're the first one here." : 'You grew this crowd.';
+    const f = small ? 'Every crowd starts this way. Tap to bring some friends.' : 'You showed up as one dot. In <b>' + time + '</b>, you built a community of <b>' + fmt(Math.floor(mine)) + '</b>. Now let\u2019s see what it\u2019s worth.';
+    if ($('youH').textContent !== h) $('youH').textContent = h;
+    if ($('youF').dataset.f !== f) { $('youF').innerHTML = f; $('youF').dataset.f = f; }
+  }
   const say = () => { $('oneSay').textContent = SAY[crowdN]; };
   async function show(m, spec) { // swap films without a stale one landing late
     const t = ++token; await m.ready; if (t !== token) return;
@@ -292,20 +395,21 @@ input[type=range]::-moz-range-thumb { width: 34px; height: 34px; border: 0; bord
   const quiet = () => { token++; if (live) { live.stop(); live = null; } };
 
   function grow() {
-    if (crowdN >= 100000) return go(1);
-    crowdN *= 10; S.to(crowd(crowdN)); say();
+    if (crowdN >= 1000) return go(1);
+    crowdN *= 10; if (mine < crowdN) add(crowdN - Math.floor(mine), true); S.to(crowd(crowdN)); say();
   }
   function rush() { // scrolling on the first screen runs the whole crowd up
     if (running) return; running = true;
-    const tick = () => { if (cur !== 0) { running = false; return; } grow(); if (cur === 0) setTimeout(tick, S.still ? 0 : 330); else running = false; };
+    const tick = () => { if (cur !== 0) { running = false; return; } grow(); if (cur === 0) setTimeout(tick, S.still ? 0 : 520); else running = false; };
     tick();
   }
   const spend = v => Math.exp(Math.log(1) + (Math.log(32000) - Math.log(1)) * v / 1000);
-  function budget() {
+  function budget(moved) {
     let d = spend(+$('spend').value); d = d < 10 ? Math.round(d) : d < 1000 ? Math.round(d / 5) * 5 : Math.round(d / 100) * 100;
     const n = Math.floor(d / .08 + 1e-6);
-    $('spkCost').textContent = '$' + fmt(d); $('spkN').textContent = fmt(n); $('spend').setAttribute('aria-valuetext', '$' + fmt(d) + ' buys ' + fmt(n) + ' players');
+    $('spkCost').textContent = '$' + fmt(d); $('spkN').textContent = fmt(n); $('spend').setAttribute('aria-valuetext', '$' + fmt(d) + ' buys ' + fmt(n) + ' new users');
     S.limit = n;
+    const w = performance.now(); if (moved && w - slideAt > 400) { slideAt = w; add(400, true); }
   }
   function punch() { // every tap lands a hit where you touched
     const n = performance.now(), c = $('combo'); hits = n - hitAt < 1400 ? hits + 1 : 1; hitAt = n;
@@ -339,13 +443,14 @@ input[type=range]::-moz-range-thumb { width: 34px; height: 34px; border: 0; bord
 
   const SCENES = [
     { id: 'one', bg: '#f0e4cb', fg: '#2a1d1d', in() { quiet(); crowdN = 1; say(); S.to(crowd(1)); }, tap: grow, down: rush },
+    { id: 'aitv', bg: '#0c0a0c', fg: '#f6eddb', in() { aitv(aitvI); } , tap() { aitv((aitvI + 1) % AITV.length); } },
     { id: 'uni', bg: '#120d0c', fg: '#f6eddb', in() { return show(uniM, () => film(uniM, { x: .46 })); } },
     { id: 'spk', bg: '#17100f', fg: '#f6eddb', in() { spkM = spkM || S.media(P + 'spekter.jpg'); budget(); return show(spkM, () => film(spkM, { y: phone() ? .5 : .56 })); }, out() { S.limit = 0; } },
     { id: 'ko', bg: '#1b0a2e', fg: '#fff6e6', in() { koM = koM || S.media(P + 'knockoff-joe.jpg', M + 'knockoff-joe.mp4'); return show(koM, () => film(koM, { y: .6 })); }, tap: punch },
-    { id: 'aitv', bg: '#0c0a0c', fg: '#f6eddb', in() { aitv(aitvI); } , tap() { aitv((aitvI + 1) % AITV.length); } },
     { id: 'apps', bg: '#f0e4cb', fg: '#2a1d1d', async in() { ringUp = false; app(appI, true); S.yaw = yawTo; const m = await atlas(); if (cur !== 5) return; await show(m, () => ring(m)); ringUp = true; }, tap() { app(appI + 1, true); } },
     { id: 'faces', bg: '#DA7C30', fg: '#2a1414', async in() { quiet(); $('faceQ').textContent = FACES[faceI].q; $('faceW').textContent = FACES[faceI].w + '. Tap for the next.'; await faces(); if (cur === 6) faceShow(faceI); }, tap() { faceShow((faceI + 1) % FACES.length); } },
-    { id: 'you', bg: '#f0e4cb', fg: '#2a1d1d', in() { quiet(); S.to(Object.assign(crowd(1), { dur: 1.8, swirl: 160 })); } }
+    { id: 'you', bg: '#f0e4cb', fg: '#2a1d1d', in() { quiet(); ending(); S.to(Object.assign(crowd(Math.floor(mine)), { dur: 2, swirl: 160 })); }, tap() { S.to(crowd(Math.floor(mine))); } },
+    { id: 'pay', bg: '#f0e4cb', fg: '#2a1d1d', in() { quiet(); base = mine >= 1000 ? Math.floor(mine) : 10000; who(whoI); } }
   ];
 
   function go(i, quick) {
@@ -356,6 +461,7 @@ input[type=range]::-moz-range-thumb { width: 34px; height: 34px; border: 0; bord
     document.querySelector('meta[name=theme-color]').content = s.bg;
     $(s.id).classList.add('on'); $('prev').disabled = i === 0; $('next').disabled = i === SCENES.length - 1;
     history.replaceState(null, '', i ? '#' + s.id : location.pathname);
+    if (!been.has(i)) { been.add(i); if (i < 7 && mine >= 1000) add(3000, true); }
     s.in();
     if (i === 3 || i === 4) { atlas(); faces(); }
   }
@@ -364,8 +470,9 @@ input[type=range]::-moz-range-thumb { width: 34px; height: 34px; border: 0; bord
 
   /* ---------- controls ---------- */
   const list = (ul, items, fn) => items.forEach((a, i) => { const li = document.createElement('li'), b = document.createElement('button'); b.type = 'button'; b.textContent = a.b; b.onclick = () => fn(i); li.appendChild(b); ul.appendChild(li); });
-  list($('aitvL'), AITV, aitv); list($('appL'), APPS, i => app(i, true));
-  $('next').onclick = down; $('prev').onclick = up; $('spend').oninput = budget;
+  list($('payL'), WHO, who); let dialT; ['rate', 'worth'].forEach(id => $(id).oninput = () => { tally(false); if (id === 'rate') { clearTimeout(dialT); dialT = setTimeout(() => cur === 8 && tally(true), 90); } });
+  list($('aitvL'), AITV, i => { aitv(i); add(500, true); }); list($('appL'), APPS, i => { app(i, true); add(500, true); });
+  $('contact').onclick = e => { e.preventDefault(); go(8); }; $('connect').onclick = () => go(8); $('next').onclick = down; $('prev').onclick = up; $('spend').oninput = budget;
 
   let wheelAt = 0, wheelSum = 0;
   addEventListener('wheel', e => {
@@ -388,7 +495,7 @@ input[type=range]::-moz-range-thumb { width: 34px; height: 34px; border: 0; bord
   });
 
   let hold = null, forceTo = 0, movedAt = 0;
-  const at = e => { S.ptr = [e.clientX - S.W / 2, e.clientY - S.H / 2]; movedAt = performance.now(); forceTo = cur === 0 || cur === 7 ? 14 : 46; };
+  const at = e => { S.ptr = [e.clientX - S.W / 2, e.clientY - S.H / 2]; movedAt = performance.now(); forceTo = cur === 8 ? 0 : cur === 0 || cur === 7 ? 14 : 46; };
   addEventListener('pointermove', e => {
     at(e);
     if (hold && hold.id === e.pointerId && cur === 5) { S.yaw = yawTo = hold.yaw - (e.clientX - hold.x) / (phone() ? 150 : 330) ; const k = Math.round(yawTo / (Math.PI * 2 / 5)); if ((k % 5 + 5) % 5 !== appI) app(k); }
@@ -399,27 +506,36 @@ input[type=range]::-moz-range-thumb { width: 34px; height: 34px; border: 0; bord
     if (e.pointerType === 'touch') forceTo = 0;
     if (e.pointerType !== 'mouse' && Math.abs(dy) > 44 && Math.abs(dy) > Math.abs(dx) * 1.2) return dy < 0 ? down() : up();
     if (cur === 5 && Math.abs(dx) > 10) return app(Math.round(yawTo / (Math.PI * 2 / 5)), true);
-    if (Math.hypot(dx, dy) < 12) { if (cur > 0) S.force = 190; if (SCENES[cur].tap) SCENES[cur].tap(); }
+    if (Math.hypot(dx, dy) < 12) { if (cur > 0 && cur < 8) { S.force = 190; add(500, true); } if (SCENES[cur].tap) SCENES[cur].tap(); }
   });
   canvas.addEventListener('pointercancel', () => { hold = null; });
+
+  let sw = null; // swipes that begin on a button or link still turn the page
+  addEventListener('touchstart', e => { const c = e.changedTouches[0]; sw = e.target.closest && e.target.closest('a, button') ? [c.clientX, c.clientY] : null; }, { passive: true });
+  addEventListener('touchend', e => { if (!sw) return; const c = e.changedTouches[0], dx = c.clientX - sw[0], dy = c.clientY - sw[1]; sw = null; if (Math.abs(dy) > 44 && Math.abs(dy) > Math.abs(dx) * 1.2) dy < 0 ? down() : up(); }, { passive: true });
 
   let rz; addEventListener('resize', () => { S.resize(); clearTimeout(rz); rz = setTimeout(() => { const s = SCENES[cur]; if (cur === 0) S.to(crowd(crowdN)); else s.in(); }, 180); });
 
   /* ---------- loop ---------- */
-  let seen = '', shownN = 1;
+  let seen = '', shownN = 1, then = 0;
+  ['pointermove', 'pointerdown', 'wheel', 'keydown', 'touchstart'].forEach(e => addEventListener(e, () => { actAt = performance.now(); }, { passive: true }));
   function loop(now) {
     if (now - movedAt > 900) forceTo = 0;
+    const dt = Math.min(.1, (now - then) / 1000 || 0); then = now;
+    if (!document.hidden && now - actAt < 15000) { stay += dt; if (mine >= 1000 && cur < 8) add(60 * dt); } // idle time doesn't count
+    if (cur === 7) { ending(); if (S.settled() && mine > S.count * 1.04 + 40) S.to(crowd(Math.floor(mine))); }
+    const tag = $('tag'), [tx, ty] = spot; tag.style.left = S.W / 2 + tx + 'px'; tag.style.top = S.H / 2 + ty + 'px'; tag.classList.toggle('on', cur === 0 || cur >= 7); connect(now);
     S.force += (forceTo - S.force) * .1;
     if (!(hold && cur === 5)) S.yaw += (yawTo - S.yaw) * (S.still ? 1 : .11);
     S.frame(now); sharpen();
-    const goal = S.count; shownN = S.still || Math.abs(goal - shownN) < 2 ? goal : shownN + (goal - shownN) * .14;
-    const label = fmt(Math.round(shownN)) + (Math.round(shownN) === 1 ? ' dot' : ' dots');
+    const goal = Math.floor(mine); shownN = S.still || Math.abs(goal - shownN) < 2 ? goal : shownN + (goal - shownN) * .14;
+    const label = fmt(Math.round(shownN));
     if (label !== seen) $('count').textContent = seen = label;
     requestAnimationFrame(loop);
   }
   const start = SCENES.findIndex(s => '#' + s.id === location.hash);
   go(start > 0 ? start : 0); requestAnimationFrame(loop);
-  window.__site = { S, go: i => go(i), get cur() { return cur; } };
+  window.__site = { S, get mine() { return Math.floor(mine); }, get stay() { return stay; }, go: i => go(i), get cur() { return cur; } };
 })();
 </script>
 </body>
