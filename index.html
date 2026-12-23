@@ -13,7 +13,7 @@
 <meta name="theme-color" content="#f0e4cb">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,300..500;1,6..72,300..500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;800&family=Newsreader:ital,opsz,wght@0,6..72,300..500;1,6..72,300..500&display=swap" rel="stylesheet">
 <style>
 :root { --bg: #f0e4cb; --fg: #2a1d1d; --pop: #DA7C30; --bar: 60px; --ease: cubic-bezier(.2,.8,.2,1); }
 * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -47,10 +47,16 @@ input[type=range]::-moz-range-track { height: 3px; background: currentColor; bor
 input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 34px; height: 34px; margin-top: -15.5px; border-radius: 50%; background: var(--pop); }
 input[type=range]::-moz-range-thumb { width: 34px; height: 34px; border: 0; border-radius: 50%; background: var(--pop); }
 
-/* 4 hooks */
-.hook { position: absolute; top: clamp(16px, 3.4vw, 52px); left: clamp(20px, 3.4vw, 52px); width: min(calc(100% - 40px), 480px); background: #fff; color: #111; border-radius: 14px; padding: 18px 22px; font-weight: 600; font-size: clamp(19px, 2.1vw, 27px); line-height: 1.25; text-wrap: balance; }
-.hook.pop { animation: pop .38s var(--ease); }
-@keyframes pop { from { transform: scale(.86) rotate(-2deg); opacity: 0; } }
+/* 4 knock off */
+.post { position: absolute; top: clamp(16px, 3.4vw, 52px); left: clamp(20px, 3.4vw, 52px); width: min(calc(100% - 40px), 440px); background: #fff; color: #111; border-radius: 14px; padding: 16px 20px 15px; }
+.post header { display: flex; align-items: center; gap: 11px; font-size: 15px; line-height: 1.25; }
+.post img { width: 40px; height: 40px; border-radius: 50%; }
+.post b { display: block; font-weight: 600; }
+.post p { margin: 11px 0 9px; font-size: clamp(16px, 1.35vw, 19px); line-height: 1.35; text-wrap: pretty; }
+.post strong { font-size: 15px; font-weight: 600; }
+.combo { position: absolute; left: 0; top: 0; font-weight: 800; font-style: italic; font-size: clamp(34px, 5vw, 72px); line-height: 1; letter-spacing: -.03em; color: #ffd23f; -webkit-text-stroke: 7px #1b0a2e; paint-order: stroke fill; white-space: nowrap; opacity: 0; }
+.combo.hit { animation: hit .9s var(--ease); }
+@keyframes hit { 0% { opacity: 1; transform: translate(-50%, -50%) scale(1.7) rotate(-9deg); } 22%, 70% { opacity: 1; transform: translate(-50%, -50%) scale(1) rotate(-5deg); } 100% { opacity: 0; transform: translate(-50%, -80%) scale(1) rotate(-5deg); } }
 
 /* 5 + 7 pick lists */
 .pick { list-style: none; display: flex; flex-wrap: wrap; gap: 4px 26px; margin-top: clamp(12px, 1.6vw, 22px); }
@@ -115,9 +121,14 @@ input[type=range]::-moz-range-thumb { width: 34px; height: 34px; border: 0; bord
   </section>
 
   <section class="scene" id="ko" aria-label="Knock Off">
-    <p class="hook" id="hook" aria-live="polite"></p>
-    <h2>One trailer, 12 openings.</h2>
-    <p class="fact">For <a href="https://www.knockoffthegame.com" target="_blank" rel="noopener">Knock Off</a>, I changed the first line and kept the fight. Tap for number <span id="hookN">2</span>.</p>
+    <figure class="post">
+      <header><img src="media/indie-game-joe.jpg" alt=""><span><b>Indie Game Joe</b>@IndieGameJoe</span></header>
+      <p>This indie team is making a fighting game where you play as 80s/90s inspired action figures</p>
+      <strong>1M views</strong>
+    </figure>
+    <span class="combo" id="combo" aria-hidden="true"></span>
+    <h2>10,000+ wishlists.</h2>
+    <p class="fact">Knock Off passed 10,000 on Steam while I ran growth, and the game isn't even out yet. <a href="https://store.steampowered.com/app/4760900/Knock_Off_The_Battle_For_Imagination/" target="_blank" rel="noopener">See it on Steam</a>, or tap the screen to throw a punch.</p>
   </section>
 
   <section class="scene" id="aitv" aria-label="AITV">
@@ -222,20 +233,6 @@ input[type=range]::-moz-range-thumb { width: 34px; height: 34px; border: 0; bord
   /* ---------- content ---------- */
   const uniM = S.media(P + 'unioverse-film.jpg', M + 'unioverse-film.mp4');
   let spkM, koM;
-  const HOOKS = [
-    "This indie team is making a fighting game where you play as 80s/90s inspired action figures",
-    "POV: your Saturday-morning cartoons became a fighting game",
-    "If you grew up in the 90s, this is the fighting game you didn't know you needed",
-    "Remember making your action figures fight? Someone made it a real game",
-    "Hot take: this indie fighting game looks better than most AAA ones",
-    "Why is nobody talking about this indie fighting game?",
-    "Someone's making a fighting game with totally-legally-distinct 80s action figures",
-    "Stop scrolling if you ever owned an action figure in the 90s",
-    "I was today years old when I found out this fighting game exists",
-    "The 90s called \u2014 they want their fighting game back (and it's real)",
-    "A tiny indie team is building the fighting game Saturday mornings deserved",
-    "You're going to wish you wishlisted this before everyone else"
-  ];
   const AITV = [
     { b: 'AITV', t: 'AITV grew to <b>20+ clients</b>, Warner Records among them, and became part of Random Games in 2022.', i: P + 'aitv-reel.jpg', v: M + 'aitv-reel.mp4' },
     { b: 'PURGE', t: 'Promoted a tour. <b>2.2x</b> back on every ad dollar.', i: P + 'purge-visuals.jpg', v: M + 'purge-visuals.mp4' },
@@ -280,7 +277,7 @@ input[type=range]::-moz-range-thumb { width: 34px; height: 34px; border: 0; bord
   })));
 
   /* ---------- scenes ---------- */
-  let cur = -1, live = null, token = 0, crowdN = 1, hookI = 0, aitvI = 0, faceI = 0, appI = 0, yawTo = 0, running = false;
+  let cur = -1, live = null, token = 0, crowdN = 1, hits = 0, hitAt = 0, aitvI = 0, faceI = 0, appI = 0, yawTo = 0, running = false;
   const SAY = { 1: 'Tap to get another.', 10: 'Ten is your friends.', 100: 'A hundred is a group chat.', 1000: 'A thousand is a room.', 10000: 'Ten thousand is a scene.', 100000: 'A hundred thousand is a movement. Once more.' };
   const say = () => { $('oneSay').textContent = SAY[crowdN]; };
   async function show(m, spec) { // swap films without a stale one landing late
@@ -306,9 +303,14 @@ input[type=range]::-moz-range-thumb { width: 34px; height: 34px; border: 0; bord
     $('spkCost').textContent = '$' + fmt(d); $('spkN').textContent = fmt(n); $('spend').setAttribute('aria-valuetext', '$' + fmt(d) + ' buys ' + fmt(n) + ' players');
     S.limit = n;
   }
-  function hook() {
-    const h = $('hook'); h.textContent = HOOKS[hookI]; $('hookN').textContent = (hookI + 1) % 12 + 1;
-    h.classList.remove('pop'); void h.offsetWidth; h.classList.add('pop');
+  function punch() { // every tap lands a hit where you touched
+    const n = performance.now(), c = $('combo'); hits = n - hitAt < 1400 ? hits + 1 : 1; hitAt = n;
+    S.stat = .55; S.force = 340;
+    c.textContent = hits === 1 ? 'POW!' : hits + ' HIT COMBO!';
+    const pad = Math.min(S.W / 2, c.offsetWidth * .6);
+    c.style.left = Math.max(pad, Math.min(S.W - pad, S.ptr[0] + S.W / 2)) + 'px';
+    c.style.top = Math.max(60, Math.min(S.H - 60, S.ptr[1] + S.H / 2 - 30)) + 'px';
+    c.classList.remove('hit'); void c.offsetWidth; c.classList.add('hit');
   }
   function press(list, i) { [...list.querySelectorAll('button')].forEach((b, k) => b.setAttribute('aria-pressed', k === i)); }
   function aitv(i) {
@@ -327,7 +329,7 @@ input[type=range]::-moz-range-thumb { width: 34px; height: 34px; border: 0; bord
     { id: 'one', bg: '#f0e4cb', fg: '#2a1d1d', in() { quiet(); crowdN = 1; say(); S.to(crowd(1)); }, tap: grow, down: rush },
     { id: 'uni', bg: '#120d0c', fg: '#f6eddb', in() { return show(uniM, () => film(uniM, { x: .46 })); } },
     { id: 'spk', bg: '#17100f', fg: '#f6eddb', in() { spkM = spkM || S.media(P + 'spekter.jpg'); budget(); return show(spkM, () => film(spkM, { y: phone() ? .5 : .56 })); }, out() { S.limit = 0; } },
-    { id: 'ko', bg: '#1b0a2e', fg: '#fff6e6', in() { koM = koM || S.media(P + 'knockoff.jpg', M + 'knockoff.mp4'); hook(); return show(koM, () => film(koM)); }, tap() { hookI = (hookI + 1) % 12; S.stat = 1; hook(); if (koM.el && koM.el.duration) koM.el.currentTime = hookI / 12 * koM.el.duration; } },
+    { id: 'ko', bg: '#1b0a2e', fg: '#fff6e6', in() { koM = koM || S.media(P + 'knockoff-joe.jpg', M + 'knockoff-joe.mp4'); return show(koM, () => film(koM, { y: .6 })); }, tap: punch },
     { id: 'aitv', bg: '#0c0a0c', fg: '#f6eddb', in() { aitv(aitvI); } , tap() { aitv((aitvI + 1) % AITV.length); } },
     { id: 'apps', bg: '#f0e4cb', fg: '#2a1d1d', async in() { app(appI, true); S.yaw = yawTo; const m = await atlas(); if (cur === 5) return show(m, () => ring(m)); }, tap() { app(appI + 1, true); } },
     { id: 'faces', bg: '#DA7C30', fg: '#2a1414', async in() { quiet(); $('faceQ').textContent = FACES[faceI].q; $('faceW').textContent = FACES[faceI].w + '. Tap for the next.'; await faces(); if (cur === 6) faceShow(faceI); }, tap() { faceShow((faceI + 1) % FACES.length); } },
