@@ -186,7 +186,7 @@ input[type=range]::-moz-range-thumb { width: 34px; height: 34px; border: 0; bord
       <label><span id="rateT"></span><input type="range" id="rate" min="1" max="25" step="1"></label>
       <label><span id="worthT"></span><input type="range" id="worth" min="0" max="100" step="1"></label>
     </div>
-    <p class="fact">Then we show the ads who paid, and they go find more people like them. I do this for tech and entertainment brands. Right now, <a href="https://www.openwater.group" target="_blank" rel="noopener">OpenWater</a>.</p>
+    <p class="fact">I do this for tech and entertainment brands. Right now, <a href="https://www.openwater.group" target="_blank" rel="noopener">OpenWater</a>.</p>
     <div class="end"><a class="cta" href="mailto:btclarkHQ@gmail.com?subject=Let's%20grow%20a%20crowd">Let's grow yours</a>
       <p class="links"><a href="work.html">All work</a><a href="https://linkedin.com/in/BryanThomasClark" target="_blank" rel="noopener">LinkedIn</a><a href="https://x.com/BRYANCLARRK" target="_blank" rel="noopener">X</a><a href="https://instagram.com/Bryan_Clark" target="_blank" rel="noopener">Instagram</a></p></div>
   </section>
@@ -239,10 +239,7 @@ input[type=range]::-moz-range-thumb { width: 34px; height: 34px; border: 0; bord
       } };
   }
   /* Connect the dots: the people who pay step forward, then lines run from you to them */
-  const WHO = [
-    { b: 'Members', one: 'member', rate: 5, worth: 30 }, { b: 'Clients', one: 'client', rate: 1, worth: 500 },
-    { b: 'Trial users', one: 'trial user', rate: 10, worth: 15 }, { b: 'Players', one: 'player', rate: 3, worth: 10 }, { b: 'Fans', one: 'fan', rate: 3, worth: 25 }
-  ];
+  const WHO = [{ b: 'Users', one: 'user', rate: 5, worth: 50 }, { b: 'Clients', one: 'client', rate: 1, worth: 5000 }];
   let whoI = 0, base = 10000, net = [], netAt = 0;
   const pays = (i, rate) => i > 0 && Math.floor(i * rate) > Math.floor((i - 1) * rate);
   function payers(n, rate) {
@@ -279,14 +276,14 @@ input[type=range]::-moz-range-thumb { width: 34px; height: 34px; border: 0; bord
     for (let i = 0; i < upto; i++) { const [a, b] = net[i], g = Math.min(1, upto - i), r = a.d ? 0 : 26 / Math.max(27, b.d); lx.moveTo(a.x + (b.x - a.x) * r, a.y + (b.y - a.y) * r); lx.lineTo(a.x + (b.x - a.x) * Math.max(r, g), a.y + (b.y - a.y) * Math.max(r, g)); }
     lx.stroke(); drawn = f === 1 ? 'all' : true;
   }
-  const worth = v => { const x = Math.pow(1000, v / 100); return x < 20 ? Math.round(x) : x < 100 ? Math.round(x / 5) * 5 : Math.round(x / 50) * 50; };
+  const worth = v => { const x = Math.pow(10000, v / 100); return x < 20 ? Math.round(x) : x < 100 ? Math.round(x / 5) * 5 : x < 1000 ? Math.round(x / 50) * 50 : Math.round(x / 500) * 500; };
   function tally(redraw) {
     const w = WHO[whoI], rate = +$('rate').value / 100, val = worth(+$('worth').value), n = Math.floor((base - 1) * rate);
-    $('rateT').textContent = 'If ' + $('rate').value + '% pay'; $('worthT').textContent = '$' + fmt(val) + ' a month each';
-    $('paySum').innerHTML = (mine >= 1000 ? 'Your crowd of ' : 'A crowd of ') + fmt(base) + ' becomes ' + fmt(n) + ' paying ' + (n === 1 ? w.one : w.b.toLowerCase()) + '. <b>That\'s $' + fmt(n * val) + ' a month.</b>';
+    $('rateT').textContent = 'If ' + $('rate').value + '% pay'; $('worthT').textContent = 'Each worth $' + fmt(val);
+    $('paySum').innerHTML = (mine >= 1000 ? 'Your crowd of ' : 'A crowd of ') + fmt(base) + ' becomes ' + fmt(n) + ' paying ' + (n === 1 ? w.one : w.b.toLowerCase()) + '. <b>That\'s $' + fmt(n * val) + ' in revenue.</b>';
     if (redraw) { drawn = drawn && true; S.to(payers(base, rate)); }
   }
-  function who(i) { whoI = i; const w = WHO[i]; press($('payL'), i); $('rate').value = w.rate; $('worth').value = Math.round(Math.log(w.worth) / Math.log(1000) * 100); tally(true); }
+  function who(i) { whoI = i; const w = WHO[i]; press($('payL'), i); $('rate').value = w.rate; $('worth').value = Math.round(Math.log(w.worth) / Math.log(10000) * 100); tally(true); }
 
   function film(m, o = {}) { // fills the screen, fades out behind the words
     const W = S.W, H = S.H, w = W, h = phone() ? H * (o.tall || .74) : H;

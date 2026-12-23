@@ -2,797 +2,341 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
-<title>Bryan Clark — Head of Growth, Brand Builder</title>
-<meta name="description" content="Bryan Clark takes consumer tech and entertainment brands from cold start to scale. Head of Growth at OpenWater. Building and backing apps and software.">
-<meta property="og:title" content="Bryan Clark — Cold start to scale">
-<meta property="og:description" content="Head of Growth for consumer tech and entertainment brands. Building and backing apps and software.">
-<meta property="og:image" content="https://bryclark.com/media/posters/unioverse.jpg">
-<meta name="theme-color" content="#f0e4cb">
+<title>Work. Bryan Clark</title>
+<meta name="description" content="Case studies from Bryan Clark: Unioverse, Spekter Games, Knock Off, AITV, OpenWater and the apps he builds.">
+<meta property="og:title" content="Bryan Clark's work">
+<meta property="og:description" content="The goal, what I did, and what happened, for every project.">
+<meta property="og:image" content="https://www.bryclark.com/media/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#120d0c">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,300..500;1,6..72,300..500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,300..500;1,6..72,300..500&display=swap" rel="stylesheet">
 <style>
-/* ============================================
-   CACTUS SWISS II — bryclark.com
-   Desert earth palette, federal-grade restraint
-   ============================================ */
-*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+:root { --bg: #120d0c; --fg: #f6eddb; --pop: #DA7C30; --pad: clamp(20px, 3.4vw, 52px); --ease: cubic-bezier(.22,.8,.2,1); }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: #f0e4cb; color: #2a1d1d; font-family: Geist, system-ui, sans-serif; -webkit-font-smoothing: antialiased; overflow-x: clip; }
+html { scroll-behavior: smooth; }
+body.locked { overflow: hidden; }
+button, a { color: inherit; font: inherit; background: none; border: 0; text-decoration: none; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--pop); outline-offset: 4px; border-radius: 4px; }
+h1, h2, h3 { font-family: Newsreader, Georgia, serif; font-weight: 400; letter-spacing: -.03em; line-height: 1; text-wrap: balance; }
+.u { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.cta { display: inline-block; background: var(--fg); color: var(--bg); border-radius: 99px; padding: 15px 28px; font-weight: 500; font-size: 17px; transition: background .2s, color .2s; }
+.cta:hover { background: var(--pop); color: #2a1414; }
 
-:root {
-  --cream: #f0e4cb;
-  --paper: #f6eddb;
-  --dark: #3B2A2A;
-  --ink: #2a1d1d;
-  --brown: #755540;
-  --burnt-orange: #DA7C30;
-  --red: #ed1c24;
+/* the ring */
+#work { position: relative; height: 100svh; min-height: 560px; background: var(--bg); color: var(--fg); overflow: hidden; display: flex; flex-direction: column; transition: background .8s, color .5s; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.top { display: flex; align-items: center; gap: 22px; padding: 22px var(--pad); font-size: 16px; font-weight: 500; position: relative; z-index: 2; }
+.top :first-child { margin-right: auto; }
+.top a { padding: 8px 0; }
+.stage { flex: 1; position: relative; perspective: 1900px; cursor: grab; min-height: 0; }
+.stage:active { cursor: grabbing; }
+.ring { position: absolute; left: 50%; top: 50%; width: 0; height: 0; transform-style: preserve-3d; will-change: transform; }
+.card { position: absolute; width: var(--w); height: var(--h); left: calc(var(--w) / -2); top: calc(var(--h) / -2); border-radius: 14px; overflow: hidden; backface-visibility: hidden; -webkit-backface-visibility: hidden; background: #000; padding: 0; }
+.card img, .card video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+.card video { opacity: 0; transition: opacity .5s; }
+.card video.live { opacity: 1; }
+.card::after { content: ''; position: absolute; inset: 0; background: var(--bg); opacity: var(--dim, 0); transition: background .8s; pointer-events: none; }
+.now { padding: 0 var(--pad) clamp(22px, 4vh, 44px); display: flex; align-items: flex-end; gap: 30px; position: relative; z-index: 2; }
+.now > div:first-child { flex: 1; min-width: 0; }
+.now h1 { font-size: clamp(44px, 7vw, 112px); }
+.now p { margin-top: 12px; font-size: clamp(16px, 1.35vw, 20px); line-height: 1.4; max-width: 34em; min-height: 2.8em; }
+.ctl { display: flex; align-items: center; gap: 8px; }
+.ctl button:not(.cta) { width: 48px; height: 48px; font-size: 21px; border-radius: 50%; }
+@media (max-width: 799px) { .now { display: block; } .ctl { margin-top: 14px; } .ctl .cta { margin-right: auto; } .now p { min-height: 4.2em; } }
 
-  --text-1: rgba(59, 42, 42, 0.96);
-  --text-2: rgba(59, 42, 42, 0.64);
-  --text-3: rgba(59, 42, 42, 0.38);
-  --rule: rgba(59, 42, 42, 0.16);
+/* the case study */
+.ghost { position: fixed; z-index: 20; overflow: hidden; background: #000; }
+.ghost img { width: 100%; height: 100%; object-fit: cover; display: block; }
+#case { position: fixed; inset: 0; z-index: 10; background: var(--bg); color: var(--fg); overflow-y: auto; overscroll-behavior: contain; visibility: hidden; opacity: 0; }
+#case.on { visibility: visible; opacity: 1; }
+.hero { height: 62svh; position: relative; overflow: hidden; background: #000; }
+.hero img, .hero video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+#close { position: fixed; z-index: 12; top: 18px; right: var(--pad); background: var(--fg); color: var(--bg); border-radius: 99px; padding: 12px 20px; font-weight: 500; font-size: 15px; opacity: 0; pointer-events: none; transition: opacity .3s; }
+#case.in ~ #close { opacity: 1; pointer-events: auto; }
+.body { padding: clamp(28px, 4.5vw, 72px) var(--pad) clamp(50px, 7vw, 110px); }
+.body > * { opacity: 0; transform: translateY(22px); transition: opacity .5s, transform .7s var(--ease); }
+#case.in .body > * { opacity: 1; transform: none; }
+#case.in .body > :nth-child(2) { transition-delay: .06s; } #case.in .body > :nth-child(3) { transition-delay: .12s; } #case.in .body > :nth-child(n+4) { transition-delay: .18s; }
+.body h2 { font-size: clamp(48px, 8vw, 128px); }
+.lede { font-size: clamp(20px, 2.1vw, 32px); line-height: 1.3; margin-top: 18px; max-width: 24em; text-wrap: pretty; }
+.nums { display: grid; grid-template-columns: repeat(4, auto); justify-content: start; gap: 26px clamp(34px, 5vw, 84px); margin-top: clamp(34px, 5vw, 72px); }
+.nums div { font-size: 15px; line-height: 1.35; }
+.nums span { display: block; max-width: 11em; }
+.nums b { display: block; font-family: Newsreader, Georgia, serif; font-weight: 400; font-size: clamp(44px, 5.6vw, 88px); letter-spacing: -.035em; line-height: 1; margin-bottom: 8px; white-space: nowrap; }
+.story { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px clamp(28px, 4vw, 64px); margin-top: clamp(38px, 5vw, 76px); }
+.story h3 { font-size: 27px; margin-bottom: 12px; }
+.story p { font-size: 17px; line-height: 1.55; text-wrap: pretty; }
+@media (max-width: 799px) { .nums b { font-size: clamp(34px, 11vw, 48px); } .nums { grid-template-columns: 1fr 1fr; gap: 26px 20px; justify-content: stretch; } .story { grid-template-columns: 1fr; } .hero { height: 46svh; } }
+.clips { display: flex; gap: 16px; overflow-x: auto; margin: clamp(38px, 5vw, 76px) calc(var(--pad) * -1) 0; padding: 0 var(--pad) 14px; scroll-snap-type: x proximity; scroll-padding-left: var(--pad); scrollbar-width: thin; scrollbar-color: currentColor transparent; }
+.clips figure { flex: none; scroll-snap-align: start; --ch: clamp(230px, 27vw, 400px); width: min(calc(var(--ch) * var(--r)), 84vw); }
+.clips video, .clips img { width: 100%; height: var(--ch); object-fit: cover; border-radius: 10px; display: block; background: #000; }
+.clips figcaption { font-size: 15px; line-height: 1.45; margin-top: 11px; }
+.clips figcaption b { display: block; font-weight: 600; }
+.go { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; margin-top: clamp(38px, 5vw, 70px); font-size: 17px; font-weight: 500; }
+.go .next { margin-left: auto; padding: 10px 0; }
 
-  --sans: 'Geist', 'Helvetica Neue', Helvetica, Arial, sans-serif;
-  --serif: 'Newsreader', 'Iowan Old Style', Georgia, serif;
-  --mono: 'Geist Mono', 'SF Mono', Consolas, monospace;
-
-  --gutter: clamp(1.25rem, 3.2vw, 3rem);
-  --section: clamp(5rem, 11vw, 10rem);
-  --ease: cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-html { overflow-x: clip; font-size: 16px; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; scroll-behavior: smooth; }
-body { font-family: var(--sans); background: var(--cream); color: var(--text-1); line-height: 1.5; overflow-x: hidden; }
-::selection { background: var(--burnt-orange); color: var(--cream); }
-img, video { display: block; max-width: 100%; }
-a { color: inherit; }
-button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
-:focus-visible { outline: 2px solid var(--burnt-orange); outline-offset: 3px; }
-
-/* Grain */
-body::after {
-  content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 9999; opacity: 0.035;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  background-size: 256px 256px;
-}
-
-.mono { font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.08em; text-transform: uppercase; }
-
-/* --- Nav --- */
-nav {
-  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-  display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
-  padding: 1rem var(--gutter);
-  padding-top: max(1rem, env(safe-area-inset-top));
-  background: rgba(240, 228, 203, 0.82);
-  backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
-  transition: transform 0.4s var(--ease), border-color 0.3s;
-  border-bottom: 1px solid transparent;
-}
-nav.scrolled { border-bottom-color: var(--rule); }
-nav.nav-hidden { transform: translateY(-100%); }
-.nav-logo { display: inline-flex; align-items: center; gap: 0.6rem; font-size: 0.86rem; font-weight: 600; letter-spacing: -0.01em; text-decoration: none; color: var(--dark); }
-.nav-mark { width: 18px; height: 14px; display: grid; gap: 3px; }
-.nav-mark i { display: block; height: 3px; background: var(--dark); }
-.nav-mark i:nth-child(2) { width: 62%; background: var(--burnt-orange); }
-.nav-links { display: flex; gap: clamp(1rem, 2.4vw, 2.2rem); list-style: none; }
-.nav-links a { font-size: 0.84rem; color: var(--text-2); text-decoration: none; transition: color 0.25s; }
-.nav-links a:hover { color: var(--dark); }
-.nav-cta { justify-self: end; font-size: 0.84rem; font-weight: 500; text-decoration: none; color: var(--dark); display: inline-flex; align-items: center; gap: 0.4rem; }
-.nav-cta span { transition: transform 0.3s var(--ease); display: inline-block; }
-.nav-cta:hover span { transform: translate(2px, -2px); }
-.menu-toggle { display: none; justify-self: end; flex-direction: column; gap: 5px; padding: 8px 0 8px 12px; }
-.menu-toggle span { display: block; width: 22px; height: 2px; background: var(--dark); transition: transform 0.3s var(--ease), opacity 0.2s; }
-nav.nav-open .menu-toggle span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
-nav.nav-open .menu-toggle span:nth-child(2) { opacity: 0; }
-nav.nav-open .menu-toggle span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
-
-/* --- Hero --- */
-.hero { padding: clamp(6.5rem, 13vh, 9rem) var(--gutter) 0; }
-.hero-status { display: inline-flex; align-items: center; gap: 0.6rem; color: var(--text-2); margin-bottom: clamp(1.5rem, 3vw, 2.5rem); }
-.pulse { width: 7px; height: 7px; border-radius: 50%; background: var(--burnt-orange); box-shadow: 0 0 0 0 rgba(218,124,48,0.6); animation: pulse 2.2s infinite; }
-@keyframes pulse { 70% { box-shadow: 0 0 0 9px rgba(218,124,48,0); } 100% { box-shadow: 0 0 0 0 rgba(218,124,48,0); } }
-
-.hero h1 {
-  font-family: var(--serif); font-weight: 300;
-  font-size: clamp(2.7rem, 7.6vw, 8rem);
-  line-height: 0.96; letter-spacing: -0.04em; color: var(--ink);
-  
-}
-.hero h1 em { font-style: italic; color: var(--burnt-orange); letter-spacing: -0.045em; }
-.hero h1 .line { display: block; overflow: hidden; padding: 0.22em 0.12em 0.18em; margin: -0.22em -0.12em -0.18em; }
-.hero h1 .line > span { display: block; transform: translateY(145%); animation: rise 1.1s var(--ease) forwards; }
-.hero h1 .line:nth-child(2) > span { animation-delay: 0.08s; }
-.hero h1 .line:nth-child(3) > span { animation-delay: 0.16s; }
-.hero h1 .line:nth-child(4) > span { animation-delay: 0.24s; }
-@keyframes rise { to { transform: none; } }
-
-.hero-meta {
-  display: grid; grid-template-columns: repeat(12, 1fr); gap: 1.5rem;
-  margin-top: clamp(2rem, 3.4vw, 3.2rem); padding-top: 1.25rem; border-top: 1px solid var(--rule);
-  opacity: 0; animation: fade 1s ease 0.6s forwards;
-}
-@keyframes fade { to { opacity: 1; } }
-.hero-meta .who { grid-column: 1 / span 4; color: var(--text-2); line-height: 1.9; }
-.hero-meta p { grid-column: 7 / span 5; font-size: clamp(1.05rem, 1.45vw, 1.3rem); line-height: 1.45; letter-spacing: -0.012em; color: var(--text-1); max-width: 36ch; }
-
-/* Reel */
-.reel {
-  display: grid; grid-template-columns: repeat(5, 1fr); gap: clamp(0.5rem, 1.1vw, 1rem);
-  margin-top: clamp(2.5rem, 4vw, 4rem); align-items: start;
-}
-.reel-item { position: relative; aspect-ratio: 3 / 4; overflow: hidden; background: var(--dark); will-change: transform; opacity: 0; animation: fade 1.2s ease forwards; }
-.reel-item:nth-child(1) { margin-top: 9%; animation-delay: 0.5s; }
-.reel-item:nth-child(2) { margin-top: 34%; animation-delay: 0.6s; }
-.reel-item:nth-child(3) { margin-top: 0; animation-delay: 0.7s; }
-.reel-item:nth-child(4) { margin-top: 22%; animation-delay: 0.8s; }
-.reel-item:nth-child(5) { margin-top: 12%; animation-delay: 0.9s; }
-.reel-item video, .reel-item img { width: 100%; height: 100%; object-fit: cover; }
-.reel-item figcaption { position: absolute; left: 0.7rem; bottom: 0.6rem; color: rgba(246,237,219,0.85); font-size: 0.58rem; text-shadow: 0 1px 8px rgba(0,0,0,0.5); }
-
-/* --- Sections --- */
-section { padding: var(--section) var(--gutter) 0; }
-.sec-head {
-  display: grid; grid-template-columns: repeat(12, 1fr); gap: 1.5rem; align-items: baseline;
-  border-top: 1px solid var(--rule); padding-top: 1.1rem; margin-bottom: clamp(3rem, 7vw, 6.5rem);
-}
-.sec-num { grid-column: 1 / span 1; font-family: var(--serif); font-size: 0.95rem; color: var(--text-2); }
-.sec-title { grid-column: 2 / span 4; font-size: 0.84rem; font-weight: 500; }
-.sec-note { grid-column: 7 / span 6; font-size: 0.84rem; color: var(--text-2); max-width: 46ch; }
-
-.reveal { opacity: 0; transform: translateY(26px); transition: opacity 0.9s var(--ease), transform 0.9s var(--ease); }
-.reveal.visible { opacity: 1; transform: none; }
-
-/* --- Approach --- */
-.approach-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 1.5rem; }
-.approach-kicker { grid-column: 1 / span 4; font-family: var(--serif); font-size: clamp(1.5rem, 2.4vw, 2.2rem); line-height: 1.1; letter-spacing: -0.025em; }
-.approach-kicker sup { font-family: var(--mono); font-size: 0.6rem; color: var(--burnt-orange); margin-left: 0.2em; }
-.approach-body { grid-column: 7 / span 6; }
-.manifesto p { font-size: clamp(1.35rem, 2.5vw, 2.3rem); line-height: 1.22; letter-spacing: -0.028em; font-weight: 400; margin-bottom: 1.1em; }
-.manifesto .w { opacity: 0.14; filter: blur(3px); transition: opacity 0.5s ease, filter 0.5s ease; }
-.manifesto .w.on { opacity: 1; filter: none; }
-
-.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; margin-top: clamp(3.5rem, 7vw, 6rem); border-top: 1px solid var(--rule); padding-top: 1.25rem; }
-.stat-number { font-family: var(--serif); font-weight: 300; font-size: clamp(2.6rem, 5.4vw, 5.2rem); line-height: 1; letter-spacing: -0.045em; color: var(--ink); font-variant-numeric: tabular-nums; }
-.stat-label { color: var(--text-2); margin-top: 0.7rem; max-width: 18ch; line-height: 1.5; }
-
-/* --- Tiles --- */
-.tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(2.5rem, 5vw, 4.5rem) clamp(0.9rem, 1.6vw, 1.5rem); }
-.tile-head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin-bottom: 0.8rem; }
-.tile-head h3 { font-size: 0.95rem; font-weight: 500; letter-spacing: -0.01em; }
-.tile-head span { color: var(--text-3); white-space: nowrap; }
-.tile-desc { margin-top: 0.9rem; font-size: 0.9rem; line-height: 1.45; color: var(--text-2); max-width: 40ch; }
-
-.stage { position: relative; display: block; width: 100%; aspect-ratio: 4 / 5; overflow: hidden; background: var(--dark); cursor: pointer; isolation: isolate; text-align: left; }
-.flag { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease), filter 0.6s ease, opacity 0.5s ease; }
-.stage.shot .flag {
-  inset: auto; left: 9%; top: 13%; width: 168%; max-width: none; height: auto;
-  border-radius: 8px; box-shadow: 0 30px 70px -18px rgba(20, 10, 10, 0.5), 0 0 0 1px rgba(255,255,255,0.08);
-  transform-origin: 0 0;
-}
-.stage.shot.square .flag { width: 112%; left: 9%; top: 12%; }
-@media (hover: hover) {
-  .stage:not(.open):hover .flag { transform: scale(1.035); }
-  .stage.shot:not(.open):hover .flag { transform: translate(-3%, -2%) scale(1.03); }
-  .stage:not(.open):hover .cue { background: var(--burnt-orange); color: var(--ink); }
-  .stage:not(.open):hover .cue i { background: var(--ink); }
-}
-.cue {
-  position: absolute; left: 0.85rem; bottom: 0.85rem; z-index: 2;
-  display: inline-flex; align-items: center; gap: 0.55rem;
-  padding: 0.5rem 0.75rem 0.5rem 0.65rem; border-radius: 999px;
-  background: rgba(42, 29, 29, 0.78); color: var(--paper);
-  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
-  transition: background 0.3s, color 0.3s, opacity 0.3s, transform 0.4s var(--ease);
-  font-size: 0.6rem;
-}
-.cue i { width: 0; height: 0; border-left: 7px solid var(--burnt-orange); border-top: 4.5px solid transparent; border-bottom: 4.5px solid transparent; background: none !important; }
-.cue.brief i { width: 7px; height: 7px; border: 0; border-radius: 50%; background: var(--burnt-orange) !important; }
-.stage.open .cue { opacity: 0; transform: translateY(8px); pointer-events: none; }
-.stage.open .flag { opacity: 0; }
-
-/* Case panel (in-tile story player) */
-.case { position: absolute; inset: 0; z-index: 3; display: grid; grid-template-rows: 58% 1fr; background: var(--ink); color: var(--paper); opacity: 0; visibility: hidden; transition: opacity 0.45s ease, visibility 0s linear 0.45s; }
-.stage.open .case { opacity: 1; visibility: visible; transition: opacity 0.45s ease; }
-.case-media { position: relative; overflow: hidden; background: #150d0d; }
-.case-media video, .case-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.case-media img.kb { animation: kb 7s ease-out forwards; }
-@keyframes kb { from { transform: scale(1.0); } to { transform: scale(1.09); } }
-.case-media::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(21,13,13,0.55), transparent 26%, transparent 70%, rgba(42,29,29,0.9)); pointer-events: none; }
-.segs { position: absolute; top: 0.7rem; left: 0.7rem; right: 2.9rem; z-index: 3; display: flex; gap: 4px; }
-.segs b { flex: 1; height: 2px; background: rgba(246,237,219,0.28); overflow: hidden; }
-.segs b u { display: block; height: 100%; width: 0; background: var(--paper); }
-.case-close { position: absolute; top: 0.2rem; right: 0.35rem; z-index: 5; width: 2.2rem; height: 2.2rem; display: grid; place-items: center; color: var(--paper); font-size: 1.1rem; opacity: 0.8; }
-.case-close:hover { opacity: 1; color: var(--burnt-orange); }
-.tap { position: absolute; top: 0; bottom: 0; z-index: 2; width: 34%; }
-.tap.prev { left: 0; cursor: w-resize; } .tap.next { right: 0; width: 66%; cursor: e-resize; }
-.case-tag { position: absolute; left: 0.85rem; bottom: 0.7rem; z-index: 3; color: var(--burnt-orange); font-size: 0.58rem; }
-.case-count { position: absolute; right: 0.85rem; bottom: 0.7rem; z-index: 3; color: rgba(246,237,219,0.6); font-size: 0.58rem; }
-
-.case-info { position: relative; padding: 0.95rem 0.95rem 0.9rem; display: flex; flex-direction: column; justify-content: space-between; gap: 0.6rem; min-height: 0; }
-.case-title { font-family: var(--serif); font-size: clamp(1.25rem, 1.9vw, 1.7rem); line-height: 1.05; letter-spacing: -0.025em; text-wrap: balance; }
-.case-sub { color: rgba(246,237,219,0.55); margin-top: 0.4rem; font-size: 0.56rem; line-height: 1.6; }
-.case-text { font-size: 0.86rem; line-height: 1.42; color: rgba(246,237,219,0.82); margin-top: 0.55rem; }
-.case-metrics { display: flex; gap: clamp(1.2rem, 2.4vw, 2.4rem); align-items: flex-end; }
-.metric-v { font-family: var(--serif); font-weight: 300; font-size: clamp(2rem, 3.5vw, 3.2rem); line-height: 0.95; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
-.metric-v.sm { font-size: clamp(1.15rem, 1.7vw, 1.45rem); letter-spacing: -0.02em; line-height: 1.1; }
-.metric-l { color: rgba(246,237,219,0.5); font-size: 0.55rem; margin-top: 0.35rem; }
-.case-link { margin-left: auto; align-self: flex-end; color: var(--paper); text-decoration: none; font-size: 0.6rem; border-bottom: 1px solid rgba(246,237,219,0.35); padding-bottom: 2px; position: relative; z-index: 4; }
-.case-link:hover { color: var(--burnt-orange); border-color: var(--burnt-orange); }
-.case-info > * { animation: none; }
-.stage.open .case-info.swap > * { animation: infoIn 0.55s var(--ease) both; }
-.stage.open .case-info.swap > *:nth-child(2) { animation-delay: 0.07s; }
-@keyframes infoIn { from { opacity: 0; transform: translateY(10px); } }
-
-/* CTA tile */
-.stage.pitch { background: var(--burnt-orange); color: var(--ink); cursor: pointer; text-decoration: none; display: flex; flex-direction: column; justify-content: space-between; padding: 1.1rem; transition: background 0.4s; }
-.stage.pitch:hover { background: var(--ink); color: var(--paper); }
-.pitch-big { font-family: var(--serif); font-weight: 300; font-size: clamp(1.9rem, 3.2vw, 3rem); line-height: 1; letter-spacing: -0.035em; }
-.pitch-arrow { font-size: 2rem; align-self: flex-end; transition: transform 0.4s var(--ease); }
-.stage.pitch:hover .pitch-arrow { transform: translate(4px, -4px); }
-
-/* --- Marquee --- */
-.marquee { overflow: hidden; margin-top: var(--section); padding: clamp(1.6rem, 3vw, 2.6rem) 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
-.marquee-inner { display: flex; gap: 2.6rem; width: max-content; white-space: nowrap; animation: marquee 34s linear infinite; }
-.marquee-inner span { font-family: var(--serif); font-weight: 300; font-size: clamp(1.5rem, 3.4vw, 2.8rem); letter-spacing: -0.03em; color: var(--text-2); }
-.marquee-inner .dot { color: var(--burnt-orange); font-family: var(--sans); }
-@keyframes marquee { to { transform: translateX(-50%); } }
-
-/* --- About --- */
-.about-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 1.5rem; }
-.about-left { grid-column: 1 / span 5; }
-.about-left h2 { font-family: var(--serif); font-weight: 300; font-size: clamp(2rem, 4.2vw, 3.8rem); line-height: 1.02; letter-spacing: -0.035em; margin-bottom: 1.6rem; max-width: 12ch; }
-.about-left p { font-size: 1.02rem; line-height: 1.6; color: var(--text-2); max-width: 44ch; margin-bottom: 1rem; }
-.about-left p strong { color: var(--text-1); font-weight: 500; }
-.about-right { grid-column: 7 / span 6; }
-.list-label { color: var(--text-3); margin-bottom: 1rem; }
-.hire-list { list-style: none; counter-reset: h; margin-bottom: 3rem; }
-.hire-list li { counter-increment: h; display: grid; grid-template-columns: 3rem 1fr auto; align-items: baseline; padding: 0.95rem 0; border-top: 1px solid var(--rule); font-size: clamp(1.05rem, 1.6vw, 1.35rem); letter-spacing: -0.015em; transition: padding-left 0.4s var(--ease), color 0.3s; }
-.hire-list li:last-child { border-bottom: 1px solid var(--rule); }
-.hire-list li::before { content: counter(h, decimal-leading-zero); font-family: var(--mono); font-size: 0.62rem; color: var(--text-3); }
-.hire-list li small { font-family: var(--mono); font-size: 0.6rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-3); }
-.hire-list li:hover { padding-left: 0.7rem; color: var(--burnt-orange); }
-.come { background: var(--paper); padding: 1.4rem 1.5rem; border-left: 2px solid var(--burnt-orange); }
-.come p { font-family: var(--serif); font-size: clamp(1.2rem, 1.9vw, 1.6rem); line-height: 1.22; letter-spacing: -0.02em; margin-top: 0.6rem; }
-
-/* --- Peers --- */
-.peers-track { display: flex; gap: 1.25rem; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-left: var(--gutter); scrollbar-width: none; margin: 0 calc(var(--gutter) * -1); padding: 0 var(--gutter) 0.5rem; cursor: grab; }
-.peers-track::-webkit-scrollbar { display: none; }
-.peers-track.drag { cursor: grabbing; scroll-snap-type: none; }
-.peer { flex: 0 0 min(30rem, 84vw); scroll-snap-align: start; border-top: 1px solid var(--dark); padding-top: 1.2rem; display: flex; flex-direction: column; gap: 1.4rem; user-select: none; }
-.peer blockquote { font-family: var(--serif); font-size: clamp(1.15rem, 1.6vw, 1.38rem); line-height: 1.3; letter-spacing: -0.018em; display: -webkit-box; -webkit-line-clamp: 7; -webkit-box-orient: vertical; overflow: hidden; }
-.peer blockquote.expanded { -webkit-line-clamp: unset; }
-.peer-more { align-self: flex-start; color: var(--burnt-orange); font-size: 0.6rem; }
-.peer-who { display: flex; align-items: center; gap: 0.8rem; margin-top: auto; }
-.peer-who img { width: 42px; height: 42px; border-radius: 50%; object-fit: cover; filter: grayscale(1) sepia(0.25); }
-.peer-who b { display: block; font-size: 0.88rem; font-weight: 600; }
-.peer-who span { color: var(--text-3); font-size: 0.58rem; }
-.peers-nav { display: flex; gap: 0.5rem; margin-top: 2rem; }
-.peers-nav button { width: 2.6rem; height: 2.6rem; border: 1px solid var(--rule); border-radius: 50%; transition: background 0.3s, color 0.3s, border-color 0.3s; }
-.peers-nav button:hover { background: var(--dark); color: var(--cream); border-color: var(--dark); }
-
-/* --- Footer --- */
-footer { margin-top: var(--section); padding: clamp(4rem, 9vw, 8rem) var(--gutter) 2rem; background: var(--ink); color: var(--paper); position: relative; overflow: hidden; }
-.foot-label { color: rgba(246,237,219,0.4); }
-.footer-cta { font-family: var(--serif); font-weight: 300; font-size: clamp(3.4rem, 15vw, 15rem); line-height: 0.86; letter-spacing: -0.055em; margin: 1.5rem 0 clamp(3rem, 7vw, 6rem); }
-.footer-cta a { text-decoration: none; display: inline-block; transition: color 0.4s; }
-.footer-cta a em { font-style: italic; color: var(--burnt-orange); }
-.footer-cta a:hover { color: var(--burnt-orange); }
-.footer-cta a .arr { display: inline-block; font-family: var(--sans); font-weight: 300; font-size: 0.5em; vertical-align: 0.5em; transition: transform 0.5s var(--ease); }
-.footer-cta a:hover .arr { transform: translate(0.12em, -0.12em); }
-.foot-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 1.5rem; border-top: 1px solid rgba(246,237,219,0.15); padding-top: 1.4rem; }
-.foot-col { grid-column: span 3; }
-.foot-col h4 { font-family: var(--mono); font-weight: 400; font-size: 0.6rem; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(246,237,219,0.4); margin-bottom: 0.8rem; }
-.foot-col a, .foot-col p { display: block; font-size: 0.9rem; color: rgba(246,237,219,0.85); text-decoration: none; line-height: 1.9; }
-.foot-col a:hover { color: var(--burnt-orange); }
-.foot-end { display: flex; justify-content: space-between; margin-top: 3.5rem; color: rgba(246,237,219,0.35); font-size: 0.58rem; }
-
-/* --- Responsive --- */
-@media (max-width: 1000px) {
-  .tiles { grid-template-columns: repeat(2, 1fr); }
-  .stats { grid-template-columns: repeat(2, 1fr); row-gap: 2.5rem; }
-}
-@media (max-width: 768px) {
-  nav { grid-template-columns: 1fr auto; }
-  .nav-cta { display: none; }
-  .menu-toggle { display: flex; }
-  .nav-links { display: none; grid-column: 1 / -1; flex-direction: column; gap: 0; padding: 1rem 0 0.5rem; }
-  nav.nav-open .nav-links { display: flex; }
-  .nav-links a { display: block; padding: 0.7rem 0; font-size: 1.5rem; font-family: var(--serif); color: var(--dark); border-top: 1px solid var(--rule); }
-  .hero h1 { font-size: clamp(2.2rem, 10.4vw, 5rem); }
-  .hero-meta .who { grid-column: 1 / -1; }
-  .hero-meta p { grid-column: 1 / -1; }
-  .reel { grid-template-columns: repeat(3, 1fr); }
-  .reel-item:nth-child(n+4) { display: none; }
-  .sec-num { grid-column: 1 / span 2; }
-  .sec-title { grid-column: 3 / -1; }
-  .sec-note { grid-column: 3 / -1; }
-  .approach-kicker, .approach-body, .about-left, .about-right { grid-column: 1 / -1; }
-  .approach-kicker { margin-bottom: 1rem; }
-  .tiles { grid-template-columns: 1fr; }
-  .tile-desc { max-width: none; }
-  .foot-col { grid-column: span 6; margin-bottom: 1.2rem; }
-  .about-left { margin-bottom: 2rem; }
-  .metric-v { font-size: 2.6rem; }
-  .case-title { font-size: 1.5rem; }
-}
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation-duration: 0.01ms !important; animation-delay: 0s !important; transition-duration: 0.01ms !important; }
-  .manifesto .w { opacity: 1; filter: none; }
-  .marquee-inner { animation: none; }
-}
+/* testimonials */
+#words { padding: clamp(64px, 9vw, 150px) var(--pad); }
+#words h2 { font-size: clamp(42px, 6.4vw, 104px); max-width: 10em; }
+.quotes { columns: 3 300px; column-gap: clamp(30px, 4.5vw, 76px); margin-top: clamp(40px, 6vw, 90px); }
+.quotes figure { break-inside: avoid; margin-bottom: clamp(44px, 5vw, 76px); }
+.quotes blockquote { font-family: Newsreader, Georgia, serif; font-size: 21px; line-height: 1.42; letter-spacing: -.005em; }
+.quotes mark { background: linear-gradient(transparent 58%, rgba(218, 124, 48, .42) 58%, rgba(218, 124, 48, .42) 94%, transparent 94%); color: inherit; }
+.quotes figcaption { display: flex; align-items: center; gap: 13px; margin-top: 20px; font-size: 15px; line-height: 1.4; }
+.quotes img { width: 52px; height: 52px; border-radius: 50%; object-fit: cover; }
+.quotes b { display: block; font-weight: 600; }
+footer { background: var(--pop); color: #2a1414; padding: clamp(50px, 7vw, 110px) var(--pad) 40px; }
+footer h2 { font-size: clamp(46px, 8vw, 132px); }
+footer .cta { background: #2a1414; color: #f6eddb; margin-top: 30px; }
+footer .cta:hover { background: #f6eddb; color: #2a1414; }
+footer div { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: clamp(44px, 6vw, 90px); font-size: 15px; line-height: 1.5; }
+footer div p { flex: 1 1 20em; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: .01s !important; transition-delay: 0s !important; } }
 </style>
 </head>
 <body>
-
-<nav>
-  <a href="./" class="nav-logo"><span class="nav-mark"><i></i><i></i><i></i></span>Bryan Clark</a>
-  <ul class="nav-links">
-    <li><a href="#now">Now</a></li>
-    <li><a href="#work">Work</a></li>
-    <li><a href="#portfolio">Portfolio</a></li>
-    <li><a href="#about">About</a></li>
-    <li><a href="#peers">Peers</a></li>
-  </ul>
-  <a href="#contact" class="nav-cta">Work with me <span>&#8599;</span></a>
-  <button class="menu-toggle" aria-label="Menu"><span></span><span></span><span></span></button>
-</nav>
-
-<!-- Hero -->
-<header class="hero" id="top">
-  <p class="hero-status mono"><span class="pulse"></span>Now &middot; Head of Growth at OpenWater</p>
-  <h1>
-    <span class="line"><span>Cold start to scale,</span></span>
-    <span class="line"><span>for brands people</span></span>
-    <span class="line"><span><em>become fans of.</em></span></span>
-  </h1>
-  <div class="hero-meta">
-    <div class="who mono">Bryan Clark<br>Chicago, IL &middot; <span id="clock">--:--</span> CT</div>
-    <p>I'm an intuitive brand builder and a head of growth for consumer tech and entertainment companies. I also build and back apps and software of my own.</p>
-  </div>
-  <div class="reel" aria-hidden="true">
-    <figure class="reel-item" data-speed="0.06"><video src="media/tor-animation.mp4" poster="media/posters/tor-animation.jpg" autoplay muted loop playsinline></video><figcaption class="mono">Unioverse</figcaption></figure>
-    <figure class="reel-item" data-speed="-0.05"><video src="media/spekter-city.mp4" poster="media/posters/spekter-city.jpg" autoplay muted loop playsinline></video><figcaption class="mono">Spekter City</figcaption></figure>
-    <figure class="reel-item" data-speed="0.1"><video src="media/reyu-portal.mp4" poster="media/posters/reyu-portal.jpg" autoplay muted loop playsinline></video><figcaption class="mono">Reyu Drop</figcaption></figure>
-    <figure class="reel-item" data-speed="-0.03"><video src="media/purge-visuals.mp4" poster="media/posters/purge-visuals.jpg" autoplay muted loop playsinline></video><figcaption class="mono">PURGE Tour</figcaption></figure>
-    <figure class="reel-item" data-speed="0.07"><video src="media/unioverse-anthology.mp4" poster="media/posters/unioverse-anthology.jpg" autoplay muted loop playsinline></video><figcaption class="mono">Anthology</figcaption></figure>
-  </div>
-</header>
-
-<!-- I. Approach -->
-<section id="approach">
-  <div class="sec-head"><span class="sec-num">I</span><span class="sec-title">Approach</span></div>
-  <div class="approach-grid">
-    <h2 class="approach-kicker reveal">Underpriced<br>attention<sup>1</sup></h2>
-    <div class="approach-body">
-      <div class="manifesto" id="manifesto">
-        <p>Great products don't win. Distribution does.</p>
-        <p>Most launches fail quietly. Good product, no audience, no engine. I start where there is nothing, find the attention everyone else is underpricing, and turn strangers into superfans.</p>
-        <p>Then I build the system that keeps it going: the brand, the community and the paid acquisition, wired together so each one pays for the next.</p>
-      </div>
-      <div class="stats">
-        <div class="reveal"><div class="stat-number" data-count="1" data-suffix="M+">1M+</div><div class="stat-label mono">Users acquired</div></div>
-        <div class="reveal"><div class="stat-number" data-count="5" data-prefix="$" data-suffix="M+">$5M+</div><div class="stat-label mono">Revenue generated</div></div>
-        <div class="reveal"><div class="stat-number" data-count="400" data-suffix="K">400K</div><div class="stat-label mono">Community built from zero</div></div>
-        <div class="reveal"><div class="stat-number" data-count="25" data-suffix="+">25+</div><div class="stat-label mono">Launches directed</div></div>
-      </div>
-    </div>
+<section id="work" aria-label="Work">
+  <div class="top"><a href="./">Bryan Clark</a><a class="u" href="#words">What people say</a><a class="u" href="#contact">Contact</a></div>
+  <div class="stage" id="stage"><div class="ring" id="ring"></div></div>
+  <div class="now">
+    <div><h1 id="name"></h1><p id="line"></p></div>
+    <div class="ctl"><button class="cta" id="open" type="button">Open</button><button id="left" type="button" aria-label="Previous project">&larr;</button><button id="right" type="button" aria-label="Next project">&rarr;</button></div>
   </div>
 </section>
 
-<!-- II. Now -->
-<section id="now">
-  <div class="sec-head"><span class="sec-num">II</span><span class="sec-title">Now &mdash; Head of Growth</span><span class="sec-note">A few companies at a time, embedded as the growth lead. Tap a tile to open it.</span></div>
-  <div class="tiles" data-group="now"></div>
-</section>
-
-<!-- III. Work -->
-<section id="work">
-  <div class="sec-head"><span class="sec-num">III</span><span class="sec-title">Selected Work</span><span class="sec-note">Tap a project to play its campaigns with the numbers each one ran at.</span></div>
-  <div class="tiles" data-group="work"></div>
-</section>
-
-<!-- IV. Portfolio -->
-<section id="portfolio">
-  <div class="sec-head"><span class="sec-num">IV</span><span class="sec-title">Portfolio &mdash; Apps &amp; Software</span><span class="sec-note">I play games, make games, and build my own tools when the software I need is overpriced or doesn't exist. These are the products I'm building and backing.</span></div>
-  <div class="tiles" data-group="portfolio"></div>
-</section>
-
-<div class="marquee" aria-hidden="true">
-  <div class="marquee-inner">
-    <span>Cold-start launches</span><span class="dot">&bull;</span><span>Paid acquisition</span><span class="dot">&bull;</span><span>Brand &amp; positioning</span><span class="dot">&bull;</span><span>Community &amp; superfans</span><span class="dot">&bull;</span><span>Creative testing</span><span class="dot">&bull;</span><span>AI-native software</span><span class="dot">&bull;</span>
-    <span>Cold-start launches</span><span class="dot">&bull;</span><span>Paid acquisition</span><span class="dot">&bull;</span><span>Brand &amp; positioning</span><span class="dot">&bull;</span><span>Community &amp; superfans</span><span class="dot">&bull;</span><span>Creative testing</span><span class="dot">&bull;</span><span>AI-native software</span><span class="dot">&bull;</span>
-  </div>
-</div>
-
-<!-- V. About -->
-<section id="about">
-  <div class="sec-head"><span class="sec-num">V</span><span class="sec-title">About</span></div>
-  <div class="about-grid">
-    <div class="about-left reveal">
-      <h2>Operator first. Builder by instinct.</h2>
-      <p>I started in B2B sales pipelines, then founded <strong>AITV</strong>, a boutique agency built on one idea: find underpriced attention for tech, gaming and music brands. Clients included Warner Records and Hard Rock Nightlife. Random Games acquired it in a strategic equity deal.</p>
-      <p>At <strong>Unioverse</strong> I built the marketing department from scratch, grew the community from zero to 400,000 across X and Discord, and directed 25+ launches across games, comics and collectibles, with partners like Polygon, Base, OpenSea, Magic Eden and Autodesk.</p>
-      <p>Today I work at the execution layer of growth: campaign setup, creative testing, performance analysis, and iteration at speed. Find what performs, scale it, cut what doesn't. I also wrote the field manual for a 4D camera rig. It is on version 6.2.</p>
-      <p>Off the clock I'm a new dad, usually on the water or a golf course in South Florida with my four brothers.</p>
-    </div>
-    <div class="about-right reveal">
-      <p class="list-label mono">Things you can hire me for</p>
-      <ul class="hire-list">
-        <li>Fractional Head of Growth <small>Embedded</small></li>
-        <li>Cold-start launch <small>0 &rarr; 1</small></li>
-        <li>Paid acquisition system <small>Meta &middot; TikTok &middot; Google</small></li>
-        <li>Brand, narrative &amp; positioning <small>Strategy</small></li>
-        <li>Community &amp; superfan programs <small>X &middot; Discord</small></li>
-        <li>Product direction for AI-native apps <small>Advisory</small></li>
-      </ul>
-      <div class="come">
-        <span class="mono" style="color:var(--text-3)">Come to me when</span>
-        <p>A game, app or entertainment brand needs a paid acquisition system built from scratch, or a stalled growth curve diagnosed and fixed.</p>
-      </div>
-    </div>
+<section id="words" aria-label="What people say">
+  <h2>What it's like to work with me.</h2>
+  <div class="quotes">
+      <figure><blockquote>“Working with Bryan at Random Games was an absolute pleasure and a privilege. <mark>His superpower is turning strangers into superfans</mark>, and the thriving Unioverse community is a testament to Bryan's smarts and skills as a master communicator. If you're looking for someone to build and lead your brand — the right way — look no further than Bryan.”</blockquote><figcaption><img src="media/testimonials/brent.jpg" alt="" width="52" height="52" loading="lazy"><span><b>Brent Friedman</b>Writer &middot; Call of Duty, Star Wars</span></figcaption></figure>
+      <figure><blockquote>“Bryan Clark has consistently demonstrated exceptional talent and dedication to brand building and community growth. Over the past two years, he has transformed our social presence, <mark>growing it from zero to over 400,000 followers across X and Discord</mark>. His tireless energy and proactive approach have elevated our project and set it apart in a competitive market. Bryan's commitment to understanding our product at an expert level has enabled him to lead a team effectively in customer acquisition and community building. His combination of product knowledge, marketing expertise, and relentless energy is remarkable, especially with his collaborative nature.”</blockquote><figcaption><img src="media/testimonials/tony.jpg" alt="" width="52" height="52" loading="lazy"><span><b>Tony Harman</b>CEO &middot; Ex-Nintendo, DMA Design</span></figcaption></figure>
+      <figure><blockquote>“Bryan is one of those rare people who operates at the intersection of product instinct and distribution expertise. When we brought him in at ChronoSpace, he immediately grasped the complexity of what we were building and translated it into positioning that resonated with both technical and non-technical audiences. He doesn't just market — he deeply understands the product, identifies the wedge, and builds the go-to-market around it. <mark>Any founder would be lucky to have Bryan in their corner early.</mark>”</blockquote><figcaption><img src="media/testimonials/paul.jpg" alt="" width="52" height="52" loading="lazy"><span><b>Paul Walborsky</b>Co-Founder AI Reverie &middot; 4x Exits</span></figcaption></figure>
+      <figure><blockquote>“Bryan leads the charge with amazing marketing ideas and a clear vision for customer acquisition and building awareness of the franchise. Whether we spend a few minutes or a few hours brainstorming creative ideas, we dive into the details to make sure every video hits the mark and gets delivered on time. His knack for turning concepts into solid, polished content launched our products into the world in a big way. Bryan is always full of energy and excitement — what stands out to me is how he attacks every problem. <mark>Bryan is always on offense.</mark>”</blockquote><figcaption><img src="media/testimonials/brian-p.jpg" alt="" width="52" height="52" loading="lazy"><span><b>Brian Patience</b>Sr. Video Editor &middot; Games &amp; Media</span></figcaption></figure>
+      <figure><blockquote>“I've had the privilege of working with Bryan Clark for the past two years, during which he has served as our Brand Director for Random Games while we built the Unioverse franchise. Bryan has consistently demonstrated exceptional talent and dedication across multiple areas, and a passion for growing his abilities in new areas with whatever we've asked of him. Bryan excels at building and executing on strategic relationships with our partners, a skill that has been instrumental in driving Unioverse growth. Above all, Bryan is a passionate evangelist for our product. <mark>His advocacy has strengthened our brand identity in ways that go beyond metrics.</mark>”</blockquote><figcaption><img src="media/testimonials/wyeth.jpg" alt="" width="52" height="52" loading="lazy"><span><b>Wyeth Ridgway</b>Founder / CTO &middot; 100+ Games Shipped</span></figcaption></figure>
+      <figure><blockquote>“<mark>Working with Bryan is both a pleasure and a source of inspiration.</mark> He is a top performer who consistently rises to the challenge of growing our community and elevating brand recognition. His ability to navigate complex messaging, maintain a consistent visual and tonal identity, and foster strategic partnerships is second nature to him. Bryan's insightful direction always elevates the quality and cohesion of our efforts. He tackles brand and community challenges with ease and precision.”</blockquote><figcaption><img src="media/testimonials/colton.jpg" alt="" width="52" height="52" loading="lazy"><span><b>Colton Hoerner</b>Sr. Product Designer &middot; SaaS</span></figcaption></figure>
   </div>
 </section>
 
-<!-- VI. Peers -->
-<section id="peers">
-  <div class="sec-head"><span class="sec-num">VI</span><span class="sec-title">Peers</span><span class="sec-note">People I've built with, in their words.</span></div>
-  <div class="peers-track" id="peersTrack">
-    <article class="peer">
-      <blockquote>"Bryan Clark has consistently demonstrated exceptional talent and dedication to brand building and community growth. Over the past two years, he has transformed our social presence, growing it from zero to over 400,000 followers across X and Discord. His tireless energy and proactive approach have elevated our project and set it apart in a competitive market. Bryan's commitment to understanding our product at an expert level has enabled him to lead a team effectively in customer acquisition and community building. His combination of product knowledge, marketing expertise, and relentless energy is remarkable, especially with his collaborative nature."</blockquote>
-      <button class="peer-more mono">Read more</button>
-      <div class="peer-who"><img src="media/testimonials/tony.jpg" alt="Tony Harman" loading="lazy"><div><b>Tony Harman</b><span class="mono">CEO &middot; Ex-Nintendo, DMA Design</span></div></div>
-    </article>
-    <article class="peer">
-      <blockquote>"Bryan is one of those rare people who operates at the intersection of product instinct and distribution expertise. When we brought him in at ChronoSpace, he immediately grasped the complexity of what we were building and translated it into positioning that resonated with both technical and non-technical audiences. He doesn't just market — he deeply understands the product, identifies the wedge, and builds the go-to-market around it. Any founder would be lucky to have Bryan in their corner early."</blockquote>
-      <button class="peer-more mono">Read more</button>
-      <div class="peer-who"><img src="media/testimonials/paul.jpg" alt="Paul Walborsky" loading="lazy"><div><b>Paul Walborsky</b><span class="mono">Co-Founder AI Reverie &middot; 4x Exits</span></div></div>
-    </article>
-    <article class="peer">
-      <blockquote>"Working with Bryan at Random Games was an absolute pleasure and a privilege. His superpower is turning strangers into superfans, and the thriving Unioverse community is a testament to Bryan's smarts and skills as a master communicator. If you're looking for someone to build and lead your brand — the right way — look no further than Bryan."</blockquote>
-      <button class="peer-more mono">Read more</button>
-      <div class="peer-who"><img src="media/testimonials/brent.jpg" alt="Brent Friedman" loading="lazy"><div><b>Brent Friedman</b><span class="mono">Writer &middot; Call of Duty, Star Wars</span></div></div>
-    </article>
-    <article class="peer">
-      <blockquote>"I've had the privilege of working with Bryan Clark for the past two years, during which he has served as our Brand Director for Random Games while we built the Unioverse franchise. Bryan has consistently demonstrated exceptional talent and dedication across multiple areas, and a passion for growing his abilities in new areas with whatever we've asked of him. Bryan excels at building and executing on strategic relationships with our partners, a skill that has been instrumental in driving Unioverse growth. Above all, Bryan is a passionate evangelist for our product. His advocacy has strengthened our brand identity in ways that go beyond metrics."</blockquote>
-      <button class="peer-more mono">Read more</button>
-      <div class="peer-who"><img src="media/testimonials/wyeth.jpg" alt="Wyeth Ridgway" loading="lazy"><div><b>Wyeth Ridgway</b><span class="mono">Founder / CTO &middot; 100+ Games Shipped</span></div></div>
-    </article>
-    <article class="peer">
-      <blockquote>"Bryan leads the charge with amazing marketing ideas and a clear vision for customer acquisition and building awareness of the franchise. Whether we spend a few minutes or a few hours brainstorming creative ideas, we dive into the details to make sure every video hits the mark and gets delivered on time. His knack for turning concepts into solid, polished content launched our products into the world in a big way. Bryan is always full of energy and excitement — what stands out to me is how he attacks every problem. Bryan is always on offense."</blockquote>
-      <button class="peer-more mono">Read more</button>
-      <div class="peer-who"><img src="media/testimonials/brian-p.jpg" alt="Brian Patience" loading="lazy"><div><b>Brian Patience</b><span class="mono">Sr. Video Editor &middot; Games &amp; Media</span></div></div>
-    </article>
-    <article class="peer">
-      <blockquote>"Working with Bryan is both a pleasure and a source of inspiration. He is a top performer who consistently rises to the challenge of growing our community and elevating brand recognition. His ability to navigate complex messaging, maintain a consistent visual and tonal identity, and foster strategic partnerships is second nature to him. Bryan's insightful direction always elevates the quality and cohesion of our efforts. He tackles brand and community challenges with ease and precision."</blockquote>
-      <button class="peer-more mono">Read more</button>
-      <div class="peer-who"><img src="media/testimonials/colton.jpg" alt="Colton Hoerner" loading="lazy"><div><b>Colton Hoerner</b><span class="mono">Sr. Product Designer &middot; SaaS</span></div></div>
-    </article>
-  </div>
-  <div class="peers-nav"><button id="peerPrev" aria-label="Previous">&larr;</button><button id="peerNext" aria-label="Next">&rarr;</button></div>
-</section>
-
-<!-- Contact -->
 <footer id="contact">
-  <p class="foot-label mono">VII &nbsp; Contact</p>
-  <h2 class="footer-cta"><a href="mailto:btclarkHQ@gmail.com">Let's <em>work.</em><span class="arr">&#8599;</span></a></h2>
-  <div class="foot-grid">
-    <div class="foot-col"><h4>Write</h4><a href="mailto:btclarkHQ@gmail.com">btclarkHQ@gmail.com</a></div>
-    <div class="foot-col"><h4>Follow</h4><a href="https://x.com/BRYANCLARRK" target="_blank" rel="noopener">X</a><a href="https://linkedin.com/in/BryanThomasClark" target="_blank" rel="noopener">LinkedIn</a><a href="https://instagram.com/Bryan_Clark" target="_blank" rel="noopener">Instagram</a></div>
-    <div class="foot-col"><h4>Now</h4><a href="https://www.openwater.group" target="_blank" rel="noopener">OpenWater</a><a href="https://spekter.games" target="_blank" rel="noopener">Spekter Games</a></div>
-    <div class="foot-col"><h4>Based</h4><p>Chicago, IL<br><span id="clock2">--:--</span> local</p></div>
-  </div>
-  <div class="foot-end mono"><span>&copy; 2026 Bryan Clark</span><span>Cold start to scale</span></div>
+  <h2>Let's grow yours.</h2>
+  <a class="cta" href="mailto:btclarkHQ@gmail.com?subject=Let's%20grow%20a%20crowd">btclarkHQ@gmail.com</a>
+  <div><p>I also wrote the field manual for a 4D camera rig. It's on version 6.2.</p><a class="u" href="https://linkedin.com/in/BryanThomasClark" target="_blank" rel="noopener">LinkedIn</a><a class="u" href="https://x.com/BRYANCLARRK" target="_blank" rel="noopener">X</a><a class="u" href="https://instagram.com/Bryan_Clark" target="_blank" rel="noopener">Instagram</a></div>
 </footer>
 
+<article id="case" role="dialog" aria-modal="true" aria-labelledby="caseName" tabindex="-1"></article>
+<button id="close" type="button">Close</button>
+
 <script>
-/* ============================================
-   Data
-   ============================================ */
-const P = 'media/posters/';
-const PROJECTS = [
-  // --- Now ---
-  { group: 'now', name: 'OpenWater', meta: 'Head of Growth · 2026', img: 'media/shots/openwater.jpg', shot: true, tint: '#2B0B3F',
-    desc: 'A curated network of 2,000+ experienced operators across 25+ local chapters.',
-    slides: [{ tag: 'Community · Membership', title: 'Momentum that turns into membership', img: 'media/shots/openwater.jpg', pos: '0% 30%',
-      text: 'Weekly campaigns, member conversations and the road to the first OpenWater Summit in 2027. I joined as a Founding Ambassador before taking on growth.',
-      metrics: [['Members', '2,000+'], ['Chapters', '25+']], link: ['openwater.group', 'https://www.openwater.group'] }] },
-  { group: 'now', name: 'Spekter Games', meta: 'Growth · 2025', img: P + 'spekter.jpg', pos: '50% 60%',
-    desc: 'Daily paid acquisition and cross-functional growth for a mobile games studio.',
-    slides: [
-      { tag: 'Gaming', title: 'Spekter Agency — Open Beta', video: 'media/spekter-openbeta.mp4', poster: P + 'spekter-openbeta.jpg', sub: 'Paid Social · ASO · Growth Tactics', metrics: [['CPI', '$0.08'], ['D7 retention', '42%']], link: ['Play', 'https://t.me/spekteragency_bot'] },
-      { tag: 'Gaming', title: 'Spekter City — Closed Beta', video: 'media/spekter-city.mp4', poster: P + 'spekter-city.jpg', pos: '50% 62%', sub: 'Paid Social · Community · ASO', metrics: [['CPI', '$0.12'], ['D7 retention', '38%']] },
-    ] },
-
-  // --- Selected work ---
-  { group: 'work', name: 'Unioverse', meta: 'Brand · 2021', img: P + 'unioverse.jpg', pos: '52% 50%',
-    desc: 'A sci-fi universe of games, comics and stories. Built the marketing department from scratch: zero to 400K fans, 25+ launches.',
-    slides: [
-      { tag: 'Gaming', title: 'Unioverse — Launch', video: 'media/unioverse-launch.mp4', poster: P + 'unioverse-launch.jpg', sub: 'Paid Social · Display', metrics: [['CPI', '$0.10'], ['Conv. rate', '4.2%']], link: ['Website', 'https://bitbotmedia.com/pages/unioverse'] },
-      { tag: 'Gaming', title: 'Krishah Drop', video: 'media/krishah-drop.mp4', poster: 'media/krisha-render.jpg', sub: 'Paid Social · Strategic Organic', metrics: [['CPA', '$2.80'], ['Conv. rate', '4.6%']] },
-      { tag: 'Gaming', title: 'Hoverdrome — Games', video: 'media/hoverdrome-tourney.mp4', poster: P + 'hoverdrome-tourney.jpg', sub: 'Esports · UGC · Community', metrics: [['Modes', '2'], ['Model', 'F2P']], link: ['Watch', 'https://www.youtube.com/watch?v=Bca61-RowT0'] },
-      { tag: 'Gaming', title: 'Reyu Drop', video: 'media/reyu-portal.mp4', poster: P + 'reyu-portal.jpg', pos: '50% 30%', sub: 'Paid Social · Strategic Organic', metrics: [['CPA', '$3.20'], ['Conv. rate', '5.2%']] },
-      { tag: 'Transmedia', title: 'Collectibles', video: 'media/unioverse-collectibles.mp4', poster: P + 'unioverse-collectibles.jpg', sub: 'Strategic Organic', metrics: [['CPM', '$0.01'], ['Conv. rate', '3.4%']] },
-      { tag: 'Gaming', title: 'Tor Drop', video: 'media/tor-animation.mp4', poster: P + 'tor-animation.jpg', pos: '50% 25%', sub: 'Paid Social · Strategic Organic', metrics: [['CPA', '$4.80'], ['Conv. rate', '4.1%']] },
-      { tag: 'Transmedia', title: 'Comics', video: 'media/comic-trailer.mp4', poster: P + 'comic-trailer.jpg', sub: 'Strategic Organic · Paid Social', metrics: [['CPM', '$4.80'], ['Conv. rate', '3.8%']], link: ['Order', 'https://hexpublishers.com/publications_unioverse-hero-collection.html'] },
-      { tag: 'Transmedia', title: 'Anthology', video: 'media/unioverse-anthology.mp4', poster: P + 'unioverse-anthology.jpg', sub: 'Strategic Organic', metrics: [['CPM', '$0.01'], ['Conv. rate', '3.4%']], link: ['Order', 'https://hexpublishers.com/publications_unioverse-anthology-tales-of-the-reconvergence.html'] },
-    ] },
-  { group: 'work', name: 'AITV', meta: 'Founder · 2019', img: P + 'hardrock-nightlife.jpg',
-    desc: 'My agency for tech, gaming and music brands. Underpriced attention, turned into superfans. Acquired by Random Games.',
-    slides: [
-      { tag: 'Creative', title: 'AITV — Agency Reel', video: 'media/aitv-reel.mp4', poster: P + 'aitv-reel.jpg', sub: 'Full-Service · All Platforms', metrics: [['Clients', '20+'], ['Outcome', 'Acquired']], link: ['Website', 'https://aitv.agency'] },
-      { tag: 'Events', title: 'PURGE — Tour', video: 'media/purge-visuals.mp4', poster: P + 'purge-visuals.jpg', sub: 'Paid Social · Strategic Organic', metrics: [['CPA', '$2.40'], ['ROAS', '2.2x']] },
-      { tag: 'Events', title: "Hard Rock Nightlife — Race Week '23", video: 'media/hardrock-nightlife.mp4', poster: P + 'hardrock-nightlife.jpg', sub: 'Paid Social · Display', metrics: [['CPM', '$5.40'], ['ROAS', '2.1x']] },
-      { tag: 'Events', title: 'DAER — Dayclub', img: 'media/hardrock-raceweek.jpg', pos: '50% 100%', sub: 'Paid Social · Display · Email', metrics: [['CPM', '$5.80'], ['ROAS', '1.8x']] },
-      { tag: 'Music', title: 'Erika Tham — Debut EP', video: 'media/erika-tham-ep.mp4', poster: P + 'erika-tham-ep.jpg', sub: 'Paid Social · Email', metrics: [['CPM', '$2.80'], ['Conv. rate', '3.6%']] },
-      { tag: 'Music', title: 'S. Deniro — Yours Truly', img: 'media/s-deniro-registered.jpg', sub: 'Strategic Organic · Paid Social', metrics: [['CPM', '$4.20'], ['Conv. rate', '5.8%']] },
-      { tag: 'Creative', title: 'MAVV — Campaign', video: 'media/mavv-visuals.mp4', poster: P + 'mavv-visuals.jpg', sub: 'Paid Social · Strategic Organic', metrics: [['CPM', '$3.40'], ['Conv. rate', '4.1%']] },
-    ] },
-  { group: 'work', name: 'Knock Off', meta: 'Growth · 2026', img: P + 'knockoff.jpg', tint: '#1b0a2e',
-    desc: 'A fighting game starring your old action figures. Past 10,000 Steam wishlists before launch.',
-    slides: [
-      { tag: 'Gaming', title: 'Knock Off — Pre-launch', video: 'media/knockoff.mp4', poster: P + 'knockoff.jpg', sub: 'Paid Social · Creators · Steam', metrics: [['Wishlists', '10,000+'], ['Launch', '2027']], link: ['Steam', 'https://store.steampowered.com/app/4760900/Knock_Off_The_Battle_For_Imagination/'] },
-      { tag: 'Gaming', title: 'The Indie Game Joe post', video: 'media/knockoff-joe.mp4', poster: P + 'knockoff-joe.jpg', sub: 'Creator post by @IndieGameJoe', metrics: [['Views', '1M']], link: ['Steam', 'https://store.steampowered.com/app/4760900/Knock_Off_The_Battle_For_Imagination/'] },
-    ] },
-
-  // --- Portfolio ---
-  { group: 'portfolio', name: 'Outpost', meta: 'Live', img: 'media/shots/outpost.jpg', shot: true, tint: '#e9e6df',
-    desc: 'One calendar for everything you post.',
-    slides: [{ tag: 'Social · SaaS', title: 'The whole week, every channel', img: 'media/shots/outpost.jpg', pos: '0% 30%',
-      text: 'One caption adjusted per platform, every account scheduled in one step, and a calendar where the gaps stand out.',
-      metrics: [['For', 'People + AI agents'], ['Status', 'Live']], link: ['outpostcal.com', 'https://outpostcal.com'] }] },
-  { group: 'portfolio', name: 'Summon', meta: 'Live', img: 'media/shots/summon.jpg', shot: true, tint: '#10130d',
-    desc: 'Describe a character. Get it back rigged, animated and game-ready.',
-    slides: [{ tag: 'Game Dev · AI', title: 'A character that moves right, from one sentence', img: 'media/shots/summon.jpg', pos: '78% 40%',
-      text: 'Text or image in, an engine-ready 3D character out, with clips, controller code and exports for Unity, Unreal and Godot.',
-      metrics: [['Per character', '~5 min'], ['Status', 'Live']], link: ['Open Summon', 'https://summon-rouge.vercel.app'] }] },
-  { group: 'portfolio', name: 'Sonar', meta: 'Live', img: 'media/shots/sonar.jpg', shot: true, tint: '#ded3b8',
-    desc: 'One board for a solo founder and their team of AI agents.',
-    slides: [{ tag: 'Productivity · SaaS', title: 'One person. A whole team of agents.', img: 'media/shots/sonar.jpg', pos: '50% 30%',
-      text: 'Hand off work in one line, watch every agent\'s progress and spend on one board, and approve what ships.',
-      metrics: [['For', 'Solo founders'], ['Status', 'Live']], link: ['Open Sonar', 'https://sonar-theta.vercel.app'] }] },
-  { group: 'portfolio', name: 'Reclaim', meta: 'Live', img: 'media/shots/reclaim.jpg', shot: true, tint: '#cfdbe6',
-    desc: 'Finds what insurers underpaid a medical practice, then runs the appeals.',
-    slides: [{ tag: 'Healthcare · Fintech', title: 'Your payers owe you money', img: 'media/shots/reclaim.jpg', pos: '100% 40%',
-      text: 'Reads every 835 against contracted rates, surfaces each underpayment, and runs the full appeals process. The practice just approves.',
-      metrics: [['For', 'Medical practices'], ['Status', 'Live']], link: ['Open Reclaim', 'https://reclaim-inky.vercel.app'] }] },
-  { group: 'portfolio', name: 'Bloom', meta: 'iOS · 2026', img: 'media/shots/bloom.jpg', shot: true, tint: '#0c1512',
-    desc: 'A voice-first answer engine. Speak questions, hear answers.',
-    slides: [{ tag: 'Consumer AI', title: 'Speak questions. Hear answers.', img: 'media/shots/bloom.jpg', pos: '0% 40%',
-      text: 'Hands were not made for tiny keyboards. One button, one answer, spoken back to you.',
-      metrics: [['Platform', 'iOS'], ['Shipped', '2026']], link: ['askbloom.app', 'https://askbloom.app'] }] },
-  { group: 'portfolio', pitch: true },
-];
-
-/* ============================================
-   Tiles + in-tile case player
-   ============================================ */
-const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const pad = n => String(n).padStart(2, '0');
-let openStage = null;
-
-function buildTiles() {
-  document.querySelectorAll('.tiles').forEach(grid => {
-    PROJECTS.filter(p => p.group === grid.dataset.group).forEach((p, i) => {
-      const el = document.createElement('article');
-      el.className = 'tile reveal';
-      el.style.transitionDelay = (i % 3) * 0.08 + 's';
-      if (p.pitch) {
-        el.innerHTML = `<div class="tile-head"><h3>Yours?</h3><span class="mono">Open slot</span></div>
-          <a class="stage pitch" href="mailto:btclarkHQ@gmail.com?subject=Something%20at%20zero">
-            <span class="mono">A few products a year</span>
-            <span class="pitch-big">Have something at zero? I put time and capital into a few products a year.</span>
-            <span class="pitch-arrow">&#8599;</span></a>
-          <p class="tile-desc">Send the product and where it is stuck.</p>`;
-        grid.appendChild(el); return;
-      }
-      const n = p.slides.length;
-      const isBrief = !p.slides.some(s => s.video) && n === 1;
-      const cue = isBrief ? 'Open brief' : `Play case &middot; ${n} campaign${n > 1 ? 's' : ''}`;
-      el.innerHTML = `<div class="tile-head"><h3>${esc(p.name)}</h3><span class="mono">${esc(p.meta)}</span></div>
-        <div class="stage${p.shot ? ' shot' : ''}${p.square ? ' square' : ''}" role="button" tabindex="0" aria-label="${isBrief ? 'Open' : 'Play'} ${esc(p.name)}" ${p.tint ? `style="background:${p.tint}"` : ''}>
-          <img class="flag" src="${p.img}" alt="${esc(p.name)}" loading="lazy" ${p.pos && !p.shot ? `style="object-position:${p.pos}"` : ''}>
-          <span class="cue mono${isBrief ? ' brief' : ''}"><i></i>${cue}</span>
-          <div class="case" aria-live="polite">
-            <div class="case-media"><div class="segs"></div><span class="case-tag mono"></span><span class="case-count mono"></span>
-              <button class="tap prev" aria-label="Previous campaign" tabindex="-1"></button><button class="tap next" aria-label="Next campaign" tabindex="-1"></button></div>
-            <div class="case-info"></div>
-            <button class="case-close" aria-label="Close">&times;</button>
-          </div>
-        </div>
-        <p class="tile-desc">${esc(p.desc)}</p>`;
-      grid.appendChild(el);
-      wireStage(el.querySelector('.stage'), p);
-    });
-  });
-}
-
-function wireStage(stage, p) {
-  const media = stage.querySelector('.case-media');
-  const info = stage.querySelector('.case-info');
-  const segs = stage.querySelector('.segs');
-  const st = { i: 0, raf: 0, timer: 0, t0: 0, node: null };
-  stage._state = st;
-  segs.innerHTML = p.slides.map(() => '<b><u></u></b>').join('');
-  if (p.slides.length < 2) { segs.style.display = 'none'; stage.querySelectorAll('.tap').forEach(t => t.style.display = 'none'); }
-
-  function stop() {
-    cancelAnimationFrame(st.raf); clearTimeout(st.timer);
-    if (st.node && st.node.tagName === 'VIDEO') { st.node.pause(); st.node.removeAttribute('src'); st.node.load(); }
-    if (st.node) st.node.remove(); st.node = null;
-  }
-  function fill(frac) {
-    segs.querySelectorAll('u').forEach((u, k) => { u.style.width = (k < st.i ? 100 : k === st.i ? Math.min(100, frac * 100) : 0) + '%'; });
-  }
-  function show(i) {
-    stop();
-    st.i = (i + p.slides.length) % p.slides.length;
-    const s = p.slides[st.i];
-    stage.querySelector('.case-tag').textContent = s.tag;
-    stage.querySelector('.case-count').textContent = p.slides.length > 1 ? `${pad(st.i + 1)} / ${pad(p.slides.length)}` : '';
-    let node;
-    if (s.video) {
-      node = document.createElement('video');
-      node.muted = true; node.playsInline = true; node.setAttribute('playsinline', ''); node.preload = 'auto';
-      if (s.poster) node.poster = s.poster;
-      node.src = s.video;
-      node.loop = p.slides.length === 1;
-      node.addEventListener('ended', () => show(st.i + 1));
-      node.play().catch(() => {});
-      const tick = () => { if (node.duration) fill(node.currentTime / node.duration); st.raf = requestAnimationFrame(tick); };
-      tick();
-    } else {
-      node = document.createElement('img');
-      node.src = s.img; node.alt = s.title;
-      if (p.slides.length > 1) {
-        node.className = 'kb'; st.t0 = performance.now();
-        const D = 6000;
-        const tick = () => { fill((performance.now() - st.t0) / D); st.raf = requestAnimationFrame(tick); };
-        tick(); st.timer = setTimeout(() => show(st.i + 1), D);
-      }
-    }
-    if (s.pos) node.style.objectPosition = s.pos;
-    media.prepend(node); st.node = node;
-
-    const metrics = (s.metrics || []).map(([l, v]) => {
-      const numeric = /^[$]?\d[\d.,]*[%xKM+]*$/.test(v);
-      return `<div><div class="metric-v${numeric ? '' : ' sm'}" ${numeric ? `data-v="${esc(v)}"` : ''}>${esc(v)}</div><div class="metric-l mono">${esc(l)}</div></div>`;
-    }).join('');
-    info.classList.remove('swap');
-    info.innerHTML = `<div><h4 class="case-title">${esc(s.title)}</h4>${s.sub ? `<p class="case-sub mono">${esc(s.sub)}</p>` : ''}${s.text ? `<p class="case-text">${esc(s.text)}</p>` : ''}</div>
-      <div class="case-metrics">${metrics}${s.link ? `<a class="case-link mono" href="${s.link[1]}" target="_blank" rel="noopener">${esc(s.link[0])} &#8599;</a>` : ''}</div>`;
-    void info.offsetWidth; info.classList.add('swap');
-    info.querySelectorAll('[data-v]').forEach(countUp);
-  }
-  function open() {
-    if (openStage && openStage !== stage) openStage._close();
-    stage.classList.add('open'); openStage = stage; show(0);
-  }
-  function close() { stage.classList.remove('open'); stop(); if (openStage === stage) openStage = null; }
-  stage._close = close;
-
-  stage.addEventListener('click', e => {
-    if (e.target.closest('.case-link')) return;
-    if (e.target.closest('.case-close')) { close(); return; }
-    if (!stage.classList.contains('open')) { open(); return; }
-    if (e.target.closest('.tap.prev')) show(st.i - 1);
-    else if (e.target.closest('.tap.next')) show(st.i + 1);
-  });
-  stage.addEventListener('keydown', e => {
-    const isOpen = stage.classList.contains('open');
-    if ((e.key === 'Enter' || e.key === ' ') && e.target === stage) { e.preventDefault(); isOpen ? show(st.i + 1) : open(); }
-    else if (isOpen && e.key === 'Escape') close();
-    else if (isOpen && e.key === 'ArrowRight') show(st.i + 1);
-    else if (isOpen && e.key === 'ArrowLeft') show(st.i - 1);
-  });
-  // Close when scrolled well out of view
-  new IntersectionObserver(es => es.forEach(en => { if (!en.isIntersecting && stage.classList.contains('open')) close(); }), { threshold: 0 }).observe(stage);
-}
-
-function countUp(el) {
-  const raw = el.dataset.v || '';
-  const m = raw.match(/^([^\d]*)([\d.,]+)(.*)$/);
-  if (!m) return;
-  const target = parseFloat(m[2].replace(/,/g, ''));
-  const dec = (m[2].split('.')[1] || '').length;
-  const comma = m[2].includes(',');
-  const t0 = performance.now(), D = 900;
-  (function step(t) {
-    const k = Math.min(1, (t - t0) / D), e = 1 - Math.pow(1 - k, 3);
-    let v = (target * e).toFixed(dec);
-    if (comma) v = Number(v).toLocaleString('en-US');
-    el.textContent = m[1] + v + m[3];
-    if (k < 1) requestAnimationFrame(step);
-  })(t0);
-}
-
-buildTiles();
-
-/* ============================================
-   Reveal, manifesto, stats
-   ============================================ */
-const revealObserver = new IntersectionObserver(entries => {
-  entries.forEach(en => {
-    if (!en.isIntersecting) return;
-    en.target.classList.add('visible');
-    const num = en.target.querySelector('.stat-number');
-    if (num) { num.dataset.v = (num.dataset.prefix || '') + num.dataset.count + (num.dataset.suffix || ''); countUp(num); }
-    revealObserver.unobserve(en.target);
-  });
-}, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
-document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
-
-// Manifesto: words sharpen as they scroll through the reading line
-const manifesto = document.getElementById('manifesto');
-manifesto.querySelectorAll('p').forEach(p => {
-  p.innerHTML = p.textContent.trim().split(/\s+/).map(w => `<span class="w">${w}</span>`).join(' ');
-});
-const words = [...manifesto.querySelectorAll('.w')];
-function paintManifesto() {
-  const line = window.innerHeight * 0.72;
-  for (const w of words) w.classList.toggle('on', w.getBoundingClientRect().top < line);
-}
-
-/* ============================================
-   Nav, parallax, clock, peers
-   ============================================ */
-const nav = document.querySelector('nav');
-const reelItems = [...document.querySelectorAll('.reel-item')];
-const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-let lastY = 0, ticking = false;
-function onScroll() {
-  const y = window.scrollY;
-  nav.classList.toggle('scrolled', y > 40);
-  if (window.innerWidth <= 768 && y > 120 && !nav.classList.contains('nav-open')) {
-    if (y > lastY + 6) nav.classList.add('nav-hidden'); else if (y < lastY - 6) nav.classList.remove('nav-hidden');
-  } else nav.classList.remove('nav-hidden');
-  lastY = y;
-  if (!reduce && y < window.innerHeight * 2) reelItems.forEach(el => { el.style.transform = `translate3d(0, ${(-y * parseFloat(el.dataset.speed)).toFixed(1)}px, 0)`; });
-  paintManifesto();
-  ticking = false;
-}
-window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
-window.addEventListener('resize', paintManifesto);
-onScroll();
-
-document.querySelector('.menu-toggle').addEventListener('click', () => nav.classList.toggle('nav-open'));
-document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
-  const t = document.querySelector(a.getAttribute('href'));
-  if (!t) return;
-  e.preventDefault(); nav.classList.remove('nav-open');
-  t.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
-}));
-
-function tickClock() {
-  const t = new Date().toLocaleTimeString('en-US', { timeZone: 'America/Chicago', hour: 'numeric', minute: '2-digit' });
-  document.getElementById('clock').textContent = t;
-  document.getElementById('clock2').textContent = t;
-}
-tickClock(); setInterval(tickClock, 20000);
-
-// Peers: drag to scroll, arrows, read more
 (function () {
-  const track = document.getElementById('peersTrack');
-  const step = () => (track.querySelector('.peer').offsetWidth + 20);
-  document.getElementById('peerPrev').addEventListener('click', () => track.scrollBy({ left: -step(), behavior: 'smooth' }));
-  document.getElementById('peerNext').addEventListener('click', () => track.scrollBy({ left: step(), behavior: 'smooth' }));
-  let down = false, sx = 0, sl = 0, moved = false;
-  track.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') return; down = true; moved = false; sx = e.clientX; sl = track.scrollLeft; });
-  window.addEventListener('pointermove', e => { if (!down) return; const dx = e.clientX - sx; if (Math.abs(dx) > 4) { moved = true; track.classList.add('drag'); } track.scrollLeft = sl - dx; });
-  window.addEventListener('pointerup', () => { down = false; track.classList.remove('drag'); });
-  track.querySelectorAll('.peer').forEach(card => {
-    const q = card.querySelector('blockquote'), b = card.querySelector('.peer-more');
-    requestAnimationFrame(() => { if (q.scrollHeight <= q.clientHeight + 2) b.style.visibility = 'hidden'; });
-    b.addEventListener('click', () => { if (moved) return; const on = q.classList.toggle('expanded'); b.textContent = on ? 'Show less' : 'Read more'; });
+  'use strict';
+  const M = 'media/', P = M + 'posters/', $ = id => document.getElementById(id);
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* clip: [title, result, file, poster, width / height] */
+  const WORK = [
+    { id: 'unioverse', name: 'Unioverse', bg: '#1d130c', fg: '#f6eddb', img: P + 'unioverse.jpg', vid: M + 'unioverse-film.mp4',
+      line: 'A sci-fi world of games and comics, from zero to 400,000 followers.',
+      nums: [['0 to 400K', 'followers across X and Discord'], ['25+', 'launches directed'], ['$0.10', 'per install at launch'], ['5.2%', 'of clicks converted on the Reyu drop']],
+      story: [['The goal', 'Make people care about a universe that didn\'t exist yet, and keep them around for whatever came out next.'],
+        ['What I did', 'Built the marketing department from scratch: paid social, organic, esports and community. Partnered with Polygon, Base, OpenSea, Magic Eden and Autodesk.'],
+        ['What happened', 'The audience went from nothing to 400,000, and every game, comic and collectible after that launched to people who were already there.']],
+      clips: [['Launch', '$0.10 an install, 4.2% converted', M + 'unioverse-launch.mp4', P + 'unioverse-launch.jpg', 2.39], ['Reyu drop', '$3.20 a customer, 5.2% converted', M + 'reyu-portal.mp4', P + 'reyu-portal.jpg', 1], ['Krishah drop', '$2.80 a customer, 4.6% converted', M + 'krishah-drop.mp4', P + 'krishah-drop.jpg', 1.78], ['Tor drop', '$4.80 a customer, 4.1% converted', M + 'tor-animation.mp4', P + 'tor-animation.jpg', 1], ['Hoverdrome', 'Free to play, two modes, tournaments', M + 'hoverdrome-tourney.mp4', P + 'hoverdrome-tourney.jpg', 1.78], ['Comics', '3.8% converted', M + 'comic-trailer.mp4', P + 'comic-trailer.jpg', 1.78], ['Anthology', '3.4% converted', M + 'unioverse-anthology.mp4', P + 'unioverse-anthology.jpg', 1.78], ['Collectibles', '3.4% converted', M + 'unioverse-collectibles.mp4', P + 'unioverse-collectibles.jpg', 1.78]],
+      links: [['See Unioverse', 'https://bitbotmedia.com/pages/unioverse'], ['Watch Hoverdrome', 'https://www.youtube.com/watch?v=Bca61-RowT0'], ['Buy the comics', 'https://hexpublishers.com/publications_unioverse-hero-collection.html']] },
+    { id: 'spekter', name: 'Spekter Games', bg: '#0f1030', fg: '#eef0ff', img: P + 'spekter.jpg', pos: '50% 56%',
+      line: 'Two mobile games, with new players for as little as 8 cents.',
+      nums: [['$0.08', 'per install, Spekter Agency beta'], ['42%', 'still playing a week later'], ['$0.12', 'per install, Spekter City beta'], ['38%', 'still playing a week later']],
+      story: [['The goal', 'Find players for two new mobile games without paying much for them, and make sure they stick.'],
+        ['What I did', 'Ran paid social, community and app store work every day. Tested new creative, put money behind what performed, and cut what didn\'t.'],
+        ['What happened', 'Installs came in at 8 cents for Spekter Agency and 12 cents for Spekter City. Around four in ten players were still there after a week.']],
+      clips: [['Spekter Agency, open beta', '$0.08 an install, 42% back after a week', M + 'spekter-openbeta.mp4', P + 'spekter-openbeta.jpg', 1.77], ['Spekter City, closed beta', '$0.12 an install, 38% back after a week', M + 'spekter-city.mp4', P + 'spekter-city.jpg', .674]],
+      links: [['Play on Telegram', 'https://t.me/spekteragency_bot'], ['Get it on the App Store', 'https://apps.apple.com/us/app/spekter-agency-survivor/id6741952304'], ['spekter.games', 'https://spekter.games']] },
+    { id: 'knock-off', name: 'Knock Off', bg: '#24103c', fg: '#fff3df', img: M + 'covers/knockoff.jpg', vid: M + 'knockoff.mp4',
+      line: 'A fighting game with 10,000+ people waiting for it.',
+      nums: [['10,000+', 'Steam wishlists'], ['1M', 'views on Indie Game Joe\'s post'], ['2027', 'launch on PlayStation, Xbox and PC']],
+      story: [['The goal', 'Get people wanting the game long before they can buy it. On Steam, that means wishlists.'],
+        ['What I did', 'Ran growth before launch: ads and short-form video, all pointing at the Steam page.'],
+        ['What happened', 'It passed 10,000 wishlists while I ran growth. Indie Game Joe posted it on his own, and a million people saw it.']],
+      clips: [['The trailer', 'Announced for 2027', M + 'knockoff.mp4', P + 'knockoff.jpg', 1.78], ['Indie Game Joe\'s post', '1M views, posted by @IndieGameJoe', M + 'knockoff-joe.mp4', P + 'knockoff-joe.jpg', 1.4]],
+      links: [['Wishlist on Steam', 'https://store.steampowered.com/app/4760900/Knock_Off_The_Battle_For_Imagination/'], ['knockoffthegame.com', 'https://www.knockoffthegame.com']] },
+    { id: 'aitv', name: 'AITV', bg: '#2b1a10', fg: '#f9ead6', img: M + 'covers/aitv.jpg', vid: M + 'aitv-reel.mp4',
+      line: 'The agency I founded for music, nightlife and tech.',
+      nums: [['20+', 'clients'], ['2.2x', 'back on ad spend, PURGE tour'], ['5.8%', 'of clicks converted, S.\u00a0Deniro'], ['Acquired', 'by Random Games']],
+      story: [['The goal', 'Find the attention other brands were ignoring, buy it cheap, and turn it into fans.'],
+        ['What I did', 'Founded the agency and ran campaigns for artists, tours and clubs, with clients including Warner Records and Hard Rock Nightlife.'],
+        ['What happened', 'It grew past 20 clients and joined Random Games in an equity deal, which is where Unioverse began for me.']],
+      clips: [['Agency reel', 'Music, tours and brands', M + 'aitv-reel.mp4', P + 'aitv-reel.jpg', 1.77], ['PURGE tour', '2.2x back on ad spend', M + 'purge-visuals.mp4', P + 'purge-visuals.jpg', 1.77], ['Hard Rock Race Week', '2.1x back on ad spend', M + 'hardrock-nightlife.mp4', P + 'hardrock-nightlife.jpg', .8], ['S. Deniro, Yours Truly', '5.8% converted', null, M + 's-deniro-registered.jpg', 1], ['DAER Dayclub', '1.8x back on ad spend', null, M + 'hardrock-raceweek.jpg', 1.39], ['MAVV', '4.1% converted', M + 'mavv-visuals.mp4', P + 'mavv-visuals.jpg', 1.77], ['Erika Tham, debut EP', '3.6% converted', M + 'erika-tham-ep.mp4', P + 'erika-tham-ep.jpg', .5625]],
+      links: [['aitv.agency', 'https://aitv.agency']] },
+    { id: 'openwater', name: 'OpenWater', bg: '#2B0B3F', fg: '#f7ecff', img: M + 'shots/openwater.jpg',
+      line: 'A network of experienced professionals. I run growth there now.',
+      nums: [['2,000+', 'members in the network'], ['25+', 'local chapters']],
+      story: [['The goal', 'Help more experienced professionals find the network, and give members more reasons to stay.'],
+        ['What I\'m doing', 'I\'m their head of growth, bringing in new members.'],
+        ['Where it\'s at', 'Just getting started. The first OpenWater Summit is in San Francisco in 2027.']],
+      links: [['openwater.group', 'https://www.openwater.group']] },
+    { id: 'outpost', name: 'Outpost', bg: '#e6e8f4', fg: '#14172b', img: M + 'shots/outpost.jpg', app: 1,
+      line: 'One calendar for everything you post.',
+      story: [['The problem', 'Posting the same thing to every channel takes all morning, and the empty days only show up after you\'ve missed them.'],
+        ['What it does', 'You write once, adjust it per channel, and see the whole week. An AI agent can run the calendar for you too.'],
+        ['Where it\'s at', 'Live, with a free trial. YouTube and Bluesky work today, and more channels are on the way.']],
+      links: [['outpostcal.com', 'https://outpostcal.com']] },
+    { id: 'summon', name: 'Summon', bg: '#12150b', fg: '#f0f6dc', img: M + 'shots/summon.jpg', app: 1,
+      line: 'Describe a character and get it back ready for your game.',
+      story: [['The problem', 'A small game team can spend weeks getting one character modelled, rigged and moving.'],
+        ['What it does', 'Turns a sentence or a picture into an animated 3D character. Try it in the browser, then export to Unreal, Unity, Godot or Three.js.'],
+        ['Where it\'s at', 'Live, from $20 a month.']],
+      links: [['Open Summon', 'https://summon-rouge.vercel.app']] },
+    { id: 'sonar', name: 'Sonar', bg: '#ece6d6', fg: '#23201a', img: M + 'shots/sonar.jpg', app: 1,
+      line: 'One person running a whole team of AI agents.',
+      story: [['The problem', 'AI agents can do real work, but keeping track of several at once is a job of its own.'],
+        ['What it does', 'You hand off work in one line, watch each agent\'s progress and spend on one board, and approve what ships.'],
+        ['Where it\'s at', 'Live, with a free plan and a demo you can try.']],
+      links: [['Open Sonar', 'https://sonar-theta.vercel.app']] },
+    { id: 'reclaim', name: 'Reclaim', bg: '#d5e5f4', fg: '#102235', img: M + 'shots/reclaim.jpg', app: 1,
+      line: 'Finds the money insurers underpaid doctors.',
+      story: [['The problem', 'Insurers often pay medical practices less than the contract says, and nobody has time to check every payment.'],
+        ['What it does', 'Checks each payment against the contracted rate, flags the short ones, and runs the appeal. The practice just approves.'],
+        ['Where it\'s at', 'Live.']],
+      links: [['Open Reclaim', 'https://reclaim-inky.vercel.app']] },
+    { id: 'bloom', name: 'Bloom', bg: '#0b1712', fg: '#e8fff1', img: M + 'shots/bloom.jpg', app: 1,
+      line: 'Ask out loud, hear the answer.',
+      story: [['The problem', 'Typing a question on a phone and digging through links is slow, and worse when your hands are full.'],
+        ['What it does', 'One button. You ask, and it speaks one answer back.'],
+        ['Where it\'s at', 'On the App Store for iPhone.']],
+      links: [['Get it on the App Store', 'https://apps.apple.com/us/app/ask-bloom/id6749011484'], ['askbloom.app', 'https://askbloom.app']] }
+  ];
+  const N = WORK.length, STEP = 360 / N, ring = $('ring'), stage = $('stage'), panel = $('case'), root = document.documentElement.style;
+
+  /* ---------- the ring ---------- */
+  const cards = WORK.map((w, i) => {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'card'; b.tabIndex = -1; b.setAttribute('aria-label', 'Open ' + w.name);
+    const im = new Image(); im.src = w.img; im.alt = ''; im.draggable = false; if (w.pos) im.style.objectPosition = w.pos; b.appendChild(im); ring.appendChild(b); return b;
   });
+  let R = 0, spin = 0, goal = 0, front = -1, opened = -1, busy = false, touchedAt = 0, seen = true;
+  function size() {
+    const box = stage.getBoundingClientRect(), W = Math.min(innerWidth * (innerWidth < 800 ? .84 : .5), box.height * .94 * 1.6);
+    R = W * 1.07 / 2 / Math.tan(Math.PI / N);
+    ring.style.setProperty('--w', W + 'px'); ring.style.setProperty('--h', W / 1.6 + 'px');
+    cards.forEach((c, i) => { c.style.transform = 'rotateY(' + i * STEP + 'deg) translateZ(' + R + 'px)'; });
+  }
+  const idx = a => ((Math.round(-a / STEP) % N) + N) % N;
+  function setFront(i) {
+    if (i === front) return; const old = cards[front]; front = i; const w = WORK[i];
+    if (old) { const v = old.querySelector('video'); if (v) { v.classList.remove('live'); v.pause(); } }
+    root.setProperty('--bg', w.bg); root.setProperty('--fg', w.fg); document.querySelector('meta[name=theme-color]').content = w.bg;
+    $('name').textContent = w.name; $('line').textContent = w.line; $('open').setAttribute('aria-label', 'Open ' + w.name);
+    clearTimeout(setFront.t); if (w.vid && !still) setFront.t = setTimeout(() => playCard(i), 450);
+  }
+  function playCard(i) {
+    if (i !== front || opened >= 0) return; const c = cards[i]; let v = c.querySelector('video');
+    if (!v) { v = document.createElement('video'); v.muted = v.loop = v.playsInline = true; v.setAttribute('playsinline', ''); v.src = WORK[i].vid; c.appendChild(v); }
+    v.play().then(() => { if (i === front) v.classList.add('live'); else v.pause(); }).catch(() => {});
+  }
+  const turn = d => { goal = Math.round(goal / STEP) * STEP - d * STEP; touchedAt = performance.now(); };
+  const face = i => { const want = -i * STEP; goal = want + Math.round((goal - want) / 360) * 360; touchedAt = performance.now(); };
+
+  let drag = null, last = 0;
+  function tick(now) {
+    const dt = Math.min(.05, (now - last) / 1000 || 0); last = now;
+    if (seen && opened < 0) {
+      if (!still && !drag && now - touchedAt > 5000) { turn(1); touchedAt = now - 1200; } // turns by itself until you touch it
+      spin += (goal - spin) * (still ? 1 : 1 - Math.exp(-dt * (drag ? 22 : 5.5)));
+      ring.style.transform = 'translateZ(' + -R + 'px) rotateY(' + spin + 'deg)';
+      setFront(idx(spin));
+      cards.forEach((c, i) => { let a = Math.abs(((i * STEP + spin) % 360 + 540) % 360 - 180); c.style.setProperty('--dim', Math.min(.86, a / 90).toFixed(3)); c.style.visibility = a < 88 ? 'visible' : 'hidden'; });
+    }
+    requestAnimationFrame(tick);
+  }
+  stage.addEventListener('pointerdown', e => { if (e.button) return; drag = { x: e.clientX, y: e.clientY, g: goal, moved: 0, id: e.pointerId, card: e.target.closest('.card') }; });
+  addEventListener('pointermove', e => {
+    if (!drag || e.pointerId !== drag.id) return; const dx = e.clientX - drag.x; drag.moved = Math.max(drag.moved, Math.abs(dx));
+    if (drag.moved > 6) { goal = drag.g + dx / (innerWidth < 800 ? innerWidth * .8 : innerWidth * .5) * STEP; drag.v = e.movementX; touchedAt = performance.now(); }
+  });
+  function drop(e) {
+    if (!drag || e.pointerId !== drag.id) return; const d = drag; drag = null; touchedAt = performance.now();
+    if (d.moved > 6) { const dx = e.clientX - d.x, by = goal - d.g; goal = Math.round((goal + (Math.abs(by) < STEP * .5 && Math.abs(dx) > 40 ? Math.sign(dx) * STEP * .5 : 0)) / STEP) * STEP; return; }
+    if (e.type === 'pointerup' && d.card) pick(cards.indexOf(d.card));
+  }
+  addEventListener('pointerup', drop); addEventListener('pointercancel', drop);
+  cards.forEach((c, i) => c.addEventListener('click', e => { if (e.detail === 0) pick(i); })); // keyboard and screen readers
+  let wheelAt = 0; stage.addEventListener('wheel', e => { if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return; e.preventDefault(); const n = performance.now(); if (n - wheelAt < 420 || Math.abs(e.deltaX) < 8) return; wheelAt = n; turn(Math.sign(e.deltaX)); }, { passive: false });
+  $('left').onclick = () => turn(-1); $('right').onclick = () => turn(1); $('open').onclick = () => pick(front);
+  function pick(i) { // side cards come to the front, then open
+    if (busy || opened >= 0) return; if (i === front && Math.abs(goal - spin) < 3) return open(i);
+    face(i); const t0 = performance.now(); (function wait() { if (front === i && Math.abs(goal - spin) < 1.2) open(i); else if (performance.now() - t0 < 2500) requestAnimationFrame(wait); })();
+  }
+
+  /* ---------- the case study ---------- */
+  const a = (l, cls) => '<a class="' + cls + '" href="' + l[1] + '" target="_blank" rel="noopener">' + l[0] + '</a>';
+  function fill(i) {
+    const w = WORK[i], n = WORK[(i + 1) % N];
+    panel.innerHTML = '<div class="hero"><img src="' + w.img + '" alt="" style="object-position:' + (w.pos || (w.app ? '50% 0' : '50% 50%')) + '">' + (w.vid && !still ? '<video src="' + w.vid + '" muted loop playsinline autoplay></video>' : '') + '</div><div class="body">' +
+      '<div><h2 id="caseName">' + w.name + '</h2><p class="lede">' + w.line + '</p></div>' +
+      (w.nums ? '<div class="nums">' + w.nums.map(x => '<div><b>' + x[0] + '</b><span>' + x[1] + '</span></div>').join('') + '</div>' : '') +
+      '<div class="story">' + w.story.map(x => '<div><h3>' + x[0] + '</h3><p>' + x[1] + '</p></div>').join('') + '</div>' +
+      (w.clips ? '<div class="clips" tabindex="0" aria-label="Campaigns">' + w.clips.map(c => '<figure style="--r:' + c[4] + '">' + (c[2] && !still ? '<video data-src="' + c[2] + '" poster="' + c[3] + '" muted loop playsinline preload="none"></video>' : '<img src="' + c[3] + '" alt="" loading="lazy">') + '<figcaption><b>' + c[0] + '</b>' + c[1] + '</figcaption></figure>').join('') + '</div>' : '') +
+      '<div class="go">' + a(w.links[0], 'cta') + w.links.slice(1).map(l => a(l, 'u')).join('') + '<button class="next u" type="button">Next: ' + n.name + '</button></div></div>';
+    panel.scrollTop = 0;
+    const io = new IntersectionObserver(es => es.forEach(e => { const v = e.target; if (e.isIntersecting) { if (!v.src) v.src = v.dataset.src; v.play().catch(() => {}); } else v.pause(); }), { root: panel, threshold: .2 });
+    panel.querySelectorAll('.clips video').forEach(v => io.observe(v));
+    panel.querySelector('.next').onclick = () => swap((i + 1) % N);
+  }
+  const box = el => { const r = el.getBoundingClientRect(); return { left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px' }; };
+  function fly(i, from, to, r0, r1) { // the card itself grows into the page, or shrinks back
+    const w = WORK[i], g = document.createElement('div'); g.className = 'ghost'; Object.assign(g.style, from);
+    g.innerHTML = '<img src="' + w.img + '" alt="">'; const im = g.firstChild; document.body.appendChild(g);
+    const pc = w.pos || '50% 50%', ph = w.pos || (w.app ? '50% 0' : '50% 50%'), o = { duration: still ? 1 : 620, easing: 'cubic-bezier(.3,.75,.15,1)', fill: 'forwards' };
+    im.animate([{ objectPosition: r0 ? pc : ph }, { objectPosition: r0 ? ph : pc }], o);
+    return g.animate([{ ...from, borderRadius: r0 + 'px' }, { ...to, borderRadius: r1 + 'px' }], o).finished.then(() => g);
+  }
+  async function open(i, quiet) {
+    if (busy || opened >= 0) return; busy = true; opened = i; spin = goal; const card = cards[i], from = box(card), v = card.querySelector('video'); if (v) { v.pause(); v.classList.remove('live'); }
+    fill(i); document.body.classList.add('locked'); $('work').inert = $('words').inert = document.querySelector('footer').inert = true;
+    const hero = panel.querySelector('.hero');
+    if (!quiet) history.pushState({ c: 1 }, '', '#' + WORK[i].id);
+    const flight = fly(i, from, box(hero), 14, 0); card.style.opacity = 0;
+    panel.animate([{ opacity: 0 }, { opacity: 1 }], { duration: still ? 1 : 380, delay: still ? 0 : 160, fill: 'backwards' }); panel.classList.add('on');
+    const g = await flight; panel.classList.add('in'); g.remove(); panel.focus({ preventScroll: true }); busy = false;
+  }
+  async function shut(viaBack) {
+    if (busy || opened < 0) return; busy = true; const i = opened, card = cards[i];
+    if (!viaBack) { if (history.state && history.state.c) { skip = true; history.back(); } else history.replaceState(null, '', location.pathname); }
+    if (!still && panel.scrollTop > innerHeight * .5) panel.scrollTop = 0;
+    const from = box(panel.querySelector('.hero')); panel.classList.remove('in'); panel.querySelectorAll('video').forEach(v => v.pause());
+    const flight = fly(i, from, box(card), 0, 14);
+    const out = panel.animate([{ opacity: 1 }, { opacity: 0 }], { duration: still ? 1 : 300, fill: 'forwards' });
+    const g = await flight; panel.classList.remove('on'); out.cancel(); card.style.opacity = ''; g.remove(); panel.innerHTML = '';
+    document.body.classList.remove('locked'); $('work').inert = $('words').inert = document.querySelector('footer').inert = false;
+    opened = -1; busy = false; touchedAt = performance.now(); $('open').focus({ preventScroll: true }); playCard(i);
+  }
+  async function swap(i) { // next project without going back to the ring
+    if (busy) return; busy = true; panel.classList.remove('in'); await panel.animate([{ opacity: 1 }, { opacity: 0 }], { duration: still ? 1 : 220, fill: 'forwards' }).finished;
+    cards[opened].style.opacity = ''; opened = i; face(i); spin = goal; ring.style.transform = 'translateZ(' + -R + 'px) rotateY(' + spin + 'deg)';
+    cards.forEach((c, k) => { const d = Math.abs(((k * STEP + spin) % 360 + 540) % 360 - 180); c.style.visibility = d < 88 ? 'visible' : 'hidden'; c.style.setProperty('--dim', Math.min(.86, d / 90)); });
+    setFront(i); cards[i].style.opacity = 0; fill(i); history.replaceState(history.state, '', '#' + WORK[i].id);
+    panel.getAnimations().forEach(x => x.cancel()); panel.animate([{ opacity: 0 }, { opacity: 1 }], { duration: still ? 1 : 300 }); panel.classList.add('in'); panel.focus({ preventScroll: true }); busy = false;
+  }
+  let skip = false;
+  $('close').onclick = () => shut();
+  addEventListener('popstate', () => { if (skip) { skip = false; return; } if (opened >= 0) shut(true); else { const i = WORK.findIndex(w => '#' + w.id === location.hash); if (i >= 0) { face(i); spin = goal; requestAnimationFrame(() => requestAnimationFrame(() => open(i, true))); } } });
+  addEventListener('keydown', e => {
+    if (e.key === 'Tab' && opened >= 0) { // keep focus inside the open case
+      const f = [...panel.querySelectorAll('a, button, [tabindex="0"]'), $('close')], at = f.indexOf(document.activeElement);
+      if (e.shiftKey && at <= 0) { e.preventDefault(); f[f.length - 1].focus(); } else if (!e.shiftKey && at === f.length - 1) { e.preventDefault(); f[0].focus(); }
+    }
+    if (e.key === 'Escape' && opened >= 0) shut();
+    else if (opened < 0 && scrollY < innerHeight * .5) { if (e.key === 'ArrowRight') turn(1); if (e.key === 'ArrowLeft') turn(-1); }
+  });
+  new IntersectionObserver(es => { seen = es[0].isIntersecting; }).observe($('work'));
+  addEventListener('resize', size);
+  size(); touchedAt = performance.now();
+  const start = WORK.findIndex(w => '#' + w.id === location.hash);
+  if (start > 0) { face(start); spin = goal; }
+  requestAnimationFrame(tick);
+  if (start >= 0) requestAnimationFrame(() => requestAnimationFrame(() => open(start, true)));
+  window.__work = { get front() { return front; }, get opened() { return opened; }, get busy() { return busy; } };
 })();
-
-// Hero reel videos: keep them playing on mobile
-document.querySelectorAll('.reel video').forEach(v => { v.muted = true; v.play().catch(() => {}); });
-document.addEventListener('touchstart', () => document.querySelectorAll('.reel video').forEach(v => v.paused && v.play().catch(() => {})), { once: true, passive: true });
 </script>
-
 </body>
 </html>
