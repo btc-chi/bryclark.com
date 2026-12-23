@@ -130,18 +130,18 @@ input[type=range]::-moz-range-thumb { width: 34px; height: 34px; border: 0; bord
   </section>
 
   <section class="scene" id="aitv" aria-label="AITV">
-    <h2 id="aitvH">I grew a crowd for music.</h2>
+    <h2 id="aitvH">For music fans.</h2>
     <p class="fact" id="aitvF" aria-live="polite"></p>
     <ul class="pick" id="aitvL"></ul>
   </section>
 
   <section class="scene" id="uni" aria-label="Unioverse">
-    <h2>I grew one for a sci-fi world.</h2>
+    <h2>For sci-fi nerds.</h2>
     <p class="fact"><a href="https://bitbotmedia.com/pages/unioverse" target="_blank" rel="noopener">Unioverse</a> is a sci-fi world of games and comics. I took it from zero to <b>400,000 followers</b>.</p>
   </section>
 
   <section class="scene" id="spk" aria-label="Spekter Agency">
-    <h2>I grew one for mobile games.</h2>
+    <h2>For mobile gamers.</h2>
     <div class="budget">
       <output id="spkCost" for="spend">$2,000</output>
       <input type="range" id="spend" min="0" max="1000" value="733" aria-label="Ad budget">
@@ -156,13 +156,13 @@ input[type=range]::-moz-range-thumb { width: 34px; height: 34px; border: 0; bord
       <strong>1M views</strong>
     </figure>
     <span class="combo" id="combo" aria-hidden="true"></span>
-    <h2>I grew one for a game that isn't out yet.</h2>
-    <p class="fact"><b>10,000+ people</b> have wishlisted Knock Off. That happened while I ran growth. <a href="https://store.steampowered.com/app/4760900/Knock_Off_The_Battle_For_Imagination/" target="_blank" rel="noopener">See it on Steam</a>, or tap to throw a punch.</p>
+    <h2>For PC gamers.</h2>
+    <p class="fact"><b>10,000+ people</b> have wishlisted Knock Off, and it isn't out yet. It hit 10,000 while I ran growth. <a href="https://store.steampowered.com/app/4760900/Knock_Off_The_Battle_For_Imagination/" target="_blank" rel="noopener">See it on Steam</a>, or tap to throw a punch.</p>
   </section>
 
   <section class="scene" id="apps" aria-label="Apps">
     <img id="screen" alt="">
-    <h2>Now I build my own.</h2>
+    <h2>For my own apps.</h2>
     <p class="fact" id="appF" aria-live="polite"></p>
     <ul class="pick" id="appL"></ul>
   </section>
@@ -173,7 +173,7 @@ input[type=range]::-moz-range-thumb { width: 34px; height: 34px; border: 0; bord
   </section>
 
   <section class="scene" id="you" aria-label="Contact">
-    <h2 id="youH">You grew this crowd.</h2>
+    <h2 id="youH">That's your crowd.</h2>
     <p class="fact" id="youF"></p>
     <div><button class="cta" id="connect" type="button">Connect the dots</button></div>
   </section>
@@ -368,7 +368,7 @@ input[type=range]::-moz-range-thumb { width: 34px; height: 34px; border: 0; bord
 
   /* ---------- scenes ---------- */
   let ringUp = false, cur = -1, live = null, token = 0, crowdN = 1, hits = 0, hitAt = 0, aitvI = 0, faceI = 0, appI = 0, yawTo = 0, running = false;
-  const SAY = { 1: "That's you. Tap to bring some friends.", 10: "That's your friends. Keep going.", 100: "That's a group chat.", 1000: "That's a crowd. Now see the ones I've grown." };
+  const SAY = { 1: "That's you. Tap to bring some friends.", 10: "That's your friends.", 100: "That's a group chat.", 1000: "That's a crowd. Tap to see the crowds I've grown." };
   /* Your crowd: attention grows it. Seconds you're actually here, taps, and each new screen. */
   let mine = 1, stay = 0, actAt = performance.now(), slideAt = 0; const been = new Set([0]);
   function add(n, loud) {
@@ -378,7 +378,7 @@ input[type=range]::-moz-range-thumb { width: 34px; height: 34px; border: 0; bord
   function ending() {
     const s = Math.max(1, Math.round(stay)), mn = Math.floor(s / 60), sc = s % 60, small = mine < 1000;
     const time = [mn && mn + (mn === 1 ? ' minute' : ' minutes'), sc && sc + (sc === 1 ? ' second' : ' seconds')].filter(Boolean).join(' and ');
-    const h = small ? "You're the first one here." : 'You grew this crowd.';
+    const h = small ? "You're the first one here." : "That's your crowd.";
     const f = small ? 'Every crowd starts this way. Tap to bring some friends.' : 'You showed up as one dot. In <b>' + time + '</b>, you built a community of <b>' + fmt(Math.floor(mine)) + '</b>. Now let\u2019s see what it\u2019s worth.';
     if ($('youH').textContent !== h) $('youH').textContent = h;
     if ($('youF').dataset.f !== f) { $('youF').innerHTML = f; $('youF').dataset.f = f; }
@@ -395,10 +395,9 @@ input[type=range]::-moz-range-thumb { width: 34px; height: 34px; border: 0; bord
     if (crowdN >= 1000) return go(1);
     crowdN *= 10; if (mine < crowdN) add(crowdN - Math.floor(mine), true); S.to(crowd(crowdN)); say();
   }
-  function rush() { // scrolling on the first screen runs the whole crowd up
-    if (running) return; running = true;
-    const tick = () => { if (cur !== 0) { running = false; return; } grow(); if (cur === 0) setTimeout(tick, S.still ? 0 : 520); else running = false; };
-    tick();
+  function shrink() { // scrolling up on the first screen takes a step back
+    if (crowdN <= 1) return;
+    crowdN /= 10; mine = crowdN; S.to(crowd(crowdN)); say();
   }
   const spend = v => Math.exp(Math.log(1) + (Math.log(32000) - Math.log(1)) * v / 1000);
   function budget(moved) {
@@ -439,7 +438,7 @@ input[type=range]::-moz-range-thumb { width: 34px; height: 34px; border: 0; bord
   function faceShow(i) { faceI = i; const f = FACES[i]; $('faceQ').textContent = f.q; $('faceW').textContent = f.w + '. Tap for the next.'; S.to(face(f)); }
 
   const SCENES = [
-    { id: 'one', bg: '#f0e4cb', fg: '#2a1d1d', in() { quiet(); mine = 1; stay = 0; shownN = 1; been.clear(); been.add(0); crowdN = 1; say(); /* back at the top you start over */ S.to(crowd(1)); }, tap: grow, down: rush },
+    { id: 'one', bg: '#f0e4cb', fg: '#2a1d1d', in() { quiet(); mine = 1; stay = 0; shownN = 1; been.clear(); been.add(0); crowdN = 1; say(); /* back at the top you start over */ S.to(crowd(1)); }, tap: grow, down: grow, up: shrink },
     { id: 'aitv', bg: '#0c0a0c', fg: '#f6eddb', in() { aitv(aitvI); } , tap() { aitv((aitvI + 1) % AITV.length); } },
     { id: 'uni', bg: '#120d0c', fg: '#f6eddb', in() { return show(uniM, () => film(uniM, { x: .46 })); } },
     { id: 'spk', bg: '#17100f', fg: '#f6eddb', in() { spkM = spkM || S.media(P + 'spekter.jpg'); budget(); return show(spkM, () => film(spkM, { y: phone() ? .5 : .56 })); }, out() { S.limit = 0; } },
@@ -463,7 +462,7 @@ input[type=range]::-moz-range-thumb { width: 34px; height: 34px; border: 0; bord
     if (i === 3 || i === 4) { atlas(); faces(); }
   }
   const down = () => SCENES[cur].down ? SCENES[cur].down() : go(cur + 1);
-  const up = () => go(cur - 1);
+  const up = () => SCENES[cur].up ? SCENES[cur].up() : go(cur - 1);
 
   /* ---------- controls ---------- */
   const list = (ul, items, fn) => items.forEach((a, i) => { const li = document.createElement('li'), b = document.createElement('button'); b.type = 'button'; b.textContent = a.b; b.onclick = () => fn(i); li.appendChild(b); ul.appendChild(li); });
