@@ -129,6 +129,7 @@ footer div p { flex: 1 1 20em; }
 <article id="case" role="dialog" aria-modal="true" aria-labelledby="caseName" tabindex="-1"></article>
 <button id="close" type="button">Close</button>
 
+<script src="films.js"></script>
 <script>
 (function () {
   'use strict';
@@ -241,7 +242,7 @@ footer div p { flex: 1 1 20em; }
     clearTimeout(setFront.t); if (w.vid && !still) setFront.t = setTimeout(() => playCard(i), 450);
   }
   function playCard(i) {
-    if (i !== front || opened >= 0) return; const c = cards[i]; let v = c.querySelector('video');
+    if (i !== front || opened >= 0 || films.off) return; const c = cards[i]; let v = c.querySelector('video');
     if (!v) { v = document.createElement('video'); v.muted = v.loop = v.playsInline = true; v.setAttribute('playsinline', ''); v.src = WORK[i].vid; c.appendChild(v); }
     v.play().then(() => { if (i === front) v.classList.add('live'); else v.pause(); }).catch(() => {});
   }
@@ -283,14 +284,14 @@ footer div p { flex: 1 1 20em; }
   const a = (l, cls) => '<a class="' + cls + '" href="' + l[1] + '" target="_blank" rel="noopener">' + l[0] + '</a>';
   function fill(i) {
     const w = WORK[i], n = WORK[(i + 1) % N];
-    panel.innerHTML = '<div class="hero"><img src="' + w.img + '" alt="" style="object-position:' + (w.pos || (w.app ? '50% 0' : '50% 50%')) + '">' + (w.vid && !still ? '<video src="' + w.vid + '" muted loop playsinline autoplay></video>' : '') + '</div><div class="body">' +
+    panel.innerHTML = '<div class="hero"><img src="' + w.img + '" alt="" style="object-position:' + (w.pos || (w.app ? '50% 0' : '50% 50%')) + '">' + (w.vid && !still && !films.off ? '<video src="' + w.vid + '" muted loop playsinline autoplay></video>' : '') + '</div><div class="body">' +
       '<div><h2 id="caseName">' + w.name + '</h2><p class="lede">' + w.line + '</p></div>' +
       (w.nums ? '<div class="nums">' + w.nums.map(x => '<div><b>' + x[0] + '</b><span>' + x[1] + '</span></div>').join('') + '</div>' : '') +
       '<div class="story">' + w.story.map(x => '<div><h3>' + x[0] + '</h3><p>' + x[1] + '</p></div>').join('') + '</div>' +
-      (w.clips ? '<div class="clips" tabindex="0" aria-label="Campaigns">' + w.clips.map(c => '<figure style="--r:' + c[4] + '">' + (c[2] && !still ? '<video data-src="' + c[2] + '" poster="' + c[3] + '" muted loop playsinline preload="none"></video>' : '<img src="' + c[3] + '" alt="" loading="lazy">') + '<figcaption><b>' + c[0] + '</b>' + c[1] + '</figcaption></figure>').join('') + '</div>' : '') +
+      (w.clips ? '<div class="clips" tabindex="0" aria-label="Campaigns">' + w.clips.map(c => '<figure style="--r:' + c[4] + '">' + (c[2] && !still && !films.off ? '<video data-src="' + c[2] + '" poster="' + c[3] + '" muted loop playsinline preload="none"></video>' : '<img src="' + c[3] + '" alt="" loading="lazy">') + '<figcaption><b>' + c[0] + '</b>' + c[1] + '</figcaption></figure>').join('') + '</div>' : '') +
       '<div class="go">' + a(w.links[0], 'cta') + w.links.slice(1).map(l => a(l, 'u')).join('') + '<button class="next u" type="button">Next: ' + n.name + '</button></div></div>';
     panel.scrollTop = 0;
-    const io = new IntersectionObserver(es => es.forEach(e => { const v = e.target; if (e.isIntersecting) { if (!v.src) v.src = v.dataset.src; v.play().catch(() => {}); } else v.pause(); }), { root: panel, threshold: .2 });
+    const io = new IntersectionObserver(es => es.forEach(e => { const v = e.target; if (e.isIntersecting && !films.off) { if (!v.src) v.src = v.dataset.src; v.play().catch(() => {}); } else v.pause(); }), { root: panel, threshold: .2 });
     panel.querySelectorAll('.clips video').forEach(v => io.observe(v));
     panel.querySelector('.next').onclick = () => swap((i + 1) % N);
   }

@@ -139,6 +139,7 @@ h1, h2 { font-family: Newsreader, Georgia, serif; font-weight: 400; font-size: c
   <span class="nav"><button id="prev" aria-label="Back">&uarr;</button><button id="next" aria-label="Next">&darr;</button></span>
 </div>
 
+<script src="films.js"></script>
 <script src="swarm.js"></script>
 <script>
 (async function () {
@@ -276,7 +277,7 @@ h1, h2 { font-family: Newsreader, Georgia, serif; font-weight: 400; font-size: c
   async function show(m, spec) { // swap films without a stale one landing late
     const t = ++token; await m.ready; if (t !== token) return;
     if (live && live !== m) live.stop();
-    live = m; S.to(spec()); if (!S.still) m.play();
+    live = m; S.to(spec()); if (!S.still && !films.off) m.play();
   }
   const quiet = () => { token++; if (live) { live.stop(); live = null; } };
 
@@ -300,10 +301,10 @@ h1, h2 { font-family: Newsreader, Georgia, serif; font-weight: 400; font-size: c
   function sharpen() {
     const N = APPS.length, step = Math.PI * 2 / N, k = Math.round(S.yaw / step), i = (k % N + N) % N, el = $('screen');
     const on = cur === 2 && ringUp && S.settled() && i === appI && Math.abs(S.yaw - k * step) < .012;
-    if (on && el.dataset.i !== String(i)) { el.poster = APPS[i].i; el.src = APPS[i].v || ''; if (!APPS[i].v) el.removeAttribute('src'); el.load(); el.setAttribute('aria-label', APPS[i].b + (APPS[i].v ? ' in use' : ' screenshot')); el.dataset.i = i; }
+    if (on && el.dataset.i !== String(i)) { el.poster = APPS[i].i; el.src = APPS[i].v || ''; if (!APPS[i].v || films.off) el.removeAttribute('src'); el.load(); el.setAttribute('aria-label', APPS[i].b + (APPS[i].v ? ' in use' : ' screenshot')); el.dataset.i = i; }
     if (on) { el.style.width = cardW() + 6 + 'px'; el.style.left = S.W / 2 + 'px'; el.style.top = S.H * (.5 - cardY()) + 'px'; }
     el.classList.toggle('sharp', on);
-    if (on && APPS[i].v && !S.still) { if (el.paused) el.play().catch(() => {}); } else if (!el.paused) el.pause();
+    if (on && APPS[i].v && !S.still && !films.off) { if (el.paused) el.play().catch(() => {}); } else if (!el.paused) el.pause();
   }
   function app(i, spin) {
     const N = APPS.length; appI = (i % N + N) % N; const a = APPS[appI]; press($('appL'), appI); dot('apps', appI);
