@@ -42,6 +42,13 @@ h1, h2 { font-family: Newsreader, Georgia, serif; font-weight: 400; font-size: c
 .pick { list-style: none; display: flex; flex-wrap: wrap; gap: 4px 26px; margin-top: clamp(12px, 1.6vw, 22px); }
 .pick button { padding: 9px 0; font-size: clamp(15px, 1.3vw, 19px); opacity: .62; border-bottom: 2px solid transparent; transition: opacity .2s; }
 .pick button:hover { opacity: 1; }
+.dots { display: flex; margin: 0 0 clamp(4px, .7vw, 10px) -8px; }
+.dots button { width: 26px; height: 26px; display: grid; place-items: center; }
+.dots button::before { content: ''; width: 9px; height: 9px; border-radius: 50%; background: currentColor; opacity: .32; transition: opacity .2s, background .2s; }
+.dots button:hover::before { opacity: .7; }
+.dots [aria-current]::before { background: var(--pop); opacity: 1; }
+:root:not(.knows) .dots [aria-current] + button::before { animation: more 1.5s ease-in-out infinite; } /* "there's more", until they've clicked once */
+@keyframes more { 50% { opacity: 1; transform: scale(1.5); } }
 .pick [aria-pressed=true] { opacity: 1; border-color: var(--pop); }
 
 /* 6 apps */
@@ -93,7 +100,7 @@ h1, h2 { font-family: Newsreader, Georgia, serif; font-weight: 400; font-size: c
 <main id="main">
   <section class="scene" id="one" aria-label="One person">
     <h1>Every brand starts with one person.</h1>
-    <p class="fact" id="oneSay" aria-live="polite">That's you. Tap to bring some friends.</p>
+    <p class="fact" id="oneSay" aria-live="polite">That's you.</p>
   </section>
 
   <section class="scene" id="ent" aria-label="For entertainment brands">
@@ -217,12 +224,12 @@ h1, h2 { font-family: Newsreader, Georgia, serif; font-weight: 400; font-size: c
   ];
   const beta = b => 'mailto:btclarkHQ@gmail.com?subject=' + encodeURIComponent(b + ' private beta');
   const APPS = [
-    { b: 'Outpost', t: 'Agentic social media scheduler for TikTok Shop creators.', u: 'https://outpostcal.com', l: 'outpostcal.com', i: M + 'shots/outpost.jpg', v: M + 'apps/outpost.mp4' },
-    { b: 'Sonar', t: 'Dump everything on your mind. It sorts it into tasks and shows what matters now.', u: 'https://sonar-theta.vercel.app', l: 'Open Sonar', i: M + 'shots/sonar.jpg', v: M + 'apps/sonar.mp4' },
+    { b: 'Outpost', t: 'AI scheduler for TikTok Shop creators.', u: 'https://outpostcal.com', l: 'outpostcal.com', i: M + 'shots/outpost.jpg', v: M + 'apps/outpost.mp4' },
+    { b: 'Sonar', t: 'Every task, who has it, and what\'s due, on one board.', u: 'https://sonar-theta.vercel.app', l: 'Open Sonar', i: M + 'shots/sonar.jpg', v: M + 'apps/sonar.mp4' },
     { b: 'Recon', t: 'Finds the posts blowing up in your niche and lines up your version.', beta: 1, i: M + 'shots/recon.jpg', v: M + 'apps/recon.mp4' },
     { b: 'Summon', t: 'Turns an image or a sentence into a 3D game character that moves.', beta: 1, i: M + 'shots/summon.jpg', v: M + 'apps/summon.mp4' },
-    { b: 'Reclaim', t: 'Finds the money insurers underpaid doctors.', beta: 1, i: M + 'shots/reclaim.jpg', v: M + 'apps/reclaim.mp4' },
-    { b: 'Bloom', t: 'Ask out loud, hear the answer.', u: 'https://askbloom.app', l: 'askbloom.app', i: M + 'shots/bloom.jpg' }
+    { b: 'Reclaim', t: 'Finds the money insurers underpaid doctors, then writes the appeal.', beta: 1, i: M + 'shots/reclaim.jpg', v: M + 'apps/reclaim.mp4' },
+    { b: 'Bloom', t: 'Ask out loud, hear the answer.', u: 'https://askbloom.app', l: 'askbloom.app', i: M + 'shots/bloom.jpg', v: M + 'apps/bloom.mp4' }
   ];
   const FACES = [
     { q: '\u201cHis superpower is turning strangers into superfans.\u201d', w: 'Brent Friedman, writer on Call of Duty and Star Wars', i: 'brent' },
@@ -256,13 +263,14 @@ h1, h2 { font-family: Newsreader, Georgia, serif; font-weight: 400; font-size: c
 
   /* ---------- scenes ---------- */
   let ringUp = false, cur = -1, live = null, token = 0, crowdN = 1, entI = 0, faceI = 0, appI = 0, yawTo = 0, running = false;
-  const SAY = { 1: "That's you. Tap to bring some friends.", 10: "That's your friends.", 100: "That's a group chat.", 1000: "That's a crowd. Tap to see the crowds I've grown." };
+  const TAP = matchMedia('(hover: none)').matches ? 'Tap' : 'Click';
+  const SAY = { 1: "That's you. " + TAP + ' to bring some friends.', 10: "That's your friends.", 100: "That's a group chat.", 1000: "That's a crowd. " + TAP + " to see the crowds I've grown." };
   /* What the last screen gives back: the seconds you were really here, and every tap and scroll */
   let stay = 0, acts = 0, actAt = performance.now();
   function ending() {
     const s = Math.max(1, Math.round(stay)), mn = Math.floor(s / 60), sc = s % 60;
     const time = [mn && mn + (mn === 1 ? ' minute' : ' minutes'), sc && sc + (sc === 1 ? ' second' : ' seconds')].filter(Boolean).join(' and ');
-    $('youF').innerHTML = (acts < 3 ? 'It starts with getting someone\u2019s attention.' : 'You just spent <b>' + time + '</b> and <b>' + acts + ' taps and scrolls</b> here. That means I have your attention.') + ' Your brand can do this too.';
+    $('youF').innerHTML = (acts < 3 ? 'It starts with getting someone\u2019s attention.' : 'You just spent <b>' + time + '</b> and <b>' + acts + ' ' + TAP.toLowerCase() + 's and scrolls</b> here. That means I have your attention.') + ' Your brand can do this too.';
   }
   const say = () => { $('oneSay').textContent = SAY[crowdN]; };
   async function show(m, spec) { // swap films without a stale one landing late
@@ -280,9 +288,11 @@ h1, h2 { font-family: Newsreader, Georgia, serif; font-weight: 400; font-size: c
     if (crowdN <= 1) return;
     crowdN /= 10; S.to(crowd(crowdN)); say();
   }
+  const knows = () => document.documentElement.classList.add('knows');
+  const dot = (id, i) => [...$(id).querySelectorAll('.dots button')].forEach((b, k) => k === i ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current'));
   function press(list, i) { [...list.querySelectorAll('button')].forEach((b, k) => b.setAttribute('aria-pressed', k === i)); }
   function ent(i) {
-    entI = i; const a = ENT[i]; press($('entL'), i); $('entF').innerHTML = a.t;
+    entI = i; const a = ENT[i]; press($('entL'), i); dot('ent', i); $('entF').innerHTML = a.t;
     a.m = a.m || S.media(a.i, a.v); show(a.m, () => film(a.m, { x: a.x, y: a.y, tall: .66 }));
   }
   const near = (i) => { const want = i * Math.PI * 2 / APPS.length, turn = Math.PI * 2; return want + Math.round((yawTo - want) / turn) * turn; };
@@ -296,17 +306,17 @@ h1, h2 { font-family: Newsreader, Georgia, serif; font-weight: 400; font-size: c
     if (on && APPS[i].v && !S.still) { if (el.paused) el.play().catch(() => {}); } else if (!el.paused) el.pause();
   }
   function app(i, spin) {
-    const N = APPS.length; appI = (i % N + N) % N; const a = APPS[appI]; press($('appL'), appI);
+    const N = APPS.length; appI = (i % N + N) % N; const a = APPS[appI]; press($('appL'), appI); dot('apps', appI);
     $('appF').innerHTML = '<b>' + a.b + '.</b> ' + a.t + '<br>' + (a.beta ? 'Private beta. <a href="' + beta(a.b) + '">Request access</a>' : '<a href="' + a.u + '" target="_blank" rel="noopener">' + a.l + '</a>');
     if (spin) yawTo = near(appI);
   }
-  function faceShow(i) { faceI = i; const f = FACES[i]; $('faceQ').textContent = f.q; $('faceW').textContent = f.w + '. Tap for the next.'; S.to(face(f)); }
+  function faceShow(i) { faceI = i; dot('faces', i); const f = FACES[i]; $('faceQ').textContent = f.q; $('faceW').textContent = f.w; S.to(face(f)); }
 
   const SCENES = [
     { id: 'one', bg: '#f0e4cb', fg: '#2a1d1d', in() { quiet(); crowdN = 1; say(); S.to(crowd(1)); }, tap: grow, down: grow, up: shrink },
-    { id: 'ent', bg: '#120d0c', fg: '#f6eddb', in() { ent(entI); }, tap() { ent((entI + 1) % ENT.length); } },
-    { id: 'apps', bg: '#f0e4cb', fg: '#2a1d1d', async in() { ringUp = false; app(appI, true); S.yaw = yawTo; const m = await atlas(); if (cur !== 2) return; await show(m, () => ring(m)); ringUp = true; }, tap() { app(appI + 1, true); } },
-    { id: 'faces', bg: '#DA7C30', fg: '#2a1414', async in() { quiet(); $('faceQ').textContent = FACES[faceI].q; $('faceW').textContent = FACES[faceI].w + '. Tap for the next.'; await faces(); if (cur === 3) faceShow(faceI); }, tap() { faceShow((faceI + 1) % FACES.length); } },
+    { id: 'ent', bg: '#120d0c', fg: '#f6eddb', in() { ent(entI); }, tap() { knows(); ent((entI + 1) % ENT.length); } },
+    { id: 'apps', bg: '#f0e4cb', fg: '#2a1d1d', async in() { ringUp = false; app(appI, true); S.yaw = yawTo; const m = await atlas(); if (cur !== 2) return; await show(m, () => ring(m)); ringUp = true; }, tap() { knows(); app(appI + 1, true); } },
+    { id: 'faces', bg: '#DA7C30', fg: '#2a1414', async in() { quiet(); $('faceQ').textContent = FACES[faceI].q; $('faceW').textContent = FACES[faceI].w; await faces(); if (cur === 3) faceShow(faceI); }, tap() { knows(); faceShow((faceI + 1) % FACES.length); } },
     { id: 'you', bg: '#f0e4cb', fg: '#2a1d1d', in() { quiet(); ending(); S.to(Object.assign(crowd(20000), { dur: 2, swirl: 160 })); } }
   ];
 
@@ -316,7 +326,7 @@ h1, h2 { font-family: Newsreader, Georgia, serif; font-weight: 400; font-size: c
     cur = i; const s = SCENES[i], r = document.documentElement.style;
     r.setProperty('--bg', s.bg); r.setProperty('--fg', s.fg); r.setProperty('--pop', s.id === 'faces' ? '#2a1414' : '#DA7C30');
     document.querySelector('meta[name=theme-color]').content = s.bg;
-    $(s.id).classList.add('on'); $('prev').disabled = i === 0; $('next').disabled = i === SCENES.length - 1;
+    $(s.id).classList.add('on'); canvas.style.cursor = s.tap ? 'pointer' : ''; $('prev').disabled = i === 0; $('next').disabled = i === SCENES.length - 1;
     history.replaceState(null, '', i ? '#' + s.id : location.pathname);
     s.in();
     if (i === 1) { atlas(); faces(); }
@@ -325,8 +335,14 @@ h1, h2 { font-family: Newsreader, Georgia, serif; font-weight: 400; font-size: c
   const up = () => SCENES[cur].up ? SCENES[cur].up() : go(cur - 1);
 
   /* ---------- controls ---------- */
-  const list = (ul, items, fn) => items.forEach((a, i) => { const li = document.createElement('li'), b = document.createElement('button'); b.type = 'button'; b.textContent = a.b; b.onclick = () => fn(i); li.appendChild(b); ul.appendChild(li); });
+  function dots(id, items, fn) { // how many there are, and which one you're on
+    const d = document.createElement('div'); d.className = 'dots';
+    items.forEach((a, i) => { const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', a.b || a.w); b.onclick = () => { knows(); fn(i); }; d.appendChild(b); });
+    $(id).insertBefore(d, $(id).querySelector('h2, blockquote')); dot(id, 0);
+  }
+  const list = (ul, items, fn) => items.forEach((a, i) => { const li = document.createElement('li'), b = document.createElement('button'); b.type = 'button'; b.textContent = a.b; b.onclick = () => { knows(); fn(i); }; li.appendChild(b); ul.appendChild(li); });
   list($('entL'), ENT, ent); list($('appL'), APPS, i => app(i, true));
+  dots('ent', ENT, ent); dots('apps', APPS, i => app(i, true)); dots('faces', FACES, faceShow);
   $('contact').onclick = e => { e.preventDefault(); go(LAST); }; $('next').onclick = down; $('prev').onclick = up;
 
   let wheelAt = 0, wheelSum = 0;
