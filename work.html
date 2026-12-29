@@ -242,7 +242,7 @@ footer div p { flex: 1 1 20em; }
     clearTimeout(setFront.t); if (w.vid && !still) setFront.t = setTimeout(() => playCard(i), 450);
   }
   function playCard(i) {
-    if (i !== front || opened >= 0 || films.off) return; const c = cards[i]; let v = c.querySelector('video');
+    if (i !== front || opened >= 0 || films.off || still || !WORK[i].vid) return; const c = cards[i]; let v = c.querySelector('video');
     if (!v) { v = document.createElement('video'); v.muted = v.loop = v.playsInline = true; v.setAttribute('playsinline', ''); v.src = WORK[i].vid; c.appendChild(v); }
     v.play().then(() => { if (i === front) v.classList.add('live'); else v.pause(); }).catch(() => {});
   }
