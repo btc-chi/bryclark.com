@@ -72,7 +72,7 @@ h1, h2 { font-family: Newsreader, Georgia, serif; font-weight: 400; font-size: c
 #you { justify-content: flex-end; }
 #you .fact { font-size: clamp(16px, 1.45vw, 21px); }
 #you .cta { margin-top: clamp(18px, 2.2vw, 32px); }
-@media (min-width: 800px) { #you { justify-content: center; } #you > * { max-width: 46%; } #youH { font-size: min(5.8vw, 104px); white-space: nowrap; } }
+@media (min-width: 800px) { #you { justify-content: center; } #you > * { max-width: 46%; } #youH { font-size: min(4.6vw, 84px); } }
 #tag { position: fixed; z-index: 2; transform: translate(-50%, -50%); font-size: 14px; font-weight: 600; color: #2a1414; pointer-events: none; opacity: 0; transition: opacity .2s; }
 #tag.on { opacity: 1; transition: opacity .5s .9s; }
 .cta { display: inline-block; background: var(--fg); color: var(--bg); border-radius: 99px; padding: 16px 30px; font-weight: 500; font-size: 18px; transition: background .2s; }
@@ -128,9 +128,8 @@ h1, h2 { font-family: Newsreader, Georgia, serif; font-weight: 400; font-size: c
   </section>
 
   <section class="scene" id="you" aria-label="Contact">
-    <h2 id="youH">Grow your crowd.</h2>
+    <h2 id="youH">I get people’s attention and turn it into a crowd.</h2>
     <p class="fact" id="youF"></p>
-    <p class="fact">Most ads get a split second.</p>
     <div class="end"><a class="cta" href="mailto:btclarkHQ@gmail.com?subject=Let's%20grow%20a%20crowd">Get in touch</a>
       <p class="links"><a href="work.html">All work</a><a href="https://linkedin.com/in/BryanThomasClark" target="_blank" rel="noopener">LinkedIn</a><a href="https://x.com/BRYANCLARRK" target="_blank" rel="noopener">X</a><a href="https://instagram.com/Bryan_Clark" target="_blank" rel="noopener">Instagram</a><span>&copy; 2026 Bryan Clark Inc.</span></p></div>
   </section>
@@ -278,7 +277,7 @@ h1, h2 { font-family: Newsreader, Georgia, serif; font-weight: 400; font-size: c
   let stay = 0, acts = 0, actAt = performance.now();
   function ending() {
     const s = Math.max(1, Math.round(stay)), mn = Math.floor(s / 60), many = (n, w) => n + ' ' + w + (n === 1 ? '' : 's');
-    $('youF').innerHTML = acts < 3 ? 'It starts with getting someone\u2019s attention.' : 'I\u2019ve had your attention for <b>' + (mn ? many(mn, 'minute') : many(s, 'second')) + '</b> and <b>' + many(acts, TAP.toLowerCase()) + (TAP === 'Tap' ? '' : ' and scrolls') + '</b>.';
+    $('youF').innerHTML = acts < 3 ? 'It starts with yours.' : 'I\u2019ve had yours for <b>' + (mn ? many(mn, 'minute') : many(s, 'second')) + '</b> and <b>' + many(acts, TAP.toLowerCase()) + (TAP === 'Tap' ? '' : ' and scrolls') + '</b>.';
   }
   const say = () => { $('oneSay').textContent = SAY[crowdN]; };
   async function show(m, spec) { // swap films without a stale one landing late
