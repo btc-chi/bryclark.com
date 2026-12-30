@@ -188,7 +188,7 @@
       const n = T < 1 ? Math.max(a.n, b.n) : b.n;
       gl.drawArrays(gl.POINTS, 0, shown ? Math.min(n, Math.ceil(shown)) : n);
     };
-    me.settled = () => T >= 1;
+    me.settled = () => T >= 1; me.progress = () => T;
     me.resize();
     return me;
   }

@@ -26,7 +26,7 @@ button, a { color: inherit; font: inherit; background: none; border: 0; text-dec
 main { position: fixed; inset: 0 0 var(--bar) 0; pointer-events: none; }
 
 .scene { position: absolute; inset: 0; padding: clamp(20px, 3.4vw, 52px); display: flex; flex-direction: column; justify-content: flex-end; visibility: hidden; opacity: 0; transition: opacity .3s, visibility 0s .3s; }
-.scene.on { visibility: visible; opacity: 1; transition: opacity .7s .45s; }
+.scene.on { visibility: visible; opacity: 1; transition: opacity .45s .25s; }
 .scene a, .scene button, .scene input { pointer-events: auto; }
 h1, h2 { font-family: Newsreader, Georgia, serif; font-weight: 400; font-size: clamp(38px, 6.6vw, 104px); line-height: 1; letter-spacing: -.03em; max-width: 13em; text-wrap: balance; }
 .fact { margin-top: clamp(12px, 1.6vw, 22px); font-size: clamp(15px, 1.25vw, 19px); line-height: 1.45; max-width: 34em; text-wrap: pretty; }
@@ -53,6 +53,10 @@ h1, h2 { font-family: Newsreader, Georgia, serif; font-weight: 400; font-size: c
 
 /* 6 apps */
 #apps { justify-content: flex-end; }
+#cards { position: absolute; inset: 0; overflow: hidden; perspective: 1100px; opacity: 0; transition: opacity .12s; }
+#cards.on { opacity: 1; transition: opacity .25s; }
+#cards img { position: absolute; left: 50%; top: 50%; aspect-ratio: 1.6; object-fit: cover; object-position: 50% 10%; border-radius: 6px; }
+#swarm.off { opacity: 0; transition: opacity .2s .25s; }
 
 #screen { position: absolute; object-fit: cover; background: #fff; transform: translate(-50%, -50%); aspect-ratio: 1.6; border-radius: 6px; opacity: 0; transition: opacity .12s; box-shadow: 0 18px 50px rgba(42, 29, 29, .22); }
 #screen.sharp { opacity: 1; transition: opacity .4s; }
@@ -68,7 +72,7 @@ h1, h2 { font-family: Newsreader, Georgia, serif; font-weight: 400; font-size: c
 #you { justify-content: flex-end; }
 #you .fact { font-size: clamp(16px, 1.45vw, 21px); }
 #you .cta { margin-top: clamp(18px, 2.2vw, 32px); }
-@media (min-width: 800px) { #you { justify-content: center; } #you > * { max-width: 46%; } }
+@media (min-width: 800px) { #you { justify-content: center; } #you > * { max-width: 46%; } #youH { font-size: min(5.8vw, 104px); white-space: nowrap; } }
 #tag { position: fixed; z-index: 2; transform: translate(-50%, -50%); font-size: 14px; font-weight: 600; color: #2a1414; pointer-events: none; opacity: 0; transition: opacity .2s; }
 #tag.on { opacity: 1; transition: opacity .5s .9s; }
 .cta { display: inline-block; background: var(--fg); color: var(--bg); border-radius: 99px; padding: 16px 30px; font-weight: 500; font-size: 18px; transition: background .2s; }
@@ -111,6 +115,7 @@ h1, h2 { font-family: Newsreader, Georgia, serif; font-weight: 400; font-size: c
   </section>
 
   <section class="scene" id="apps" aria-label="For technology">
+    <div id="cards" aria-hidden="true"></div>
     <video id="screen" muted loop playsinline preload="none"></video>
     <h2>For technology.</h2>
     <p class="fact" id="appF" aria-live="polite"></p>
@@ -123,10 +128,10 @@ h1, h2 { font-family: Newsreader, Georgia, serif; font-weight: 400; font-size: c
   </section>
 
   <section class="scene" id="you" aria-label="Contact">
-    <h2 id="youH">This is how you grow a crowd.</h2>
+    <h2 id="youH">Grow your crowd.</h2>
     <p class="fact" id="youF"></p>
     <p class="fact">I capture attention and grow crowds. Right&nbsp;now,&nbsp;<a href="https://www.openwater.group" target="_blank" rel="noopener">OpenWater</a>.</p>
-    <div class="end"><a class="cta" href="mailto:btclarkHQ@gmail.com?subject=Let's%20grow%20a%20crowd">Let's grow yours</a>
+    <div class="end"><a class="cta" href="mailto:btclarkHQ@gmail.com?subject=Let's%20grow%20a%20crowd">Get in touch</a>
       <p class="links"><a href="work.html">All work</a><a href="https://linkedin.com/in/BryanThomasClark" target="_blank" rel="noopener">LinkedIn</a><a href="https://x.com/BRYANCLARRK" target="_blank" rel="noopener">X</a><a href="https://instagram.com/Bryan_Clark" target="_blank" rel="noopener">Instagram</a><span>&copy; 2026 Bryan Clark Inc.</span></p></div>
   </section>
 </main>
@@ -183,7 +188,7 @@ h1, h2 { font-family: Newsreader, Georgia, serif; font-weight: 400; font-size: c
     const s = Math.max(w / m.w, h / m.h), du = w / (m.w * s), dv = h / (m.h * s);
     const px = o.x == null ? .5 : o.x, py = o.y == null ? .5 : o.y, top = -H / 2;
     const from = phone() ? .66 : .42, low = phone() ? 0 : .1;
-    return { n: FULL, size: Math.max(.85, Math.sqrt(w * h / FULL) * 1.16), media: m, drift: .3, dur: 1.9, swirl: 120,
+    return { n: FULL, size: Math.max(.85, Math.sqrt(w * h / FULL) * 1.16), media: m, drift: .3, dur: 1, swirl: 120,
       fill(i, p, c, j) {
         const q = uv(i), f = q[1] < from ? 1 : Math.max(low, 1 - (q[1] - from) / (phone() ? .34 : .4));
         p[j] = (q[0] - .5) * w; p[j + 1] = top + q[1] * h;
@@ -191,11 +196,13 @@ h1, h2 { font-family: Newsreader, Georgia, serif; font-weight: 400; font-size: c
       }, ...o.spec };
   }
   const cardW = () => Math.min(S.W * (phone() ? .88 : .5), S.H * (phone() ? .8 : .84)), cardY = () => .2;
+  function ringSize() {
+    const T = cardW(), q = Math.max(.98, .53 / Math.tan(Math.PI / APPS.length)); // wide enough that the cards never touch
+    const w = 1100 * T / (1100 + q * T); return { T, w, R: w * q, y0: -S.H * cardY() * w / T };
+  }
   function ring(m) { // app screens standing in a circle
-    const N = APPS.length, q = Math.max(.98, .53 / Math.tan(Math.PI / N)); // wide enough that the cards never touch
-    const T = cardW(), w = 1100 * T / (1100 + q * T), h = w * .625, R = w * q;
-    const n = 300000, y0 = -S.H * cardY() * w / T;
-    return { n, size: Math.sqrt(N * w * h / n) * 2, media: m, drift: .3, dur: 1.9, swirl: 90, spin: true,
+    const N = APPS.length, { w, R, y0 } = ringSize(), h = w * .625, n = 300000;
+    return { n, size: Math.sqrt(N * w * h / n) * 2, media: m, drift: .3, dur: 1.2, swirl: 90, spin: true,
       fill(i, p, c, j) {
         const k = i % N, q = uv(i / N | 0), a = k * Math.PI * 2 / N, x = (q[0] - .5) * w;
         p[j] = Math.cos(a) * x + Math.sin(a) * R; p[j + 1] = y0 + (q[1] - .5) * h; p[j + 2] = Math.sin(a) * x - Math.cos(a) * R;
@@ -205,7 +212,7 @@ h1, h2 { font-family: Newsreader, Georgia, serif; font-weight: 400; font-size: c
   function face(f) { // halftone: darker skin of the photo, bigger dot
     const d = phone() ? Math.min(S.W * .86, S.H * .5) : Math.min(S.H * .84, S.W * .44);
     const cx = phone() ? 0 : S.W * .25, cy = phone() ? -S.H / 2 + d / 2 + 24 : 0, n = 60000;
-    return { n, size: d / Math.sqrt(n / .785) * 1.36, drift: .35, dur: 1.2, swirl: 60,
+    return { n, size: d / Math.sqrt(n / .785) * 1.36, drift: .35, dur: .8, swirl: 60,
       fill(i, p, c, j) {
         const r = Math.sqrt((i + .5) / n) * .5, a = i * 2.399963, x = r * Math.cos(a), y = r * Math.sin(a);
         const L = f.lum[Math.min(f.S - 1, (y + .5) * f.S | 0) * f.S + Math.min(f.S - 1, (x + .5) * f.S | 0)];
@@ -297,12 +304,22 @@ h1, h2 { font-family: Newsreader, Georgia, serif; font-weight: 400; font-size: c
     a.m = a.m || S.media(a.i, a.v); show(a.m, () => film(a.m, { x: a.x, y: a.y, tall: .66 }));
   }
   const near = (i) => { const want = i * Math.PI * 2 / APPS.length, turn = Math.PI * 2; return want + Math.round((yawTo - want) / turn) * turn; };
-  /* Dots do the spinning. Once a card stops at the front, the real thing takes over: a recording of the app, or its screenshot. */
+  /* Dots form the ring, then the real pictures take over and do the spinning. A card that stops at the front starts playing. */
+  const cards = APPS.map(a => { const im = new Image(); im.src = a.i; im.alt = ''; $('cards').appendChild(im); return im; });
   function sharpen() {
+    const up = cur === 2 && ringUp && S.progress() > .7; $('cards').classList.toggle('on', up); canvas.classList.toggle('off', up);
+    if (up) { // same circle and same 1100px camera as the dots
+      const { T, w, R, y0 } = ringSize();
+      cards.forEach((im, k) => {
+        const b = k * Math.PI * 2 / APPS.length - S.yaw, z = Math.cos(b) * R;
+        im.style.width = T + 'px'; im.style.zIndex = Math.round(z) + 2000; im.style.filter = z < 0 ? 'brightness(' + (1 - Math.min(.55, -z / 1500)) + ')' : '';
+        im.style.transform = `translate(-50%, -50%) translate3d(${Math.sin(b) * R}px, ${y0}px, ${z}px) rotateY(${b}rad) scale(${w / T})`;
+      });
+    }
     const N = APPS.length, step = Math.PI * 2 / N, k = Math.round(S.yaw / step), i = (k % N + N) % N, el = $('screen');
     const on = cur === 2 && ringUp && S.settled() && i === appI && Math.abs(S.yaw - k * step) < .012;
     if (on && el.dataset.i !== String(i)) { el.poster = APPS[i].i; el.src = APPS[i].v || ''; if (!APPS[i].v || films.off) el.removeAttribute('src'); el.load(); el.setAttribute('aria-label', APPS[i].b + (APPS[i].v ? ' in use' : ' screenshot')); el.dataset.i = i; }
-    if (on) { el.style.width = cardW() + 6 + 'px'; el.style.left = S.W / 2 + 'px'; el.style.top = S.H * (.5 - cardY()) + 'px'; }
+    if (on) { el.style.width = cardW() + 'px'; el.style.left = S.W / 2 + 'px'; el.style.top = S.H * (.5 - cardY()) + 'px'; }
     el.classList.toggle('sharp', on);
     if (on && APPS[i].v && !S.still && !films.off) { if (el.paused) el.play().catch(() => {}); } else if (!el.paused) el.pause();
   }
@@ -400,7 +417,7 @@ h1, h2 { font-family: Newsreader, Georgia, serif; font-weight: 400; font-size: c
     if (!document.hidden && now - actAt < 15000) stay += dt; // idle time doesn't count
     const tag = $('tag'), [tx, ty] = spot; tag.style.left = S.W / 2 + tx + 'px'; tag.style.top = S.H / 2 + ty + 'px'; tag.classList.toggle('on', cur === 0 || cur === LAST);
     S.force += (forceTo - S.force) * .1;
-    if (!(hold && cur === 2)) S.yaw += (yawTo - S.yaw) * (S.still ? 1 : .11);
+    if (!(hold && cur === 2)) S.yaw += (yawTo - S.yaw) * (S.still ? 1 : 1 - Math.exp(-dt * 15));
     S.frame(now); sharpen();
     requestAnimationFrame(loop);
   }
