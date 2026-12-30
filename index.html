@@ -123,10 +123,10 @@ h1, h2 { font-family: Newsreader, Georgia, serif; font-weight: 400; font-size: c
   </section>
 
   <section class="scene" id="you" aria-label="Contact">
-    <h2 id="youH">This is how you build a crowd.</h2>
+    <h2 id="youH">This is how you grow a crowd.</h2>
     <p class="fact" id="youF"></p>
-    <p class="fact">I do this for tech and entertainment brands. Right now, <a href="https://www.openwater.group" target="_blank" rel="noopener">OpenWater</a>.</p>
-    <div class="end"><a class="cta" href="mailto:btclarkHQ@gmail.com?subject=Let's%20grow%20a%20crowd">Let's build yours</a>
+    <p class="fact">I lead growth for tech and entertainment brands. Right now, <a href="https://www.openwater.group" target="_blank" rel="noopener">OpenWater</a>.</p>
+    <div class="end"><a class="cta" href="mailto:btclarkHQ@gmail.com?subject=Let's%20grow%20a%20crowd">Let's grow yours</a>
       <p class="links"><a href="work.html">All work</a><a href="https://linkedin.com/in/BryanThomasClark" target="_blank" rel="noopener">LinkedIn</a><a href="https://x.com/BRYANCLARRK" target="_blank" rel="noopener">X</a><a href="https://instagram.com/Bryan_Clark" target="_blank" rel="noopener">Instagram</a><span>&copy; 2026 Bryan Clark Inc.</span></p></div>
   </section>
 </main>
@@ -226,7 +226,7 @@ h1, h2 { font-family: Newsreader, Georgia, serif; font-weight: 400; font-size: c
   ];
   const beta = b => 'mailto:btclarkHQ@gmail.com?subject=' + encodeURIComponent(b + ' private beta');
   const APPS = [
-    { b: 'Outpost', t: 'Lets AI schedule content.', u: 'https://outpostcal.com', l: 'outpostcal.com', i: M + 'shots/outpost.jpg', v: M + 'apps/outpost.mp4' },
+    { b: 'Outpost', t: 'Social media scheduler for agents.', u: 'https://outpostcal.com', l: 'outpostcal.com', i: M + 'shots/outpost.jpg', v: M + 'apps/outpost.mp4' },
     { b: 'Sonar', t: 'See every task and who\'s on it.', u: 'https://sonar-theta.vercel.app', l: 'Open Sonar', i: M + 'shots/sonar.jpg', v: M + 'apps/sonar.mp4' },
     { b: 'Recon', t: 'Finds viral posts and drafts your version.', beta: 1, i: M + 'shots/recon.jpg', v: M + 'apps/recon.mp4' },
     { b: 'Summon', t: 'Turns a picture into a 3D game character.', beta: 1, i: M + 'shots/summon.jpg', v: M + 'apps/summon.mp4' },
@@ -270,9 +270,8 @@ h1, h2 { font-family: Newsreader, Georgia, serif; font-weight: 400; font-size: c
   /* What the last screen gives back: the seconds you were really here, and every tap and scroll */
   let stay = 0, acts = 0, actAt = performance.now();
   function ending() {
-    const s = Math.max(1, Math.round(stay)), mn = Math.floor(s / 60), sc = s % 60;
-    const time = [mn && mn + (mn === 1 ? ' minute' : ' minutes'), sc && sc + (sc === 1 ? ' second' : ' seconds')].filter(Boolean).join(' and ');
-    $('youF').innerHTML = (acts < 3 ? 'It starts with getting someone\u2019s attention.' : 'You just spent <b>' + time + '</b> and <b>' + acts + ' ' + TAP.toLowerCase() + 's and scrolls</b> here. That means I have your attention.') + ' Your brand can do this too.';
+    const s = Math.max(1, Math.round(stay)), mn = Math.floor(s / 60), many = (n, w) => n + ' ' + w + (n === 1 ? '' : 's');
+    $('youF').innerHTML = acts < 3 ? 'It starts with getting someone\u2019s attention.' : 'I\u2019ve had your attention for <b>' + (mn ? many(mn, 'minute') : many(s, 'second')) + '</b> and <b>' + many(acts, TAP.toLowerCase()) + (TAP === 'Tap' ? '' : ' and scrolls') + '</b>.';
   }
   const say = () => { $('oneSay').textContent = SAY[crowdN]; };
   async function show(m, spec) { // swap films without a stale one landing late
@@ -316,9 +315,9 @@ h1, h2 { font-family: Newsreader, Georgia, serif; font-weight: 400; font-size: c
 
   const SCENES = [
     { id: 'one', bg: '#f0e4cb', fg: '#2a1d1d', in() { quiet(); crowdN = 1; say(); S.to(crowd(1)); }, tap: grow, down: grow, up: shrink },
-    { id: 'ent', bg: '#120d0c', fg: '#f6eddb', in() { ent(entI); }, tap() { knows(); ent((entI + 1) % ENT.length); } },
-    { id: 'apps', bg: '#f0e4cb', fg: '#2a1d1d', async in() { ringUp = false; app(appI, true); S.yaw = yawTo; const m = await atlas(); if (cur !== 2) return; await show(m, () => ring(m)); ringUp = true; }, tap() { knows(); app(appI + 1, true); } },
-    { id: 'faces', bg: '#DA7C30', fg: '#2a1414', async in() { quiet(); $('faceQ').textContent = FACES[faceI].q; $('faceW').textContent = FACES[faceI].w; await faces(); if (cur === 3) faceShow(faceI); }, tap() { knows(); faceShow((faceI + 1) % FACES.length); } },
+    { id: 'ent', bg: '#120d0c', fg: '#f6eddb', in() { ent(entI); }, tap(d = 1) { knows(); ent((entI + d + ENT.length) % ENT.length); } },
+    { id: 'apps', bg: '#f0e4cb', fg: '#2a1d1d', async in() { ringUp = false; app(appI, true); S.yaw = yawTo; const m = await atlas(); if (cur !== 2) return; await show(m, () => ring(m)); ringUp = true; }, tap(d = 1) { knows(); app(appI + d, true); } },
+    { id: 'faces', bg: '#DA7C30', fg: '#2a1414', async in() { quiet(); $('faceQ').textContent = FACES[faceI].q; $('faceW').textContent = FACES[faceI].w; await faces(); if (cur === 3) faceShow(faceI); }, tap(d = 1) { knows(); faceShow((faceI + d + FACES.length) % FACES.length); } },
     { id: 'you', bg: '#f0e4cb', fg: '#2a1d1d', in() { quiet(); ending(); S.to(Object.assign(crowd(20000), { dur: 2, swirl: 160 })); } }
   ];
 
@@ -373,19 +372,21 @@ h1, h2 { font-family: Newsreader, Georgia, serif; font-weight: 400; font-size: c
     at(e);
     if (hold && hold.id === e.pointerId && cur === 2) { S.yaw = yawTo = hold.yaw - (e.clientX - hold.x) / (phone() ? 150 : 330) ; const k = Math.round(yawTo / (Math.PI * 2 / APPS.length)); if (k !== turned) app(turned = k); }
   });
-  canvas.addEventListener('pointerdown', e => { at(e); hold = { id: e.pointerId, x: e.clientX, y: e.clientY, t: performance.now(), yaw: yawTo }; canvas.setPointerCapture(e.pointerId); });
+  canvas.addEventListener('pointerdown', e => { at(e); hold = { id: e.pointerId, x: e.clientX, y: e.clientY, t: performance.now(), yaw: yawTo, app: appI }; canvas.setPointerCapture(e.pointerId); });
   canvas.addEventListener('pointerup', e => {
-    if (!hold) return; const dx = e.clientX - hold.x, dy = e.clientY - hold.y; hold = null;
+    if (!hold) return; const dx = e.clientX - hold.x, dy = e.clientY - hold.y, from = hold.app; hold = null;
     if (e.pointerType === 'touch') forceTo = 0;
     if (e.pointerType !== 'mouse' && Math.abs(dy) > 44 && Math.abs(dy) > Math.abs(dx) * 1.2) return dy < 0 ? down() : up();
+    if (e.pointerType !== 'mouse' && Math.abs(dx) > 30 && (cur !== 2 || appI === from)) return side(dx);
     if (cur === 2 && Math.abs(dx) > 10) return app(Math.round(yawTo / (Math.PI * 2 / APPS.length)), true);
     if (Math.hypot(dx, dy) < 12) { if (cur > 0) S.force = 190; if (SCENES[cur].tap) SCENES[cur].tap(); }
   });
   canvas.addEventListener('pointercancel', () => { hold = null; });
 
-  let sw = null; // swipes that begin on a button or link still turn the page
+  const side = dx => { if (SCENES[cur].id in { ent: 1, apps: 1, faces: 1 }) SCENES[cur].tap(dx < 0 ? 1 : -1); }; // a sideways swipe moves the slideshow
+  let sw = null; // swipes that begin on a button or link still count
   addEventListener('touchstart', e => { const c = e.changedTouches[0]; sw = e.target.closest && e.target.closest('a, button') ? [c.clientX, c.clientY] : null; }, { passive: true });
-  addEventListener('touchend', e => { if (!sw) return; const c = e.changedTouches[0], dx = c.clientX - sw[0], dy = c.clientY - sw[1]; sw = null; if (Math.abs(dy) > 44 && Math.abs(dy) > Math.abs(dx) * 1.2) dy < 0 ? down() : up(); }, { passive: true });
+  addEventListener('touchend', e => { if (!sw) return; const c = e.changedTouches[0], dx = c.clientX - sw[0], dy = c.clientY - sw[1]; sw = null; if (Math.abs(dy) > 44 && Math.abs(dy) > Math.abs(dx) * 1.2) dy < 0 ? down() : up(); else if (Math.abs(dx) > 30 && Math.abs(dx) > Math.abs(dy)) side(dx); }, { passive: true });
 
   let rz; addEventListener('resize', () => { S.resize(); clearTimeout(rz); rz = setTimeout(() => { const s = SCENES[cur]; if (cur === 0) S.to(crowd(crowdN)); else s.in(); }, 180); });
 
